@@ -288,6 +288,9 @@ export const packages = mysqlTable(
 
     // ===== SEAT MANAGEMENT =====
     totalSeats: int("total_seats").notNull().default(45),
+    // Angka seat yang tampil di web publik (diatur manual admin). null = pakai hitungan asli.
+    displayTotalSeats: int("display_total_seats"),
+    displayRemainingSeats: int("display_remaining_seats"),
     // bookedSeats akan di-compute dari jamaah_data, tidak perlu disimpan di sini
 
     // ===== FASILITAS & KETERANGAN =====

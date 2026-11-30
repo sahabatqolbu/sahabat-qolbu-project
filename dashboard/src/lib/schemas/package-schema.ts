@@ -188,6 +188,9 @@ export const updatePackageSchema = z.object({
     .optional(),
   isPinned: z.boolean().optional(),
   pinnedOrder: optionalNumber,
+  // Seat tampilan web publik; string kosong = pakai hitungan asli.
+  displayTotalSeats: z.string().regex(/^\d*$/, "Isi angka atau kosongkan").optional(),
+  displayRemainingSeats: z.string().regex(/^\d*$/, "Isi angka atau kosongkan").optional(),
 });
 
 export type UpdatePackageFormData = z.infer<typeof updatePackageSchema>;

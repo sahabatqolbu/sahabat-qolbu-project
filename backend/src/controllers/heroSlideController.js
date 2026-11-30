@@ -2,7 +2,7 @@ import { asc, eq, inArray } from "drizzle-orm";
 import { db } from "../db/index.js";
 import { heroSlides, packages } from "../db/schema.js";
 import { errorResponse, successResponse } from "../utils/response.js";
-import { getBookedSeatsByPackageIds } from "./packageController.js";
+import { getBookedSeatsByPackageIds, getPublicSeats } from "./packageController.js";
 
 const KINDS = ["PROMO", "BANNER"];
 const BACKGROUNDS = ["HARAM", "CLOCK", "FLYER"];
@@ -104,7 +104,7 @@ const attachPackages = async (slides) => {
           price: p.price,
           discountPrice: p.discountPrice,
           priceQuad: p.priceQuad,
-          remainingSeats: Math.max((p.totalSeats || 0) - taken, 0),
+          remainingSeats: getPublicSeats(p, taken).remainingSeats,
           image: primary?.imageUrl || null,
           isPublished: p.isPublished !== false,
         },

@@ -100,6 +100,14 @@ const parsePositiveInt = (value, fallback) => {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
 };
 
+// "" / null = kosongkan override; angka >= 0 disimpan; selain itu pakai fallback.
+const parseOptionalSeat = (value, fallback = null) => {
+  if (value === undefined) return fallback;
+  if (value === null || value === "") return null;
+  const parsed = Number.parseInt(value, 10);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+};
+
 const parseOptionalForeignKey = (value, fallback = null) => {
   if (value === undefined) return fallback;
   if (value === null || value === "") return null;
@@ -579,7 +587,22 @@ const INTERNAL_PACKAGE_FIELDS = [
   "hotelMadinahRooms",
   "manualBookingStatus",
   "adminNotes",
+  "displayTotalSeats",
+  "displayRemainingSeats",
 ];
+
+/** Seat versi publik: override manual dari dashboard menang atas hitungan booking asli. */
+export const getPublicSeats = (pkg, bookedSeats = 0) => {
+  const hasTotal = pkg?.displayTotalSeats != null;
+  const hasRemaining = pkg?.displayRemainingSeats != null;
+  const totalSeats = hasTotal ? Number(pkg.displayTotalSeats) : Number(pkg?.totalSeats || 0);
+  const realRemaining = Number(pkg?.totalSeats || 0) - Number(bookedSeats || 0);
+  const remainingSeats = Math.max(
+    0,
+    Math.min(totalSeats, hasRemaining ? Number(pkg.displayRemainingSeats) : hasTotal ? totalSeats - Number(bookedSeats || 0) : realRemaining),
+  );
+  return { totalSeats, remainingSeats, bookedSeats: totalSeats - remainingSeats };
+};
 
 export const toPublicPackage = (pkg) => {
   if (!pkg || typeof pkg !== "object") return pkg;
@@ -592,13 +615,12 @@ export const toPublicPackage = (pkg) => {
 export const decoratePublicPackages = async (rows = []) => {
   const booked = await getBookedSeatsByPackageIds(rows.map((pkg) => pkg.id));
   return rows.map((pkg) => {
-    const bookedSeats = booked.get(pkg.id) || 0;
-    const remainingSeats = (pkg.totalSeats || 0) - bookedSeats;
+    const seats = getPublicSeats(pkg, booked.get(pkg.id) || 0);
+    const { remainingSeats } = seats;
     const daysUntilDeparture = getDaysUntilDeparture(pkg.departureDate);
     return toPublicPackage({
       ...pkg,
-      bookedSeats,
-      remainingSeats,
+      ...seats,
       daysUntilDeparture,
       ...getPackageBookingState({ pkg, remainingSeats, daysUntilDeparture }),
     });
@@ -868,8 +890,10 @@ export const getAllPackages = async (req, res, next) => {
       await getBookedSeatsByPackageIds(allPackageIds);
 
     const packagesWithStats = allPackages.map((pkg) => {
-      const bookedSeats = bookedSeatsByPackageId.get(pkg.id) || 0;
-      const remainingSeats = pkg.totalSeats - bookedSeats;
+      const realBooked = bookedSeatsByPackageId.get(pkg.id) || 0;
+      const { totalSeats, bookedSeats, remainingSeats } = req.publicView
+        ? getPublicSeats(pkg, realBooked)
+        : { totalSeats: pkg.totalSeats, bookedSeats: realBooked, remainingSeats: pkg.totalSeats - realBooked };
       const daysUntilDeparture = getDaysUntilDeparture(pkg.departureDate);
       const bookingState = getPackageBookingState({
         pkg,
@@ -903,6 +927,7 @@ export const getAllPackages = async (req, res, next) => {
 
       return {
         ...pkg,
+        totalSeats,
         duration: calculateInclusiveDuration(pkg.departureDate, pkg.returnDate),
         bookedSeats,
         remainingSeats,
@@ -1103,6 +1128,8 @@ async function createPackageHandler(req, res, next) {
       ),
       isPinned: parseBoolean(data.isPinned, false),
       pinnedOrder: parsePositiveInt(data.pinnedOrder, 0),
+      displayTotalSeats: parseOptionalSeat(data.displayTotalSeats, null),
+      displayRemainingSeats: parseOptionalSeat(data.displayRemainingSeats, null),
     };
 
     logger.debug("Create package insert", {
@@ -1390,6 +1417,8 @@ export const updatePackage = async (req, res, next) => {
         data.pinnedOrder !== undefined
           ? parsePositiveInt(data.pinnedOrder, existingPackage.pinnedOrder || 0)
           : existingPackage.pinnedOrder || 0,
+      displayTotalSeats: parseOptionalSeat(data.displayTotalSeats, existingPackage.displayTotalSeats ?? null),
+      displayRemainingSeats: parseOptionalSeat(data.displayRemainingSeats, existingPackage.displayRemainingSeats ?? null),
       updatedAt: new Date(),
     };
 
@@ -1909,8 +1938,8 @@ export const getPublicPackageById = async (req, res, next) => {
       return errorResponse(res, "Paket tidak ditemukan", 404);
     }
 
-    const bookedSeats = await getBookedSeats(packageData.id);
-    const remainingSeats = packageData.totalSeats - bookedSeats;
+    const seats = getPublicSeats(packageData, await getBookedSeats(packageData.id));
+    const { remainingSeats } = seats;
     const daysUntilDeparture = getDaysUntilDeparture(packageData.departureDate);
     const bookingState = getPackageBookingState({
       pkg: packageData,
@@ -1924,8 +1953,7 @@ export const getPublicPackageById = async (req, res, next) => {
         packageData.departureDate,
         packageData.returnDate,
       ),
-      bookedSeats,
-      remainingSeats,
+      ...seats,
       daysUntilDeparture,
       ...bookingState,
     });

@@ -206,6 +206,8 @@ export default function EditPackagePage({ params }: PageProps) {
           priceQuad: pkg.priceQuad ? parseFloat(pkg.priceQuad) : 0,
           priceQuint: pkg.priceQuint ? parseFloat(pkg.priceQuint) : 0,
           totalSeats: pkg.totalSeats,
+          displayTotalSeats: pkg.displayTotalSeats == null ? "" : String(pkg.displayTotalSeats),
+          displayRemainingSeats: pkg.displayRemainingSeats == null ? "" : String(pkg.displayRemainingSeats),
 
           facilities: pkg.facilities || "",
           excludedFacilities: pkg.excludedFacilities || "",
@@ -883,6 +885,28 @@ export default function EditPackagePage({ params }: PageProps) {
                         className="pl-10"
                         {...register("totalSeats", { valueAsNumber: true })}
                       />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
+                  <div>
+                    <h3 className="font-semibold text-gray-900">Seat yang tampil di website</h3>
+                    <p className="text-sm text-gray-600">
+                      Hanya mengubah angka di web publik. Data booking dan Total Seat di atas tidak berubah.
+                      Kosongkan untuk memakai hitungan otomatis.
+                    </p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="displayTotalSeats">Total seat (tampilan)</Label>
+                      <Input id="displayTotalSeats" type="number" min={0} placeholder="Otomatis" {...register("displayTotalSeats")} />
+                      {errors.displayTotalSeats && <p className="text-sm text-red-500">{errors.displayTotalSeats.message}</p>}
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="displayRemainingSeats">Sisa seat (tampilan)</Label>
+                      <Input id="displayRemainingSeats" type="number" min={0} placeholder="Otomatis" {...register("displayRemainingSeats")} />
+                      {errors.displayRemainingSeats && <p className="text-sm text-red-500">{errors.displayRemainingSeats.message}</p>}
                     </div>
                   </div>
                 </div>

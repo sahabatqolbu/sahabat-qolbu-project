@@ -17,6 +17,8 @@ export interface Package {
   price: number;
   discountPrice?: number;
   totalSeats: number;
+  displayTotalSeats?: number | null;
+  displayRemainingSeats?: number | null;
   bookedSeats: number;
   remainingSeats: number;
   description?: string;
@@ -192,6 +194,8 @@ export const packageService = {
       "registrationRequirements",
       "termsConditions",
       "registrationSteps",
+      "displayTotalSeats",
+      "displayRemainingSeats",
     ]);
 
     Object.entries(sanitizedData).forEach(([key, value]) => {
