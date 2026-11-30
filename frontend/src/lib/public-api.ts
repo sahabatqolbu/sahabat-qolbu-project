@@ -149,6 +149,7 @@ type BackendPackage = {
   isBookable?: boolean | null;
   daysUntilDeparture?: number | null;
   remainingSeats?: number | null;
+  showTotalSeats?: boolean | null;
   createdAt?: string | null;
   updatedAt?: string | null;
 };
@@ -269,6 +270,7 @@ export interface MarketingPackage {
   totalSeats: number;
   bookedSeats: number;
   remainingSeats?: number;
+  showTotalSeats?: boolean;
   bookingStatus?: "OPEN" | "CLOSED" | "SOLD_OUT" | "COMING_SOON" | string;
   bookingStatusLabel?: string;
   isBookable?: boolean;
@@ -636,6 +638,7 @@ const mapPackage = (pkg: BackendPackage): MarketingPackage => {
       pkg.remainingSeats,
       Math.max(toNumber(pkg.totalSeats, 0) - toNumber(pkg.bookedSeats, 0), 0),
     ),
+    showTotalSeats: pkg.showTotalSeats === true,
     bookingStatus: toNonEmptyString(pkg.bookingStatus, "OPEN"),
     bookingStatusLabel: toNonEmptyString(pkg.bookingStatusLabel, "Tersedia"),
     isBookable: pkg.isBookable !== false,

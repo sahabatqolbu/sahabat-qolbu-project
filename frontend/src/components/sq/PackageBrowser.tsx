@@ -48,7 +48,7 @@ function Row({ v }: { v: PackageView }) {
           <li><IconPlane />{v.pkg.airline.name}</li>
           <li><IconHotel />Makkah: {titleCase(v.pkg.hotelMakkah.name)}</li>
           {v.pkg.hotelMadinah ? <li><IconHotel />Madinah: {titleCase(v.pkg.hotelMadinah.name)}</li> : null}
-          {v.open && v.pkg.totalSeats ? <li><IconUsers />Sisa {v.seats} dari {v.pkg.totalSeats} seat</li> : null}
+          {v.open && v.pkg.showTotalSeats ? <li><IconUsers />Sisa {v.seats} dari {v.pkg.totalSeats} seat</li> : null}
         </ul>
       </div>
       <div className="pprice">

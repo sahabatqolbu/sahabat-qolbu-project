@@ -893,8 +893,8 @@ export default function EditPackagePage({ params }: PageProps) {
                   <div>
                     <h3 className="font-semibold text-gray-900">Seat yang tampil di website</h3>
                     <p className="text-sm text-gray-600">
-                      Hanya mengubah angka di web publik. Data booking dan Total Seat di atas tidak berubah.
-                      Kosongkan untuk memakai hitungan otomatis.
+                      Kalau diisi, website menulis &quot;Sisa X dari Y seat&quot; memakai angka ini. Kalau dikosongkan,
+                      website hanya menulis &quot;Sisa X seat&quot; dari Total Seat di atas. Data booking asli tidak berubah.
                     </p>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

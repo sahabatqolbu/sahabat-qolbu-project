@@ -13,6 +13,7 @@ export default function RoomCalculator({
   rooms,
   seats,
   totalSeats,
+  showTotal = false,
   open,
   statusLabel,
   registerUrl,
@@ -22,6 +23,7 @@ export default function RoomCalculator({
   rooms: RoomPrice[];
   seats: number;
   totalSeats: number;
+  showTotal?: boolean;
   open: boolean;
   statusLabel: string;
   registerUrl: string;
@@ -78,7 +80,7 @@ export default function RoomCalculator({
         <div style={{ marginTop: 16, fontSize: 14, color: "var(--muted)" }}>
           <div className="bar">
             <span>Sisa seat</span>
-            <b style={{ color: "var(--navy)" }}>{open ? `${seats} dari ${totalSeats}` : statusLabel}</b>
+            <b style={{ color: "var(--navy)" }}>{open ? (showTotal ? `${seats} dari ${totalSeats}` : `${seats} seat`) : statusLabel}</b>
           </div>
           <div className="meter"><i style={{ width: `${open ? percent : 0}%` }} /></div>
         </div>

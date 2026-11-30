@@ -601,7 +601,8 @@ export const getPublicSeats = (pkg, bookedSeats = 0) => {
     0,
     Math.min(totalSeats, hasRemaining ? Number(pkg.displayRemainingSeats) : hasTotal ? totalSeats - Number(bookedSeats || 0) : realRemaining),
   );
-  return { totalSeats, remainingSeats, bookedSeats: totalSeats - remainingSeats };
+  // showTotalSeats: web publik hanya menulis "sisa X dari Y" untuk paket yang diatur manual.
+  return { totalSeats, remainingSeats, bookedSeats: totalSeats - remainingSeats, showTotalSeats: hasTotal || hasRemaining };
 };
 
 export const toPublicPackage = (pkg) => {
@@ -891,9 +892,9 @@ export const getAllPackages = async (req, res, next) => {
 
     const packagesWithStats = allPackages.map((pkg) => {
       const realBooked = bookedSeatsByPackageId.get(pkg.id) || 0;
-      const { totalSeats, bookedSeats, remainingSeats } = req.publicView
+      const { totalSeats, bookedSeats, remainingSeats, showTotalSeats } = req.publicView
         ? getPublicSeats(pkg, realBooked)
-        : { totalSeats: pkg.totalSeats, bookedSeats: realBooked, remainingSeats: pkg.totalSeats - realBooked };
+        : { totalSeats: pkg.totalSeats, bookedSeats: realBooked, remainingSeats: pkg.totalSeats - realBooked, showTotalSeats: undefined };
       const daysUntilDeparture = getDaysUntilDeparture(pkg.departureDate);
       const bookingState = getPackageBookingState({
         pkg,
@@ -928,6 +929,7 @@ export const getAllPackages = async (req, res, next) => {
       return {
         ...pkg,
         totalSeats,
+        showTotalSeats,
         duration: calculateInclusiveDuration(pkg.departureDate, pkg.returnDate),
         bookedSeats,
         remainingSeats,

@@ -81,8 +81,8 @@ test("public package payload drops vendor payment and room allocation fields", a
 
 test("getPublicSeats uses manual display seats when set", async () => {
   const { getPublicSeats } = await import("../controllers/packageController.js");
-  assert.deepEqual(getPublicSeats({ totalSeats: 45 }, 5), { totalSeats: 45, remainingSeats: 40, bookedSeats: 5 });
-  assert.deepEqual(getPublicSeats({ totalSeats: 45, displayTotalSeats: 60, displayRemainingSeats: 10 }, 2), { totalSeats: 60, remainingSeats: 10, bookedSeats: 50 });
-  assert.deepEqual(getPublicSeats({ totalSeats: 45, displayTotalSeats: 41 }, 5), { totalSeats: 41, remainingSeats: 36, bookedSeats: 5 });
-  assert.deepEqual(getPublicSeats({ totalSeats: 45, displayRemainingSeats: 99 }, 0), { totalSeats: 45, remainingSeats: 45, bookedSeats: 0 });
+  assert.deepEqual(getPublicSeats({ totalSeats: 45 }, 5), { totalSeats: 45, remainingSeats: 40, bookedSeats: 5, showTotalSeats: false });
+  assert.deepEqual(getPublicSeats({ totalSeats: 45, displayTotalSeats: 60, displayRemainingSeats: 10 }, 2), { totalSeats: 60, remainingSeats: 10, bookedSeats: 50, showTotalSeats: true });
+  assert.deepEqual(getPublicSeats({ totalSeats: 45, displayTotalSeats: 41 }, 5), { totalSeats: 41, remainingSeats: 36, bookedSeats: 5, showTotalSeats: true });
+  assert.deepEqual(getPublicSeats({ totalSeats: 45, displayRemainingSeats: 99 }, 0), { totalSeats: 45, remainingSeats: 45, bookedSeats: 0, showTotalSeats: true });
 });

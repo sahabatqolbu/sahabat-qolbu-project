@@ -402,6 +402,7 @@ export default async function PackageDetailPage({
               rooms={rooms}
               seats={view.seats}
               totalSeats={pkg.totalSeats}
+              showTotal={pkg.showTotalSeats}
               open={view.open}
               statusLabel={view.statusLabel}
               registerUrl={getPackageRegistrationUrl(pkg.id, selected && !selected.isDefault ? selected.id : undefined)}
