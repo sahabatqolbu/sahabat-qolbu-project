@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { MarketingPackage } from "@/lib/public-api";
 import { WaLink } from "./chrome";
-import { IconCalendar, IconClock, IconHotel, IconPlane, IconSearch, IconWa, IconX } from "./icons";
+import { IconCalendar, IconClock, IconHotel, IconPlane, IconSearch, IconUsers, IconWa, IconX } from "./icons";
 import { TYPE_LABELS, rupiah, titleCase, typeLabel, viewPackage, type PackageView } from "./ui";
 
 const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -48,6 +48,7 @@ function Row({ v }: { v: PackageView }) {
           <li><IconPlane />{v.pkg.airline.name}</li>
           <li><IconHotel />Makkah: {titleCase(v.pkg.hotelMakkah.name)}</li>
           {v.pkg.hotelMadinah ? <li><IconHotel />Madinah: {titleCase(v.pkg.hotelMadinah.name)}</li> : null}
+          {v.open && v.pkg.totalSeats ? <li><IconUsers />Sisa {v.seats} dari {v.pkg.totalSeats} seat</li> : null}
         </ul>
       </div>
       <div className="pprice">

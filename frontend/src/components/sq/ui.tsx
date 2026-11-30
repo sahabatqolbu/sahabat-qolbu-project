@@ -136,7 +136,7 @@ export function PackageCard({ view }: { view: PackageView }) {
               <small>Mulai dari {view.oldPrice ? <s>{rupiah(view.oldPrice)}</s> : null}</small>
               <b>{view.price ? rupiah(view.price) : "Hubungi admin"}</b>
             </div>
-            <span className="seat">{view.open ? `Sisa ${view.seats} seat` : view.statusLabel}</span>
+            <span className="seat">{view.open ? `Sisa ${view.seats}${view.pkg.totalSeats ? `/${view.pkg.totalSeats}` : ""} seat` : view.statusLabel}</span>
           </div>
           <div className="acts">
             <Link className="btn btn-line" href={view.href}>Detail</Link>
