@@ -8,7 +8,7 @@ import { rupiah, titleCase } from "./ui";
 
 const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 const DAYS = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
-const STATUS: Record<string, string> = { SOLD_OUT: "Penuh", CLOSED: "Tutup" };
+const STATUS: Record<string, string> = { CHECK_SEAT: "Cek seat", SOLD_OUT: "Penuh", CLOSED: "Tutup" };
 
 const monthLabel = (key: string) => {
   const [y, m] = key.split("-").map(Number);
@@ -19,120 +19,113 @@ const dateLabel = (iso: string) => {
   return `${DAYS[d.getUTCDay()]}, ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0, 3)}`;
 };
 const price = (value: string) => (Number(value) > 0 ? rupiah(Number(value)) : "-");
-const same = (items: PublicPackageScheduleItem[], key: (item: PublicPackageScheduleItem) => string) =>
-  items.every((item) => key(item) === key(items[0]));
-// "PAKET TAKBIRAN 12 HARI - OPSI GARUDA SAFWA" -> program "PAKET TAKBIRAN 12 HARI", opsi "GARUDA SAFWA"
-const splitName = (name: string) => {
-  const match = name.match(/^(.*?)\s*[-–]\s*OPSI\b\s*(.*)$/i);
-  return match ? { program: match[1], option: match[2] || "" } : { program: name, option: "" };
-};
+const uniq = (values: (string | null | undefined)[]) => [...new Set(values.filter(Boolean))] as string[];
 
-type Option = { list: PublicPackageScheduleList; label: string; items: PublicPackageScheduleItem[] };
-type Program = { key: string; title: string; subtitle?: string | null; note?: string | null; options: Option[] };
+type Row = { list: PublicPackageScheduleList; items: PublicPackageScheduleItem[] };
 
-function OptionBlock({ program, option }: { program: string; option: Option }) {
-  const { items, label } = option;
-  const first = items[0];
-  const sharedHotels = same(items, (i) => `${i.hotelMakkahLabel}|${i.hotelMadinahLabel}`);
-  const sharedPrices = same(items, (i) => `${i.priceQuad}|${i.priceTriple}|${i.priceDouble}`);
-  const sharedAirline = same(items, (i) => `${i.airline?.name}|${i.route}`);
-  const sameDuration = same(items, (i) => String(i.duration));
-  const sharedNote = first.note && same(items, (i) => i.note || "") ? first.note : "";
+function ScheduleRow({ no, row }: { no: number; row: Row }) {
+  const [open, setOpen] = useState(false);
+  const { list, items } = row;
+  const name = titleCase(list.name);
+  const airlines = uniq(items.map((i) => i.airline?.name));
+  const durations = uniq(items.map((i) => (i.duration ? String(i.duration) : "")));
+  const makkah = uniq(items.map((i) => i.hotelMakkahLabel));
+  const quads = items.map((i) => Number(i.priceQuad)).filter((n) => n > 0);
   const bookable = items.filter((i) => i.effectiveStatus === "CHECK_SEAT");
-  const name = titleCase(program) + (label ? ` (opsi ${titleCase(label)})` : "");
+  const panelId = `jadwal-${list.id}`;
 
   return (
-    <div className="sopt">
-      {label ? <h4>Opsi {titleCase(label)}</h4> : null}
-      <ul className="sfacts">
-        {sharedAirline ? <li><IconPlane />{first.airline?.name || "Maskapai menyusul"}{first.route ? ` · ${first.route}` : ""}</li> : null}
-        {sharedHotels ? (
-          <>
-            <li><IconHotel />Makkah: {first.hotelMakkahLabel}</li>
-            <li><IconHotel />Madinah: {first.hotelMadinahLabel}</li>
-          </>
-        ) : null}
-      </ul>
-      {sharedPrices ? (
-        <dl className="sprices">
-          <div><dt>Quad</dt><dd>{price(first.priceQuad)}</dd></div>
-          <div><dt>Triple</dt><dd>{price(first.priceTriple)}</dd></div>
-          <div><dt>Double</dt><dd>{price(first.priceDouble)}</dd></div>
-        </dl>
+    <li className={`srow${bookable.length ? "" : " off"}`}>
+      <div className="srow-main">
+        <span className="sno">{no}</span>
+        <div className="sname">
+          <h3>{name}</h3>
+          <ul className="smeta">
+            {durations.length ? <li><IconCalendar />{durations.join(" / ")} hari</li> : null}
+            {airlines.length ? <li><IconPlane />{airlines.join(", ")}</li> : null}
+            {makkah.length ? <li><IconHotel />Makkah: {makkah.length > 1 ? `${makkah.length} pilihan hotel` : makkah[0]}</li> : null}
+          </ul>
+          <p className="sdates">
+            Berangkat: {uniq(items.map((i) => dateLabel(i.departureDate))).join(" · ")}
+          </p>
+        </div>
+        <div className="sfrom">
+          <small>Mulai dari</small>
+          <b>{quads.length ? rupiah(Math.min(...quads)) : "Hubungi admin"}</b>
+          <small>per orang, kamar Quad</small>
+        </div>
+        <div className="sacts">
+          {bookable.length ? (
+            <WaLink className="btn btn-wa" message={`Assalamualaikum, saya ingin cek seat ${name}, keberangkatan ${uniq(bookable.map((i) => dateLabel(i.departureDate))).join("; ")} ${items[0].departureDate.slice(0, 4)}`}>
+              <IconWa />Cek seat
+            </WaLink>
+          ) : (
+            <span className="soff">Tutup</span>
+          )}
+          <button type="button" className="btn btn-line" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((v) => !v)}>
+            {open ? "Tutup detail" : "Lihat detail"}
+          </button>
+        </div>
+      </div>
+      {open ? (
+        <div className="sdetail" id={panelId}>
+          {list.subtitle ? <p className="ssub">{list.subtitle}</p> : null}
+          <div className="scroll">
+            <table className="stbl">
+              <thead>
+                <tr>
+                  <th scope="col">Tanggal</th>
+                  <th scope="col">Maskapai</th>
+                  <th scope="col">Hotel</th>
+                  <th scope="col" className="n">Quad</th>
+                  <th scope="col" className="n">Triple</th>
+                  <th scope="col" className="n">Double</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((i) => (
+                  <tr key={i.id}>
+                    <td className="nw"><b>{dateLabel(i.departureDate)}</b>{i.duration ? <small>{i.duration} hari</small> : null}</td>
+                    <td>{i.airline?.name || "-"}{i.route ? <small>{i.route}</small> : null}</td>
+                    <td><small>Makkah</small>{i.hotelMakkahLabel}<small>Madinah</small>{i.hotelMadinahLabel}</td>
+                    <td className="n">{price(i.priceQuad)}</td>
+                    <td className="n">{price(i.priceTriple)}</td>
+                    <td className="n">{price(i.priceDouble)}</td>
+                    <td><span className={`sstat ${i.effectiveStatus === "CHECK_SEAT" ? "ok" : ""}`}>{STATUS[i.effectiveStatus] || i.effectiveStatus}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {uniq(items.map((i) => i.note)).map((note) => <p className="snote" key={note}>{note}</p>)}
+          {list.note ? <p className="snote">{list.note}</p> : null}
+        </div>
       ) : null}
-      {sharedHotels && sharedPrices && sharedAirline ? (
-        <ul className="schips" aria-label="Tanggal berangkat">
-          {items.map((item) => {
-            const closed = item.effectiveStatus !== "CHECK_SEAT";
-            return (
-              <li key={item.id} className={closed ? "off" : undefined}>
-                <b>{dateLabel(item.departureDate)}</b>
-                {!sameDuration && item.duration ? <small>{item.duration} hari</small> : null}
-                {closed ? <em>{STATUS[item.effectiveStatus] || item.effectiveStatus}</em> : null}
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <ul className="srows" aria-label="Tanggal berangkat">
-          {items.map((item) => {
-            const closed = item.effectiveStatus !== "CHECK_SEAT";
-            return (
-              <li key={item.id} className={closed ? "off" : undefined}>
-                <span className="sdate">
-                  <b>{dateLabel(item.departureDate)}</b>
-                  {!sameDuration && item.duration ? <small>{item.duration} hari</small> : null}
-                  {closed ? <em>{STATUS[item.effectiveStatus] || item.effectiveStatus}</em> : null}
-                </span>
-                <span className="sdet">
-                  {!sharedAirline ? <span>{item.airline?.name || "Maskapai menyusul"}</span> : null}
-                  {!sharedHotels ? <small>{item.hotelMakkahLabel} · {item.hotelMadinahLabel}</small> : null}
-                </span>
-                {!sharedPrices ? (
-                  <span className="sq4"><small>Quad</small><b>{price(item.priceQuad)}</b></span>
-                ) : null}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {sharedNote ? <p className="snote">{first.note}</p> : null}
-      {bookable.length ? (
-        <WaLink
-          className="btn btn-wa sbtn"
-          message={`Assalamualaikum, saya ingin cek seat ${name}, keberangkatan ${bookable.map((i) => dateLabel(i.departureDate)).join("; ")} ${first.departureDate.slice(0, 4)}`}
-        >
-          <IconWa />Cek seat
-        </WaLink>
-      ) : null}
-    </div>
+    </li>
   );
 }
 
-/** Paket tipe daftar jadwal: per bulan keberangkatan, opsi satu program digabung dalam satu kartu. */
+/** Paket tipe daftar jadwal: filter bulan, lalu daftar bernomor, satu baris per daftar dari dashboard. */
 export default function ScheduleBoard({ lists }: { lists: PublicPackageScheduleList[] }) {
   const months = useMemo(() => {
-    const byMonth = new Map<string, Map<string, Program>>();
+    const byMonth = new Map<string, Row[]>();
     for (const list of lists) {
-      const { program, option } = splitName(list.name);
-      for (const item of [...list.items].sort((a, b) => a.departureDate.localeCompare(b.departureDate))) {
-        const month = item.departureDate.slice(0, 7);
-        const programs = byMonth.get(month) || new Map<string, Program>();
-        const key = program.toUpperCase();
-        const entry = programs.get(key) || { key, title: program, subtitle: list.subtitle, note: list.note, options: [] };
-        let opt = entry.options.find((o) => o.list.id === list.id);
-        if (!opt) entry.options.push((opt = { list, label: option, items: [] }));
-        opt.items.push(item);
-        programs.set(key, entry);
-        byMonth.set(month, programs);
+      for (const item of list.items) {
+        const key = item.departureDate.slice(0, 7);
+        const rows = byMonth.get(key) || [];
+        let row = rows.find((r) => r.list.id === list.id);
+        if (!row) rows.push((row = { list, items: [] }));
+        row.items.push(item);
+        byMonth.set(key, rows);
       }
     }
-    const firstDate = (p: Program) => p.options.map((o) => o.items[0].departureDate).sort()[0];
     return [...byMonth.entries()]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([key, programs]) => {
-        const list = [...programs.values()].sort((a, b) => firstDate(a).localeCompare(firstDate(b)));
-        return { key, programs: list, count: list.reduce((n, p) => n + p.options.reduce((m, o) => m + o.items.length, 0), 0) };
+      .map(([key, rows]) => {
+        rows.forEach((r) => r.items.sort((a, b) => a.departureDate.localeCompare(b.departureDate)));
+        rows.sort((a, b) => a.items[0].departureDate.localeCompare(b.items[0].departureDate));
+        return { key, rows };
       });
   }, [lists]);
   const [active, setActive] = useState(months[0]?.key || "");
@@ -145,27 +138,13 @@ export default function ScheduleBoard({ lists }: { lists: PublicPackageScheduleL
         {months.map((m) => (
           <button key={m.key} type="button" role="tab" aria-selected={m.key === current.key} onClick={() => setActive(m.key)}>
             <b>{monthLabel(m.key)}</b>
-            <span>{m.programs.length} program, {m.count} tanggal</span>
+            <span>{m.rows.length} paket</span>
           </button>
         ))}
       </div>
-
-      <div className="sgrid" role="tabpanel" aria-label={monthLabel(current.key)}>
-        {current.programs.map((p) => {
-          const durations = [...new Set(p.options.flatMap((o) => o.items.map((i) => i.duration)).filter(Boolean))];
-          return (
-            <article className="scard" key={p.key}>
-              <header>
-                <h3>{titleCase(p.title)}</h3>
-                {durations.length ? <span className="sdur">{durations.join(" / ")} hari</span> : null}
-              </header>
-              {p.subtitle ? <p className="ssub">{p.subtitle}</p> : null}
-              {p.options.map((o) => <OptionBlock key={o.list.id} program={p.title} option={o} />)}
-              {p.note ? <p className="snote">{p.note}</p> : null}
-            </article>
-          );
-        })}
-      </div>
+      <ol className="slist" role="tabpanel" aria-label={monthLabel(current.key)} key={current.key}>
+        {current.rows.map((row, i) => <ScheduleRow key={row.list.id} no={i + 1} row={row} />)}
+      </ol>
       <p className="shint"><IconCalendar />Harga per orang. Seat dikonfirmasi admin lewat WhatsApp.</p>
     </div>
   );
