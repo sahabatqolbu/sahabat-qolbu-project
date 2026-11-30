@@ -29,7 +29,7 @@ export default async function PackagesPage() {
   const open = packages.map(viewPackage).filter((v) => v.open);
   const cheapest = open.length ? Math.min(...open.map((v) => v.price).filter(Boolean)) : 0;
   const months = [...new Set(open.map((v) => v.month).filter(Boolean))].sort();
-  const now = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); // tanggal WIB
+  const now = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date()); // YYYY-MM-DD WIB
   const activeLists = lists
     .map((list) => ({ ...list, items: list.items.filter((item) => item.departureDate.slice(0, 10) > now) }))
     .filter((list) => list.items.length);
