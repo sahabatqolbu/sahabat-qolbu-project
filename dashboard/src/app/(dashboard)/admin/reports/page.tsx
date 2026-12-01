@@ -78,7 +78,7 @@ export default function ReportsPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">Laporan & Statistik</h1>
+                <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">Laporan & Statistik</h1>
                 <p className="text-gray-600 mt-1">Analisis performa bisnis Sahabat Qolbu</p>
             </div>
 
@@ -91,7 +91,7 @@ export default function ReportsPage() {
                     <CardContent>
                         <div className="flex items-center justify-between">
                             <CreditCard className="w-5 h-5 text-emerald-600" />
-                            <p className="text-2xl font-bold text-gray-900">
+                            <p className="text-2xl font-semibold text-gray-900">
                                 Rp {new Intl.NumberFormat("id-ID").format(salesStats.summary.totalRevenue || 0)}
                             </p>
                         </div>
@@ -106,7 +106,7 @@ export default function ReportsPage() {
                         <div className="flex items-center justify-between">
                             <Target className="w-5 h-5 text-blue-600" />
                             <div className="text-right">
-                                <p className="text-2xl font-bold text-gray-900">{salesStats.summary.totalTransactions || 0}</p>
+                                <p className="text-2xl font-semibold text-gray-900">{salesStats.summary.totalTransactions || 0}</p>
                                 <p className="text-xs text-gray-500 mt-1">Invoice terverifikasi</p>
                             </div>
                         </div>
@@ -119,9 +119,9 @@ export default function ReportsPage() {
                     </CardHeader>
                     <CardContent>
                         <div className="flex items-center justify-between">
-                            <TrendingUp className="w-5 h-5 text-violet-600" />
+                            <TrendingUp className="w-5 h-5 text-primary-400" />
                             <div className="text-right">
-                                <p className="text-2xl font-bold text-gray-900">
+                                <p className="text-2xl font-semibold text-gray-900">
                                     Rp {new Intl.NumberFormat("id-ID").format(
                                         salesStats.summary.totalTransactions > 0
                                             ? (salesStats.summary.totalRevenue / salesStats.summary.totalTransactions)

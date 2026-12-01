@@ -39,12 +39,12 @@ export default function DashboardError({
 
   return (
     <div className="min-h-[70vh] flex items-center justify-center p-4">
-      <Card className="max-w-lg w-full shadow-lg border-red-100 dark:border-red-900/30">
+      <Card className="max-w-lg w-full shadow-sm border-red-100 dark:border-red-900/30">
         <CardHeader className="text-center pb-2">
           <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
             <AlertTriangle className="h-6 w-6" />
           </div>
-          <CardTitle className="text-xl font-bold text-gray-900 dark:text-gray-100">
+          <CardTitle className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             Halaman Gagal Dimuat
           </CardTitle>
           <CardDescription className="text-gray-500 mt-1">

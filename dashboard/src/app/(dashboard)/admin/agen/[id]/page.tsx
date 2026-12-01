@@ -257,7 +257,7 @@ export default function DetailAgenPage({ params }: PageProps) {
     const colors = [
       "bg-gray-100 text-gray-800",
       "bg-yellow-100 text-yellow-800",
-      "bg-purple-100 text-purple-800",
+      "bg-primary-50 text-primary-500",
     ];
     return colors[star] || colors[0];
   };
@@ -335,7 +335,7 @@ export default function DetailAgenPage({ params }: PageProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+            <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
               Verifikasi Data Agen
             </h1>
             <p className="text-gray-600 mt-1">
@@ -424,7 +424,7 @@ export default function DetailAgenPage({ params }: PageProps) {
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
-                <span className="text-2xl font-bold text-primary">
+                <span className="text-2xl font-semibold text-primary">
                   {agent.fullName?.charAt(0) || "A"}
                 </span>
               </div>
@@ -485,7 +485,7 @@ export default function DetailAgenPage({ params }: PageProps) {
             </div>
             <div className="text-right">
               <div className="text-sm text-gray-500">Total Jamaah</div>
-              <div className="text-3xl font-bold text-primary flex items-center gap-2">
+              <div className="text-3xl font-semibold text-primary flex items-center gap-2">
                 <Users className="h-6 w-6" />
                 {agent.totalJamaah || 0}
               </div>
@@ -613,8 +613,8 @@ export default function DetailAgenPage({ params }: PageProps) {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-pink-100 flex items-center justify-center">
-                <Instagram className="h-5 w-5 text-pink-600" />
+              <div className="h-10 w-10 rounded-lg bg-primary-50 flex items-center justify-center">
+                <Instagram className="h-5 w-5 text-primary-400" />
               </div>
               <div>
                 <p className="text-sm text-gray-500">Instagram</p>

@@ -109,7 +109,7 @@ export default function BanksPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-2">
             <Landmark className="h-8 w-8" />
             Master Bank
           </h1>
@@ -233,7 +233,7 @@ export default function BanksPage() {
             <AlertDialogTitle>Hapus Rekening Bank?</AlertDialogTitle>
             <AlertDialogDescription>
               Apakah Anda yakin ingin menghapus rekening{" "}
-              <span className="font-bold text-gray-900">
+              <span className="font-semibold text-gray-900">
                 {selectedBank?.bankName} - {selectedBank?.accountNumber}
               </span>
               ? Tindakan ini tidak dapat dibatalkan.

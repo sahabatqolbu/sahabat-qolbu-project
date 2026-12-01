@@ -194,7 +194,7 @@ export default function EditAgentLevelPage({ params }: PageProps) {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
             Edit Level Agen
           </h1>
           <p className="text-gray-600 mt-1">Ubah data {level.name}</p>

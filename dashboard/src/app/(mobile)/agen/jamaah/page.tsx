@@ -133,7 +133,7 @@ export default function JamaahListPage() {
         <div className="bg-blue-600 text-white p-6 pb-8 rounded-b-[2rem] shadow-md sticky top-0 z-10">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-2xl font-bold flex items-center gap-2">
+              <h1 className="text-2xl font-semibold flex items-center gap-2">
                 <Users className="h-7 w-7" />
                 Jamaah Saya
               </h1>
@@ -224,7 +224,7 @@ export default function JamaahListPage() {
                 return (
                   <Card
                     key={jamaah.id}
-                    className="cursor-pointer hover:shadow-md transition-colors active:scale-[0.99]"
+                    className="cursor-pointer hover:border-primary-200 transition-colors active:scale-[0.99]"
                     onClick={() => router.push(`/agen/jamaah/${jamaah.id}`)}
                   >
                     <CardContent>
@@ -241,7 +241,7 @@ export default function JamaahListPage() {
                             {profileStatus.isComplete ? (
                               <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                             ) : (
-                              <AlertCircle className="h-4 w-4 text-orange-500 flex-shrink-0" />
+                              <AlertCircle className="h-4 w-4 text-amber-500 flex-shrink-0" />
                             )}
                           </div>
 
@@ -257,7 +257,7 @@ export default function JamaahListPage() {
                               variant="outline"
                               className={`text-xs ${profileStatus.isComplete
                                 ? "bg-green-50 text-green-700 border-green-200"
-                                : "bg-orange-50 text-orange-700 border-orange-200"
+                                : "bg-amber-50 text-amber-700 border-amber-200"
                                 }`}
                             >
                               {profileStatus.isComplete ? (

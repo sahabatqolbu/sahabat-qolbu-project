@@ -222,7 +222,7 @@ export default function EditProfilePage() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-xl font-bold text-primary">
+                  <span className="text-xl font-semibold text-primary">
                     {(profile?.fullName || "A").charAt(0)}
                   </span>
                 )}

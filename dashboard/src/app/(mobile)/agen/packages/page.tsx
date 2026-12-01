@@ -50,7 +50,7 @@ const getTypeBadgeStyle = (type: string) => {
     case "PREMIUM":
       return "bg-amber-500 text-white";
     case "VIP":
-      return "bg-purple-500 text-white";
+      return "bg-primary-400 text-white";
     case "REGULAR":
       return "bg-blue-500 text-white";
     default:
@@ -91,7 +91,7 @@ export default function PackagesPage() {
                   <Package className="h-6 w-6" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold">Paket Tersedia</h1>
+                  <h1 className="text-2xl font-semibold">Paket Tersedia</h1>
                   <p className="text-sm text-white/70">
                     {filteredPackages.length} paket umroh & haji
                   </p>
@@ -104,7 +104,7 @@ export default function PackagesPage() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-white/50" />
               <Input
                 placeholder="Cari paket..."
-                className="pl-12 h-12 bg-white/15 border-white/20 text-white placeholder:text-white/50 rounded-2xl focus:bg-white/20 focus:border-white/40 transition-colors"
+                className="pl-12 h-12 bg-white/15 border-white/20 text-white placeholder:text-white/50 rounded-xl focus:bg-white/20 focus:border-white/40 transition-colors"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -118,7 +118,7 @@ export default function PackagesPage() {
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-16">
               <div className="relative">
-                <div className="relative bg-white p-4 rounded-full shadow-lg">
+                <div className="relative bg-white p-4 rounded-full shadow-sm">
                   <Loader2 className="h-8 w-8 animate-spin text-[var(--color-primary)]" />
                 </div>
               </div>
@@ -127,7 +127,7 @@ export default function PackagesPage() {
               </p>
             </div>
           ) : filteredPackages.length === 0 ? (
-            <Card className="border-0 shadow-lg bg-white/80">
+            <Card className="border-0 shadow-sm bg-white/80">
               <CardContent className="p-12 text-center">
                 <div className="w-20 h-20 bg-[var(--color-primary-100)] rounded-full flex items-center justify-center mx-auto mb-4">
                   <Package className="h-10 w-10 text-[var(--color-primary-300)]" />
@@ -191,7 +191,7 @@ export default function PackagesPage() {
                   /* FIX: Card dengan min-w-0 untuk prevent overflow */
                   <Card
                     key={pkg.id}
-                    className={`overflow-hidden border-0 shadow-md hover:shadow-lg transition-colors duration-300 cursor-pointer group min-w-0 ${
+                    className={`overflow-hidden border-0 shadow-md hover:border-primary-200 transition-colors duration-300 cursor-pointer group min-w-0 ${
                       isSoldOut ? "opacity-75" : ""
                     }`}
                     onClick={() => router.push(`/agen/packages/${pkg.id}`)}
@@ -232,7 +232,7 @@ export default function PackagesPage() {
                       {/* Discount Badge */}
                       {hasDiscount && (
                         <div className="absolute top-1.5 right-1.5">
-                          <Badge className="bg-red-500 text-white font-bold text-[9px] px-1 py-0.5 shadow-sm">
+                          <Badge className="bg-red-500 text-white font-semibold text-[9px] px-1 py-0.5 shadow-sm">
                             -{discountPercent}%
                           </Badge>
                         </div>
@@ -259,7 +259,7 @@ export default function PackagesPage() {
                       {/* Sold Out */}
                       {isSoldOut && (
                         <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                          <Badge className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5">
+                          <Badge className="bg-red-500 text-white text-[10px] font-semibold px-2 py-0.5">
                             SOLD OUT
                           </Badge>
                         </div>
@@ -280,7 +280,7 @@ export default function PackagesPage() {
                             {(originalPrice / 1000000).toFixed(1)}jt
                           </p>
                         )}
-                        <p className="text-sm font-bold text-[var(--color-primary)] leading-none">
+                        <p className="text-sm font-semibold text-[var(--color-primary)] leading-none">
                           <span className="text-[10px] font-normal">Rp</span>{" "}
                           {(finalPrice / 1000000).toFixed(1)}
                           <span className="text-[10px] font-medium">jt</span>

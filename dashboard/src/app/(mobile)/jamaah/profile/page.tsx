@@ -44,8 +44,8 @@ export default function JamaahProfilePage() {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <Skeleton className="h-8 w-32 mb-4" />
-        <Skeleton className="h-32 w-full rounded-2xl mb-4" />
-        <Skeleton className="h-48 w-full rounded-2xl" />
+        <Skeleton className="h-32 w-full rounded-xl mb-4" />
+        <Skeleton className="h-48 w-full rounded-xl" />
       </div>
     );
   }
@@ -81,14 +81,14 @@ export default function JamaahProfilePage() {
               <User className="h-10 w-10" />
             )}
           </div>
-          <h2 className="font-bold text-xl">{profile?.user?.fullName}</h2>
+          <h2 className="font-semibold text-xl">{profile?.user?.fullName}</h2>
           <p className="text-sm text-white/70">{profile?.bookingNumber}</p>
         </div>
       </div>
 
       <div className="px-4 -mt-8 space-y-4 relative z-10">
         {/* Status Badge */}
-        <Card className="border-0 shadow-lg rounded-2xl">
+        <Card className="border-0 shadow-sm rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <span className="text-sm text-gray-600">Status Pendaftaran</span>
@@ -117,7 +117,7 @@ export default function JamaahProfilePage() {
         )}
 
         {/* Personal Info */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <User className="h-4 w-4 text-[var(--color-primary)]" />
@@ -159,7 +159,7 @@ export default function JamaahProfilePage() {
         </Card>
 
         {/* Contact Info */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Phone className="h-4 w-4 text-[var(--color-primary)]" />
@@ -181,7 +181,7 @@ export default function JamaahProfilePage() {
         </Card>
 
         {/* Address */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[var(--color-primary)]" />
@@ -204,7 +204,7 @@ export default function JamaahProfilePage() {
         </Card>
 
         {/* Passport */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <CreditCard className="h-4 w-4 text-[var(--color-primary)]" />
@@ -232,7 +232,7 @@ export default function JamaahProfilePage() {
 
         {/* Mahram */}
         {profile?.mahram && (
-          <Card className="border-0 shadow-md rounded-2xl">
+          <Card className="border-0 shadow-md rounded-xl">
             <CardHeader className="pb-2">
               <CardTitle className="text-sm flex items-center gap-2">
                 <Users className="h-4 w-4 text-[var(--color-primary)]" />
@@ -247,7 +247,7 @@ export default function JamaahProfilePage() {
         )}
 
         {/* Emergency Contact */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <AlertCircle className="h-4 w-4 text-[var(--color-primary)]" />

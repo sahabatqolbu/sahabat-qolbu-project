@@ -177,7 +177,7 @@ export default function DocumentsPage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex-1">
-            <h1 className="text-lg font-bold">Upload Dokumen</h1>
+            <h1 className="text-lg font-semibold">Upload Dokumen</h1>
             <p className="text-sm opacity-80">
               {uploadedCount}/{DOCUMENT_TYPES.length} dokumen terupload
             </p>
@@ -193,7 +193,7 @@ export default function DocumentsPage() {
               <span>Dokumen Wajib</span>
               <Badge
                 variant="outline"
-                className="text-orange-600 border-orange-300"
+                className="text-amber-600 border-amber-300"
               >
                 {
                   requiredDocs.filter(
@@ -218,13 +218,13 @@ export default function DocumentsPage() {
                   className={`flex items-center justify-between p-3 rounded-lg border-2 ${
                     url
                       ? "border-green-200 bg-green-50"
-                      : "border-orange-200 bg-orange-50"
+                      : "border-amber-200 bg-amber-50"
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`h-10 w-10 rounded-lg flex items-center justify-center ${
-                        url ? "bg-green-100" : "bg-orange-100"
+                        url ? "bg-green-100" : "bg-amber-100"
                       }`}
                     >
                       {url ? (
@@ -236,7 +236,7 @@ export default function DocumentsPage() {
                       ) : (
                         <DocIcon
                           className={`h-5 w-5 ${
-                            url ? "text-green-600" : "text-orange-600"
+                            url ? "text-green-600" : "text-amber-600"
                           }`}
                         />
                       )}
@@ -245,7 +245,7 @@ export default function DocumentsPage() {
                       <p className="font-medium text-gray-900">{doc.label}</p>
                       <p
                         className={`text-xs ${
-                          url ? "text-green-600" : "text-orange-600"
+                          url ? "text-green-600" : "text-amber-600"
                         }`}
                       >
                         {url ? "Sudah diupload" : "Belum diupload"}

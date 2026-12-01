@@ -176,7 +176,7 @@ export default function AgenProfilePage() {
 
       {/* Profile Card */}
       <div className="px-4 -mt-14">
-        <Card className="border-0 shadow-lg">
+        <Card className="border-0 shadow-sm">
           <CardContent className="p-6">
             {/* Avatar & Name */}
             <div className="flex items-center gap-4 mb-4">
@@ -188,7 +188,7 @@ export default function AgenProfilePage() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <span className="text-2xl font-bold text-primary">
+                  <span className="text-2xl font-semibold text-primary">
                     {(profile?.fullName || agentData?.fullNameKtp || "A").charAt(
                       0,
                     )}
@@ -196,7 +196,7 @@ export default function AgenProfilePage() {
                 )}
               </div>
               <div className="flex-1">
-                <h2 className="text-lg font-bold text-gray-900">
+                <h2 className="text-lg font-semibold text-gray-900">
                   {profile?.fullName || agentData?.fullNameKtp || "Nama Agen"}
                 </h2>
                 <p className="text-sm text-gray-500">{profile?.email}</p>
@@ -294,8 +294,8 @@ export default function AgenProfilePage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-purple-50 flex items-center justify-center">
-                <IdCard className="h-4 w-4 text-purple-600" />
+              <div className="h-9 w-9 rounded-lg bg-primary-50 flex items-center justify-center">
+                <IdCard className="h-4 w-4 text-primary-400" />
               </div>
               <div className="flex-1">
                 <p className="text-xs text-gray-500">Nama KTP</p>
@@ -305,8 +305,8 @@ export default function AgenProfilePage() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-orange-50 flex items-center justify-center">
-                <FileText className="h-4 w-4 text-orange-600" />
+              <div className="h-9 w-9 rounded-lg bg-amber-50 flex items-center justify-center">
+                <FileText className="h-4 w-4 text-amber-600" />
               </div>
               <div className="flex-1">
                 <p className="text-xs text-gray-500">NIK</p>
@@ -320,8 +320,8 @@ export default function AgenProfilePage() {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-lg bg-pink-50 flex items-center justify-center">
-                <Calendar className="h-4 w-4 text-pink-600" />
+              <div className="h-9 w-9 rounded-lg bg-primary-50 flex items-center justify-center">
+                <Calendar className="h-4 w-4 text-primary-400" />
               </div>
               <div className="flex-1">
                 <p className="text-xs text-gray-500">Tempat, Tanggal Lahir</p>
@@ -382,7 +382,7 @@ export default function AgenProfilePage() {
             <div className="flex flex-wrap gap-2">
               {agentData?.instagram && (
                 <Badge variant="outline" className="gap-1.5 py-1.5">
-                  <Instagram className="h-3.5 w-3.5 text-pink-500" />@
+                  <Instagram className="h-3.5 w-3.5 text-primary-400" />@
                   {agentData.instagram}
                 </Badge>
               )}
@@ -458,13 +458,13 @@ export default function AgenProfilePage() {
                     </span>
                   )}
                 </div>
-                <p className="text-lg font-bold text-primary">
+                <p className="text-lg font-semibold text-primary">
                   {currentLevel?.name || "Pra-Agent"}
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-gray-500">Total Closing</p>
-                <p className="text-2xl font-bold text-primary">
+                <p className="text-2xl font-semibold text-primary">
                   {agentData?.totalClosing || 0}
                 </p>
               </div>
@@ -611,7 +611,7 @@ export default function AgenProfilePage() {
                   <p className="text-xs text-gray-500 mb-1">
                     Kode Referral Anda
                   </p>
-                  <p className="text-lg font-bold font-mono text-primary">
+                  <p className="text-lg font-semibold font-mono text-primary">
                     {agentData.referralCode}
                   </p>
                 </div>

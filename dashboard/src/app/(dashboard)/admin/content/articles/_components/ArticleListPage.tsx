@@ -127,7 +127,7 @@ export default function ArticleListPage({ basePath }: ArticleListPageProps) {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-serif font-bold text-gray-900 md:text-3xl">
+          <h1 className="flex items-center gap-2 text-2xl font-serif font-semibold text-gray-900 md:text-3xl">
             <FileText className="h-8 w-8" />
             Artikel
           </h1>

@@ -357,7 +357,7 @@ export default function PackageDetailPage() {
         {/* Content */}
         <div className="px-4 -mt-4 relative z-10 space-y-4">
           {/* Main Info Card */}
-          <Card className="border-0 shadow-lg">
+          <Card className="border-0 shadow-sm">
             <CardContent className="p-4">
               {/* Code */}
               {pkg.code && (
@@ -370,7 +370,7 @@ export default function PackageDetailPage() {
               )}
 
               {/* Title */}
-              <h1 className="text-xl font-bold text-[var(--color-primary)] leading-tight mb-3">
+              <h1 className="text-xl font-semibold text-[var(--color-primary)] leading-tight mb-3">
                 {pkg.name}
               </h1>
 
@@ -411,7 +411,7 @@ export default function PackageDetailPage() {
                         </Badge>
                       </div>
                     )}
-                    <p className="text-2xl font-bold text-[var(--color-primary)]">
+                    <p className="text-2xl font-semibold text-[var(--color-primary)]">
                       Rp {finalPrice.toLocaleString("id-ID")}
                     </p>
                   </div>
@@ -426,25 +426,25 @@ export default function PackageDetailPage() {
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div className="flex flex-col p-2 bg-gray-50 rounded border">
                     <span className="text-gray-500 font-medium">Double (2 org)</span>
-                    <span className="font-bold text-gray-900 mt-1">
+                    <span className="font-semibold text-gray-900 mt-1">
                       Rp {parseFloat(pkg?.priceDouble ? String(pkg.priceDouble) : "0").toLocaleString("id-ID")}
                     </span>
                   </div>
                   <div className="flex flex-col p-2 bg-gray-50 rounded border">
                     <span className="text-gray-500 font-medium">Triple (3 org)</span>
-                    <span className="font-bold text-gray-900 mt-1">
+                    <span className="font-semibold text-gray-900 mt-1">
                       Rp {parseFloat(pkg?.priceTriple ? String(pkg.priceTriple) : "0").toLocaleString("id-ID")}
                     </span>
                   </div>
                   <div className="flex flex-col p-2 bg-gray-50 rounded border">
                     <span className="text-gray-500 font-medium">Quad (4 org)</span>
-                    <span className="font-bold text-gray-900 mt-1">
+                    <span className="font-semibold text-gray-900 mt-1">
                       Rp {parseFloat(pkg?.priceQuad ? String(pkg.priceQuad) : "0").toLocaleString("id-ID")}
                     </span>
                   </div>
                   <div className="flex flex-col p-2 bg-gray-50 rounded border">
                     <span className="text-gray-500 font-medium">Quint (5 org)</span>
-                    <span className="font-bold text-gray-900 mt-1">
+                    <span className="font-semibold text-gray-900 mt-1">
                       Rp {parseFloat(pkg?.priceQuint ? String(pkg.priceQuint) : "0").toLocaleString("id-ID")}
                     </span>
                   </div>
@@ -462,7 +462,7 @@ export default function PackageDetailPage() {
                       </span>
                     </div>
                     <span
-                      className={`text-sm font-bold ${
+                      className={`text-sm font-semibold ${
                         remainingSeats <= 5
                           ? "text-red-500"
                           : "text-[var(--color-primary)]"

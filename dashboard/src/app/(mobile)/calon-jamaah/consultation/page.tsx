@@ -48,7 +48,7 @@ export default function CalonJamaahConsultationPage() {
       <header className="bg-[var(--color-primary)] px-5 py-8 text-white md:px-8">
         <div className="mx-auto max-w-5xl">
           <MessageCircle className="h-10 w-10" />
-          <h1 className="mt-4 text-2xl font-bold">Konsultasi Paket</h1>
+          <h1 className="mt-4 text-2xl font-semibold">Konsultasi Paket</h1>
           <p className="mt-2 max-w-2xl text-sm text-white/75">
             Flow ini sengaja dicatat di dashboard supaya admin bisa follow up dari data minat dan nomor WhatsApp yang Anda daftarkan.
           </p>
@@ -56,7 +56,7 @@ export default function CalonJamaahConsultationPage() {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-4 px-4 py-5 md:px-8">
-        <Card className="rounded-2xl border-0 shadow-sm">
+        <Card className="rounded-xl border-0 shadow-sm">
           <CardContent className="p-5">
             <div className="flex items-start gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-600">
@@ -98,7 +98,7 @@ export default function CalonJamaahConsultationPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-0 shadow-sm">
+        <Card className="rounded-xl border-0 shadow-sm">
           <CardContent className="p-5">
             <div className="flex items-center gap-2 font-semibold text-gray-900">
               <Heart className="h-5 w-5 text-[var(--color-primary)]" />

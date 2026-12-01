@@ -445,7 +445,7 @@ export default function AdminRemindersPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-2">
             <Bell className="h-8 w-8" />
             Pengingat
           </h1>
@@ -494,7 +494,7 @@ export default function AdminRemindersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <span className="text-2xl font-bold">
+              <span className="text-2xl font-semibold">
                 {currentStats.total || 0}
               </span>
             </CardContent>
@@ -512,7 +512,7 @@ export default function AdminRemindersPage() {
             <CardContent>
               <div className="flex items-center gap-2">
                 <Clock className="h-5 w-5 text-red-500" />
-                <span className="text-2xl font-bold text-red-600">
+                <span className="text-2xl font-semibold text-red-600">
                   {currentStats.urgent || 0}
                 </span>
               </div>
@@ -531,7 +531,7 @@ export default function AdminRemindersPage() {
             <CardContent>
               <div className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-amber-500" />
-                <span className="text-2xl font-bold text-amber-600">
+                <span className="text-2xl font-semibold text-amber-600">
                   {currentStats.withAnyIssues || 0}
                 </span>
               </div>
@@ -550,7 +550,7 @@ export default function AdminRemindersPage() {
             <CardContent>
               <div className="flex items-center gap-2">
                 <FileText className="h-5 w-5 text-blue-500" />
-                <span className="text-2xl font-bold">
+                <span className="text-2xl font-semibold">
                   {currentStats.withDocumentIssues || 0}
                 </span>
               </div>
@@ -569,7 +569,7 @@ export default function AdminRemindersPage() {
             <CardContent>
               <div className="flex items-center gap-2">
                 <CreditCard className="h-5 w-5 text-emerald-500" />
-                <span className="text-2xl font-bold">
+                <span className="text-2xl font-semibold">
                   {currentStats.withPaymentIssues || 0}
                 </span>
               </div>
@@ -795,7 +795,7 @@ export default function AdminRemindersPage() {
                           <TableCell>
                             <div className="flex items-center gap-3">
                               <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                                <span className="text-sm font-bold text-primary">
+                                <span className="text-sm font-semibold text-primary">
                                   {item.fullName?.charAt(0) || "A"}
                                 </span>
                               </div>

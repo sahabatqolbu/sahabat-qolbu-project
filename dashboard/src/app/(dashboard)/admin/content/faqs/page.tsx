@@ -218,7 +218,7 @@ export default function FAQsPage() {
   const getCategoryBadge = (category: string) => {
     const colors: Record<string, string> = {
       UMRAH: "bg-green-100 text-green-800",
-      HAJI: "bg-purple-100 text-purple-800",
+      HAJI: "bg-primary-50 text-primary-500",
       PAYMENT: "bg-blue-100 text-blue-800",
       GENERAL: "bg-gray-100 text-gray-800",
     };
@@ -230,7 +230,7 @@ export default function FAQsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold flex items-center gap-2">
             <HelpCircle className="h-8 w-8" />
             FAQ (Pertanyaan Umum)
           </h1>

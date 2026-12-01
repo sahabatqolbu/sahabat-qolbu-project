@@ -157,7 +157,7 @@ export default function CreateAirlinePage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-serif font-bold">Tambah Maskapai</h1>
+          <h1 className="text-3xl font-serif font-semibold">Tambah Maskapai</h1>
           <p className="text-gray-600">Tambah data maskapai baru</p>
         </div>
       </div>

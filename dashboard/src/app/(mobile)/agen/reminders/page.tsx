@@ -218,7 +218,7 @@ export default function AgenRemindersPage() {
             filter === "all" ? "bg-primary text-white" : "bg-white shadow-sm"
           }`}
         >
-          <p className="text-lg font-bold">{stats.total || 0}</p>
+          <p className="text-lg font-semibold">{stats.total || 0}</p>
           <p className="text-[10px]">Total</p>
         </button>
         <button
@@ -227,7 +227,7 @@ export default function AgenRemindersPage() {
             filter === "urgent" ? "bg-red-500 text-white" : "bg-white shadow-sm"
           }`}
         >
-          <p className="text-lg font-bold">{stats.urgent || 0}</p>
+          <p className="text-lg font-semibold">{stats.urgent || 0}</p>
           <p className="text-[10px]">Urgent</p>
         </button>
         <button
@@ -238,7 +238,7 @@ export default function AgenRemindersPage() {
               : "bg-white shadow-sm"
           }`}
         >
-          <p className="text-lg font-bold">{stats.withDocumentIssues || 0}</p>
+          <p className="text-lg font-semibold">{stats.withDocumentIssues || 0}</p>
           <p className="text-[10px]">Dokumen</p>
         </button>
         <button
@@ -249,7 +249,7 @@ export default function AgenRemindersPage() {
               : "bg-white shadow-sm"
           }`}
         >
-          <p className="text-lg font-bold">{stats.withPaymentIssues || 0}</p>
+          <p className="text-lg font-semibold">{stats.withPaymentIssues || 0}</p>
           <p className="text-[10px]">Bayar</p>
         </button>
       </div>

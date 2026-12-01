@@ -158,7 +158,7 @@ export default function PackageContentEditor({
                 className="grid gap-4 rounded-lg border bg-slate-50/60 p-4 md:grid-cols-[170px_minmax(0,1fr)]"
               >
                 <div>
-                  <p className="text-sm font-bold text-primary">
+                  <p className="text-sm font-semibold text-primary">
                     Hari {day.dayNumber}
                   </p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">

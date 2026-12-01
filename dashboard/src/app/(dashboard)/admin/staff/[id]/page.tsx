@@ -144,7 +144,7 @@ export default function StaffDetailPage({ params }: PageProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">{staff.fullName}</h1>
+            <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">{staff.fullName}</h1>
             <div className="flex items-center gap-2 mt-1">
               <Badge
                 variant={staff.isActive ? "default" : "secondary"}

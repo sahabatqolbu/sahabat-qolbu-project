@@ -291,10 +291,10 @@ function LoginContent() {
     <div className="min-h-screen flex items-center justify-center bg-primary-900 p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full shadow-lg mb-4">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-white rounded-full shadow-sm mb-4">
             <img src="/images/icon.png" alt="Sahabat Qolbu Logo" className="w-12 h-12" />
           </div>
-          <h1 className="text-3xl font-serif font-bold text-white mb-2">Sahabat Qolbu</h1>
+          <h1 className="text-3xl font-serif font-semibold text-white mb-2">Sahabat Qolbu</h1>
           <p className="text-primary-100">Sistem Manajemen Umrah & Haji</p>
         </div>
         {children}
@@ -307,7 +307,7 @@ function LoginContent() {
 
   if (viewMode === "forgot-request") {
     return renderShell(
-      <Card className="shadow-lg">
+      <Card className="shadow-sm">
         <CardHeader>
           <button
             type="button"
@@ -346,7 +346,7 @@ function LoginContent() {
 
   if (viewMode === "forgot-reset") {
     return renderShell(
-      <Card className="shadow-lg">
+      <Card className="shadow-sm">
         <CardHeader>
           <button
             type="button"
@@ -397,7 +397,7 @@ function LoginContent() {
   }
 
   return renderShell(
-    <Card className="shadow-lg">
+    <Card className="shadow-sm">
       <CardHeader>
         <div className="grid grid-cols-2 rounded-xl bg-gray-100 p-1">
           <button
@@ -572,7 +572,7 @@ function GoogleButton({
       size="lg"
       onClick={onClick}
     >
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-sm font-bold text-blue-600">
+      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-sm font-semibold text-blue-600">
         G
       </span>
       {label}

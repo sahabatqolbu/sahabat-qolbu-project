@@ -47,19 +47,19 @@ const EVENT_COLORS: Record<string, string> = {
   blue: "bg-blue-500 text-white",
   red: "bg-red-500 text-white",
   yellow: "bg-yellow-500 text-white",
-  purple: "bg-purple-500 text-white",
-  orange: "bg-orange-500 text-white",
-  pink: "bg-pink-500 text-white",
+  purple: "bg-primary-400 text-white",
+  orange: "bg-amber-500 text-white",
+  pink: "bg-primary-400 text-white",
 };
 
 const EVENT_BG_COLORS: Record<string, { bg: string; text: string }> = {
   PACKAGE: { bg: "bg-green-100", text: "text-green-800" },
   ITINERARY: { bg: "bg-blue-100", text: "text-blue-800" },
   DEADLINE: { bg: "bg-yellow-100", text: "text-yellow-800" },
-  MANASIK: { bg: "bg-purple-100", text: "text-purple-800" },
-  MEETING: { bg: "bg-orange-100", text: "text-orange-800" },
+  MANASIK: { bg: "bg-primary-50", text: "text-primary-500" },
+  MEETING: { bg: "bg-amber-100", text: "text-amber-800" },
   ANNOUNCEMENT: { bg: "bg-red-100", text: "text-red-800" },
-  EVENT: { bg: "bg-pink-100", text: "text-pink-800" },
+  EVENT: { bg: "bg-primary-50", text: "text-primary-500" },
   OTHER: { bg: "bg-gray-100", text: "text-gray-800" },
 };
 
@@ -115,7 +115,7 @@ export function CalendarGrid({
     <Card className="p-4">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold">
+        <h2 className="text-xl font-semibold">
           {format(currentDate, "MMMM yyyy", { locale: id })}
         </h2>
         <div className="flex items-center gap-2">
@@ -175,7 +175,7 @@ export function CalendarGrid({
                 className={cn(
                   "text-sm font-medium mb-1",
                   !isCurrentMonth && "text-gray-400",
-                  isToday && "text-primary font-bold",
+                  isToday && "text-primary font-semibold",
                   hasEvents &&
                     isCurrentMonth &&
                     EVENT_BG_COLORS[primaryEventType]?.text,
@@ -186,7 +186,7 @@ export function CalendarGrid({
 
               {/* Event count badge */}
               {hasEvents && dayEvents.length > 1 && (
-                <span className="absolute top-0 right-1 h-5 w-5 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-bold">
+                <span className="absolute top-0 right-1 h-5 w-5 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-semibold">
                   {dayEvents.length}
                 </span>
               )}
@@ -235,7 +235,7 @@ export function CalendarGrid({
           <span>Deadline</span>
         </div>
         <div className="flex items-center gap-1 text-xs">
-          <div className="w-3 h-3 rounded bg-purple-500"></div>
+          <div className="w-3 h-3 rounded bg-primary-400"></div>
           <span>Event</span>
         </div>
       </div>

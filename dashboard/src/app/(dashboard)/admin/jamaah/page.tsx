@@ -558,7 +558,7 @@ export default function JamaahPage() {
 
     return (
       <div className="flex flex-col gap-0.5">
-        <div className="flex items-center gap-1.5 text-orange-600">
+        <div className="flex items-center gap-1.5 text-amber-600">
           <AlertCircle className="h-4 w-4" />
           <span className="text-xs font-medium">Belum Lengkap</span>
         </div>
@@ -601,12 +601,12 @@ export default function JamaahPage() {
         icon: FileText,
       },
       PENDING_PAYMENT: {
-        class: "bg-orange-100 text-orange-700 border-orange-300",
+        class: "bg-amber-100 text-amber-700 border-amber-300",
         label: "Pending Bayar",
         icon: Clock,
       },
       VERIFIED: {
-        class: "bg-cyan-100 text-cyan-700 border-cyan-300",
+        class: "bg-primary-50 text-primary-500 border-primary-200",
         label: "Verified",
         icon: CheckCircle,
       },
@@ -666,7 +666,7 @@ export default function JamaahPage() {
                 <div className="bg-gray-50 p-4 rounded-lg border space-y-2">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Booking:</span>
-                    <span className="font-mono font-bold text-primary">
+                    <span className="font-mono font-semibold text-primary">
                       {deleteDialog.jamaah.bookingNumber}
                     </span>
                   </div>
@@ -724,7 +724,7 @@ export default function JamaahPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-3">
             <Users className="h-8 w-8 text-primary" />
             Data Jamaah
           </h1>
@@ -753,7 +753,7 @@ export default function JamaahPage() {
       {/* Stats Cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         <Card
-          className="cursor-pointer hover:shadow-md transition-shadow"
+          className="cursor-pointer hover:border-primary-200 transition-colors"
           onClick={() => clearAllFilters()}
         >
           <CardHeader className="pb-2">
@@ -762,13 +762,13 @@ export default function JamaahPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <Users className="h-5 w-5 text-primary" />
-              <p className="text-2xl font-bold">{stats.total}</p>
+              <p className="text-2xl font-semibold">{stats.total}</p>
             </div>
           </CardContent>
         </Card>
 
         <Card
-          className="cursor-pointer hover:shadow-md transition-shadow"
+          className="cursor-pointer hover:border-primary-200 transition-colors"
           onClick={() => {
             clearAllFilters();
             setStatusPaymentFilter("LUNAS");
@@ -780,13 +780,13 @@ export default function JamaahPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <CheckCircle className="h-5 w-5 text-green-600" />
-              <p className="text-2xl font-bold text-green-600">{stats.lunas}</p>
+              <p className="text-2xl font-semibold text-green-600">{stats.lunas}</p>
             </div>
           </CardContent>
         </Card>
 
         <Card
-          className="cursor-pointer hover:shadow-md transition-shadow"
+          className="cursor-pointer hover:border-primary-200 transition-colors"
           onClick={() => {
             clearAllFilters();
             setStatusPaymentFilter("CICILAN");
@@ -798,13 +798,13 @@ export default function JamaahPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <Clock className="h-5 w-5 text-yellow-600" />
-              <p className="text-2xl font-bold text-yellow-600">{stats.cicilan}</p>
+              <p className="text-2xl font-semibold text-yellow-600">{stats.cicilan}</p>
             </div>
           </CardContent>
         </Card>
 
         <Card
-          className="cursor-pointer hover:shadow-md transition-shadow"
+          className="cursor-pointer hover:border-primary-200 transition-colors"
           onClick={() => {
             clearAllFilters();
             setStatusPaymentFilter("BELUM_BAYAR");
@@ -816,13 +816,13 @@ export default function JamaahPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <XCircle className="h-5 w-5 text-red-600" />
-              <p className="text-2xl font-bold text-red-600">{stats.belumBayar}</p>
+              <p className="text-2xl font-semibold text-red-600">{stats.belumBayar}</p>
             </div>
           </CardContent>
         </Card>
 
         <Card
-          className="col-span-2 md:col-span-1 cursor-pointer hover:shadow-md transition-shadow"
+          className="col-span-2 md:col-span-1 cursor-pointer hover:border-primary-200 transition-colors"
           onClick={() => {
             clearAllFilters();
             setProfileFilter("lengkap");
@@ -833,8 +833,8 @@ export default function JamaahPage() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
-              <FileText className="h-5 w-5 text-cyan-600" />
-              <p className="text-2xl font-bold text-cyan-600">{stats.profileComplete}</p>
+              <FileText className="h-5 w-5 text-primary-400" />
+              <p className="text-2xl font-semibold text-primary-400">{stats.profileComplete}</p>
             </div>
           </CardContent>
         </Card>
@@ -850,7 +850,7 @@ export default function JamaahPage() {
                 <p className="text-sm font-medium text-red-700">
                   Total Outstanding
                 </p>
-                <p className="text-xl font-bold text-red-600">
+                <p className="text-xl font-semibold text-red-600">
                   {formatRupiah(stats.totalOutstanding)}
                 </p>
               </div>
@@ -1293,7 +1293,7 @@ export default function JamaahPage() {
                     >
                       <TableCell>
                         <div>
-                          <p className="font-mono font-bold text-primary text-sm group-hover:underline">
+                          <p className="font-mono font-semibold text-primary text-sm group-hover:underline">
                             {jamaah.bookingNumber}
                           </p>
                           <p className="text-xs text-gray-400">
@@ -1339,11 +1339,11 @@ export default function JamaahPage() {
                                   : jamaah.packageType === "SEMI_MANDIRI"
                                     ? "bg-blue-50 text-blue-700 border-blue-300"
                                     : jamaah.packageType === "FLEKSIBILITAS"
-                                      ? "bg-purple-50 text-purple-700 border-purple-300"
+                                      ? "bg-primary-50 text-primary-500 border-primary-200"
                                       : jamaah.packageType === "KONSORSIUM"
-                                        ? "bg-orange-50 text-orange-700 border-orange-300"
+                                        ? "bg-amber-50 text-amber-700 border-amber-300"
                                         : jamaah.packageType === "LA"
-                                          ? "bg-cyan-50 text-cyan-700 border-cyan-300"
+                                          ? "bg-primary-50 text-primary-500 border-primary-200"
                                           : "bg-gray-50 text-gray-700 border-gray-300"
                                 }`}
                             >
@@ -1387,7 +1387,7 @@ export default function JamaahPage() {
 
                       <TableCell className="text-right">
                         <span
-                          className={`font-bold ${parseFloat(jamaah.outstanding) > 0
+                          className={`font-semibold ${parseFloat(jamaah.outstanding) > 0
                             ? "text-red-600"
                             : "text-green-600"
                             }`}

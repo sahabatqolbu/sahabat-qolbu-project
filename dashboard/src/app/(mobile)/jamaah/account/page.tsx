@@ -174,8 +174,8 @@ export default function AccountInfoPage() {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <Skeleton className="h-8 w-32 mb-4" />
-        <Skeleton className="h-32 w-full rounded-2xl mb-4" />
-        <Skeleton className="h-48 w-full rounded-2xl" />
+        <Skeleton className="h-32 w-full rounded-xl mb-4" />
+        <Skeleton className="h-48 w-full rounded-xl" />
       </div>
     );
   }
@@ -185,15 +185,15 @@ export default function AccountInfoPage() {
       {/* LOGOUT COUNTDOWN OVERLAY */}
       {logoutCountdown !== null && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl p-8 text-center max-w-sm w-full shadow-lg animate-in fade-in zoom-in duration-300">
+          <div className="bg-white rounded-xl p-8 text-center max-w-sm w-full shadow-sm animate-in fade-in zoom-in duration-300">
             <div className="h-20 w-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="h-10 w-10 text-green-600" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">
               Password Berhasil Diubah!
             </h2>
             <p className="text-gray-600 mb-4">Anda akan logout dalam</p>
-            <div className="text-5xl font-bold text-[var(--color-primary)] mb-4">
+            <div className="text-5xl font-semibold text-[var(--color-primary)] mb-4">
               {logoutCountdown}
             </div>
             <p className="text-sm text-gray-500">
@@ -220,7 +220,7 @@ export default function AccountInfoPage() {
 
       <div className="p-4 space-y-4">
         {/* Profile Card */}
-        <Card className="border-0 shadow-md rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-md rounded-xl overflow-hidden">
           <div className="bg-[var(--color-primary)] p-6 text-white">
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 rounded-full bg-white/20 flex items-center justify-center">
@@ -235,7 +235,7 @@ export default function AccountInfoPage() {
                 )}
               </div>
               <div>
-                <h2 className="font-bold text-lg">
+                <h2 className="font-semibold text-lg">
                   {profile?.user?.fullName || user?.fullName}
                 </h2>
                 <p className="text-sm text-white/70">
@@ -247,7 +247,7 @@ export default function AccountInfoPage() {
         </Card>
 
         {/* Account Info */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Shield className="h-4 w-4 text-[var(--color-primary)]" />
@@ -298,7 +298,7 @@ export default function AccountInfoPage() {
         </Card>
 
         {/* Security */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
               <Key className="h-4 w-4 text-[var(--color-primary)]" />

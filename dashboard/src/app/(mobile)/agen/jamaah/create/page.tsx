@@ -157,7 +157,7 @@ export default function CreateJamaahPage() {
               </Button>
             </Link>
             <div className="flex-1">
-              <h1 className="text-2xl font-bold flex items-center gap-2">
+              <h1 className="text-2xl font-semibold flex items-center gap-2">
                 <UserPlus className="h-7 w-7" />
                 Daftar Jamaah Baru
               </h1>
@@ -367,7 +367,7 @@ export default function CreateJamaahPage() {
                                   {formatCurrency(selectedPackage.price)}
                                 </p>
                               )}
-                            <p className="font-bold text-blue-600">
+                            <p className="font-semibold text-blue-600">
                               {formatCurrency(
                                 selectedPackage.discountPrice ||
                                   selectedPackage.price,
@@ -387,7 +387,7 @@ export default function CreateJamaahPage() {
           <div className="sticky bottom-20">
             <Button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg h-14 text-lg"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white shadow-sm h-14 text-lg"
               disabled={createMutation.isPending}
             >
               {createMutation.isPending ? (

@@ -17,5 +17,5 @@ export default function CreatePackageSchedulePage() {
     onSuccess: () => { toast({ title: "Daftar jadwal berhasil dibuat" }); router.push("/admin/packages"); },
     onError: (error: any) => toast({ variant: "destructive", title: "Gagal menyimpan", description: error.response?.data?.message || "Periksa kembali semua baris jadwal." }),
   });
-  return <div className="space-y-6"><div><Link href="/admin/packages"><Button variant="ghost" className="mb-3"><ArrowLeft className="mr-2 h-4 w-4" />Kembali</Button></Link><h1 className="text-3xl font-bold">Buat Daftar Jadwal Bulanan</h1><p className="mt-1 text-gray-500">Masukkan banyak tanggal keberangkatan dalam satu program.</p></div><PackageScheduleForm saving={mutation.isPending} onSubmit={(data: PackageScheduleList) => mutation.mutate(data)} /></div>;
+  return <div className="space-y-6"><div><Link href="/admin/packages"><Button variant="ghost" className="mb-3"><ArrowLeft className="mr-2 h-4 w-4" />Kembali</Button></Link><h1 className="text-3xl font-semibold">Buat Daftar Jadwal Bulanan</h1><p className="mt-1 text-gray-500">Masukkan banyak tanggal keberangkatan dalam satu program.</p></div><PackageScheduleForm saving={mutation.isPending} onSubmit={(data: PackageScheduleList) => mutation.mutate(data)} /></div>;
 }

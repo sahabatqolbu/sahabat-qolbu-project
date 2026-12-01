@@ -354,7 +354,7 @@ export default function CreatePackagePage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
             Tambah Paket Umrah
           </h1>
           <p className="text-gray-600 mt-1">Buat paket perjalanan umrah baru</p>
@@ -459,17 +459,17 @@ export default function CreatePackagePage() {
                               </Badge>
                             </SelectItem>
                             <SelectItem value="SEMI_MANDIRI">
-                              <Badge className="bg-orange-100 text-orange-800">
+                              <Badge className="bg-amber-100 text-amber-800">
                                 Semi Mandiri
                               </Badge>
                             </SelectItem>
                             <SelectItem value="FLEKSIBILITAS">
-                              <Badge className="bg-purple-100 text-purple-800">
+                              <Badge className="bg-primary-50 text-primary-500">
                                 Fleksibilitas
                               </Badge>
                             </SelectItem>
                             <SelectItem value="KONSORSIUM">
-                              <Badge className="bg-indigo-100 text-indigo-800">
+                              <Badge className="bg-primary-50 text-primary-500">
                                 Konsorsium
                               </Badge>
                             </SelectItem>
@@ -901,7 +901,7 @@ export default function CreatePackagePage() {
                           type="number"
                           min={1}
                           placeholder="1"
-                          className="bg-white border-amber-300 text-center font-bold"
+                          className="bg-white border-amber-300 text-center font-semibold"
                           {...register("pinnedOrder", { valueAsNumber: true })}
                         />
                       </div>

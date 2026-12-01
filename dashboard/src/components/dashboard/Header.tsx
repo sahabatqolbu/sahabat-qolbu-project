@@ -53,7 +53,7 @@ export function Header() {
           {/* Logo (Mobile) */}
           <div className="md:hidden flex items-center gap-2">
             <img src="/images/icon.png" alt="" className="h-7 w-7 object-contain" />
-            <span className="font-serif font-bold text-primary">
+            <span className="font-serif font-semibold text-primary">
               Sahabat Qolbu
             </span>
           </div>

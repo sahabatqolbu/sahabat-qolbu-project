@@ -517,7 +517,7 @@ export default function EditJamaahPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-serif font-bold text-gray-900">
+            <h1 className="text-2xl font-serif font-semibold text-gray-900">
               Edit Data Jamaah
             </h1>
             <p className="text-gray-500 font-mono">{bookingNumber}</p>
@@ -1210,7 +1210,7 @@ export default function EditJamaahPage() {
                 <div className="p-4 bg-primary/5 rounded-lg">
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-medium">Harga Final</span>
-                    <span className="text-2xl font-bold text-primary">
+                    <span className="text-2xl font-semibold text-primary">
                       {formatRupiah(calculateHargaFinal())}
                     </span>
                   </div>
@@ -1231,7 +1231,7 @@ export default function EditJamaahPage() {
                     <div className="flex justify-between">
                       <span className="text-gray-600">Sisa Tagihan</span>
                       <span
-                        className={`font-bold ${
+                        className={`font-semibold ${
                           calculateHargaFinal() -
                             parseFloat(jamaah.totalPayment || "0") >
                           0

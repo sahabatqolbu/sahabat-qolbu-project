@@ -219,7 +219,7 @@ export default function WebsiteContentPage() {
     <div className="space-y-6 pb-24">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 md:text-3xl">Konten Website</h1>
+          <h1 className="text-2xl font-semibold text-gray-900 md:text-3xl">Konten Website</h1>
           <p className="mt-1 max-w-2xl text-gray-600">
             Ubah teks dan foto halaman publik sahabatqolbu.com. Kolom yang dikosongkan memakai teks bawaan. Kontak, alamat, dan nomor PPIU diambil dari Profil Perusahaan.
           </p>

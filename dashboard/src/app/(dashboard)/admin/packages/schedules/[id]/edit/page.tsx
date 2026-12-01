@@ -23,5 +23,5 @@ export default function EditPackageSchedulePage({ params }: { params: Promise<{ 
   });
   const value = query.data?.data as PackageScheduleList | undefined;
   if (query.isLoading) return <div className="flex min-h-[50vh] items-center justify-center"><Loader2 className="h-7 w-7 animate-spin" /></div>;
-  return <div className="space-y-6"><div><Link href="/admin/packages"><Button variant="ghost" className="mb-3"><ArrowLeft className="mr-2 h-4 w-4" />Kembali</Button></Link><h1 className="text-3xl font-bold">Edit Daftar Jadwal</h1><p className="mt-1 text-gray-500">Perubahan tersimpan untuk seluruh baris dalam daftar ini.</p></div>{value ? <PackageScheduleForm value={value} saving={mutation.isPending} onSubmit={(data) => mutation.mutate(data)} /> : <p>Daftar jadwal tidak ditemukan.</p>}</div>;
+  return <div className="space-y-6"><div><Link href="/admin/packages"><Button variant="ghost" className="mb-3"><ArrowLeft className="mr-2 h-4 w-4" />Kembali</Button></Link><h1 className="text-3xl font-semibold">Edit Daftar Jadwal</h1><p className="mt-1 text-gray-500">Perubahan tersimpan untuk seluruh baris dalam daftar ini.</p></div>{value ? <PackageScheduleForm value={value} saving={mutation.isPending} onSubmit={(data) => mutation.mutate(data)} /> : <p>Daftar jadwal tidak ditemukan.</p>}</div>;
 }

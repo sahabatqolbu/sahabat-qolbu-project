@@ -41,7 +41,7 @@ export default function CalonJamaahPackagesPage() {
     <div className="min-h-screen bg-gray-50 pb-24 md:pb-8">
       <header className="border-b bg-white px-4 py-4 md:px-8">
         <div className="mx-auto max-w-7xl">
-          <h1 className="text-xl font-bold text-gray-900">Pilih Paket Umrah</h1>
+          <h1 className="text-xl font-semibold text-gray-900">Pilih Paket Umrah</h1>
           <p className="mt-1 text-sm text-gray-500">
             Simpan paket dulu, konsultasi, atau daftar saat sudah cocok.
           </p>
@@ -60,10 +60,10 @@ export default function CalonJamaahPackagesPage() {
       <main className="mx-auto max-w-7xl space-y-4 px-4 py-5 md:grid md:grid-cols-2 md:gap-5 md:space-y-0 md:px-8 lg:grid-cols-3">
         {isLoading ? (
           Array.from({ length: 6 }).map((_, index) => (
-            <Skeleton key={index} className="h-72 rounded-2xl" />
+            <Skeleton key={index} className="h-72 rounded-xl" />
           ))
         ) : filtered.length === 0 ? (
-          <Card className="rounded-2xl border-0 shadow-sm md:col-span-2 lg:col-span-3">
+          <Card className="rounded-xl border-0 shadow-sm md:col-span-2 lg:col-span-3">
             <CardContent className="p-10 text-center">
               <Package className="mx-auto h-12 w-12 text-gray-300" />
               <p className="mt-3 font-medium text-gray-800">Paket tidak ditemukan</p>
@@ -75,7 +75,7 @@ export default function CalonJamaahPackagesPage() {
             const primaryImage = pkg.images?.find((img) => img.isPrimary) || pkg.images?.[0];
             return (
               <Link key={pkg.id} href={`/calon-jamaah/packages/${packageSlug(pkg)}`}>
-                <Card className="h-full overflow-hidden rounded-2xl border-0 shadow-sm transition hover:shadow-md">
+                <Card className="h-full overflow-hidden rounded-xl border-0 shadow-sm transition hover:border-primary-200">
                   <div className="h-56 bg-gray-50">
                     {primaryImage?.imageUrl ? (
                       <img
@@ -108,7 +108,7 @@ export default function CalonJamaahPackagesPage() {
                     </div>
                     <div className="mt-4 border-t pt-3">
                       <p className="text-xs text-gray-500">Mulai dari</p>
-                      <p className="text-lg font-bold text-[var(--color-primary)]">
+                      <p className="text-lg font-semibold text-[var(--color-primary)]">
                         {money(pkg.discountPrice || pkg.price)}
                       </p>
                     </div>

@@ -270,7 +270,7 @@ export default function JamaahOnboardingPage() {
       {/* Header */}
       <div className="bg-[var(--color-primary)] text-white p-4 pb-6">
         <div className="max-w-lg mx-auto">
-          <h1 className="text-lg font-bold mb-1">Pendaftaran Jamaah</h1>
+          <h1 className="text-lg font-semibold mb-1">Pendaftaran Jamaah</h1>
           <p className="text-sm text-white/70">Lengkapi data Anda</p>
 
           {/* Save Indicator */}

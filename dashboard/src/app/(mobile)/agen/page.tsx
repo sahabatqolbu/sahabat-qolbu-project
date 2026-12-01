@@ -25,7 +25,7 @@ import {
   Star,
   ChevronRight,
   User,
-  Sparkles,
+  Pin,
   Target,
   Gift,
   ArrowUpRight,
@@ -122,7 +122,7 @@ export default function AgenDashboardPage() {
       <div className="flex items-center justify-center min-h-screen bg-gray-50">
         <div className="text-center">
           <div className="relative">
-            <div className="relative bg-white p-4 rounded-full shadow-lg">
+            <div className="relative bg-white p-4 rounded-full shadow-sm">
               <Loader2 className="h-8 w-8 animate-spin text-[var(--color-primary)]" />
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function AgenDashboardPage() {
   if (!isApproved && agentData?.status === "PENDING") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <Card className="max-w-sm w-full border-0 shadow-md rounded-3xl overflow-hidden">
+        <Card className="max-w-sm w-full border-0 shadow-md rounded-xl overflow-hidden">
           <CardContent className="p-6 text-center">
             <div className="relative mx-auto mb-6">
               <div className="h-20 w-20 rounded-full bg-amber-50 flex items-center justify-center mx-auto">
@@ -158,7 +158,7 @@ export default function AgenDashboardPage() {
               </div>
             </div>
 
-            <h1 className="text-xl font-bold text-[var(--color-primary)] mb-2">
+            <h1 className="text-xl font-semibold text-[var(--color-primary)] mb-2">
               Menunggu Approval
             </h1>
             <p className="text-sm text-gray-500 mb-6 leading-relaxed">
@@ -166,7 +166,7 @@ export default function AgenDashboardPage() {
               disetujui.
             </p>
 
-            <div className="bg-amber-50 rounded-2xl p-4 mb-6">
+            <div className="bg-amber-50 rounded-xl p-4 mb-6">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-amber-700">Status</span>
                 <Badge className="bg-amber-100 text-amber-700 border-0 text-xs">
@@ -206,12 +206,12 @@ export default function AgenDashboardPage() {
   ) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
-        <Card className="max-w-sm w-full border-0 shadow-md rounded-3xl overflow-hidden">
+        <Card className="max-w-sm w-full border-0 shadow-md rounded-xl overflow-hidden">
           <div className="bg-[var(--color-primary)] p-6 text-white text-center">
             <div className="h-16 w-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-4">
               <Award className="h-8 w-8" />
             </div>
-            <h1 className="text-xl font-bold mb-1">Selamat!</h1>
+            <h1 className="text-xl font-semibold mb-1">Selamat!</h1>
             <p className="text-sm text-white/80">Akun Anda Diapprove</p>
             <div className="flex items-center justify-center gap-1 mt-3">
               {Array.from({ length: selectedLevel?.star || 0 }).map((_, i) => (
@@ -225,7 +225,7 @@ export default function AgenDashboardPage() {
           </div>
 
           <CardContent className="p-5">
-            <div className="bg-blue-50 rounded-2xl p-4 mb-5">
+            <div className="bg-blue-50 rounded-xl p-4 mb-5">
               <div className="flex items-start gap-3">
                 <AlertCircle className="h-5 w-5 text-blue-600 mt-0.5 flex-shrink-0" />
                 <div className="text-xs text-blue-800">
@@ -294,7 +294,7 @@ export default function AgenDashboardPage() {
           <div className="flex items-center justify-between mb-1 md:mb-0">
             <div>
               <p className="text-xs md:text-sm text-white/60">Selamat datang,</p>
-              <h1 className="text-lg md:text-3xl font-bold">
+              <h1 className="text-lg md:text-3xl font-semibold">
                 {profile?.fullName?.split(" ")[0] || "Agen"}
               </h1>
             </div>
@@ -329,7 +329,7 @@ export default function AgenDashboardPage() {
       {/* Content */}
       <div className="px-4 md:px-8 -mt-14 md:-mt-16 space-y-4 md:space-y-6 relative z-10 max-w-7xl mx-auto">
         {/* Level Card */}
-        <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-sm rounded-xl overflow-hidden">
           <CardContent className="p-0">
             <div className="bg-[var(--color-primary)] text-white p-4">
               <div className="flex items-center justify-between mb-3">
@@ -341,7 +341,7 @@ export default function AgenDashboardPage() {
                     <p className="text-[10px] text-white/60">
                       Level
                     </p>
-                    <p className="text-sm font-bold">
+                    <p className="text-sm font-semibold">
                       {currentStar === 0
                         ? "Pra-Agent"
                         : `Bintang ${currentStar}`}
@@ -370,7 +370,7 @@ export default function AgenDashboardPage() {
                     <span className="text-[10px] text-white/70">
                       Progress ke Level {currentStar + 1}
                     </span>
-                    <span className="text-xs font-bold">
+                    <span className="text-xs font-semibold">
                       {totalClosing}/{nextLevelClosing}
                     </span>
                   </div>
@@ -399,24 +399,24 @@ export default function AgenDashboardPage() {
 
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-2.5 md:gap-4">
-          <Card className="border-0 shadow-md rounded-2xl">
+          <Card className="border-0 shadow-md rounded-xl">
             <CardContent className="p-3 md:p-4 text-center">
               <div className="h-9 w-9 md:h-11 md:w-11 rounded-xl bg-blue-50 flex items-center justify-center mx-auto mb-2">
                 <Users className="h-4 w-4 md:h-5 md:w-5 text-blue-600" />
               </div>
-              <p className="text-xl md:text-2xl font-bold text-[var(--color-primary)]">
+              <p className="text-xl md:text-2xl font-semibold text-[var(--color-primary)]">
                 {profile?.totalJamaah || 0}
               </p>
               <p className="text-[10px] md:text-xs text-gray-500">Jamaah</p>
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-md rounded-2xl">
+          <Card className="border-0 shadow-md rounded-xl">
             <CardContent className="p-3 md:p-4 text-center">
               <div className="h-9 w-9 md:h-11 md:w-11 rounded-xl bg-emerald-50 flex items-center justify-center mx-auto mb-2">
                 <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-emerald-600" />
               </div>
-              <p className="text-xl md:text-2xl font-bold text-[var(--color-primary)]">
+              <p className="text-xl md:text-2xl font-semibold text-[var(--color-primary)]">
                 {totalClosing}
               </p>
               <p className="text-[10px] md:text-xs text-gray-500">Closing</p>
@@ -424,12 +424,12 @@ export default function AgenDashboardPage() {
           </Card>
 
           <Link href="/agen/commissions">
-            <Card className="border-0 shadow-md rounded-2xl h-full">
+            <Card className="border-0 shadow-md rounded-xl h-full">
               <CardContent className="p-3 md:p-4 text-center h-full flex flex-col justify-center">
                 <div className="h-9 w-9 md:h-11 md:w-11 rounded-xl bg-[var(--color-secondary)]/10 flex items-center justify-center mx-auto mb-2">
                   <Wallet className="h-4 w-4 md:h-5 md:w-5 text-[var(--color-secondary-600)]" />
                 </div>
-                <p className="text-sm md:text-base font-bold text-[var(--color-primary)]">
+                <p className="text-sm md:text-base font-semibold text-[var(--color-primary)]">
                   Rp 0
                 </p>
                 <p className="text-[10px] md:text-xs text-gray-500">Komisi</p>
@@ -440,14 +440,14 @@ export default function AgenDashboardPage() {
 
         {/* Quick Action - CTA */}
         <Link href="/agen/jamaah/create">
-          <Card className="border-0 shadow-lg rounded-2xl bg-[var(--color-secondary)] overflow-hidden">
+          <Card className="border-0 shadow-sm rounded-xl bg-[var(--color-secondary)] overflow-hidden">
             <CardContent className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="h-11 w-11 rounded-xl bg-white/20 flex items-center justify-center">
                   <Plus className="h-6 w-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-white">Tambah Jamaah</p>
+                  <p className="text-sm font-semibold text-white">Tambah Jamaah</p>
                   <p className="text-[10px] text-white/70">
                     Daftarkan jamaah baru
                   </p>
@@ -466,7 +466,7 @@ export default function AgenDashboardPage() {
             </h2>
             <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-4">
               <Link href="/agen/jamaah">
-                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                   <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-blue-50 flex items-center justify-center mb-1.5">
                     <Users className="h-5 w-5 text-blue-600" />
                   </div>
@@ -477,9 +477,9 @@ export default function AgenDashboardPage() {
               </Link>
 
               <Link href="/agen/packages">
-                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                  <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-purple-50 flex items-center justify-center mb-1.5">
-                    <Package className="h-5 w-5 text-purple-600" />
+                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
+                  <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-primary-50 flex items-center justify-center mb-1.5">
+                    <Package className="h-5 w-5 text-primary-400" />
                   </div>
                   <p className="text-[10px] md:text-xs font-medium text-gray-600 text-center">
                     Paket
@@ -488,7 +488,7 @@ export default function AgenDashboardPage() {
               </Link>
 
               <Link href="/agen/commissions">
-                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                   <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-[var(--color-secondary)]/10 flex items-center justify-center mb-1.5">
                     <Wallet className="h-5 w-5 text-[var(--color-secondary-600)]" />
                   </div>
@@ -499,9 +499,9 @@ export default function AgenDashboardPage() {
               </Link>
 
               <Link href="/agen/website">
-                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
-                  <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-cyan-50 flex items-center justify-center mb-1.5">
-                    <Globe className="h-5 w-5 text-cyan-600" />
+                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
+                  <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-primary-50 flex items-center justify-center mb-1.5">
+                    <Globe className="h-5 w-5 text-primary-400" />
                   </div>
                   <p className="text-[10px] md:text-xs font-medium text-gray-600 text-center">
                     Website
@@ -510,7 +510,7 @@ export default function AgenDashboardPage() {
               </Link>
 
               <Link href="/agen/profile">
-                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                   <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-gray-100 flex items-center justify-center mb-1.5">
                     <User className="h-5 w-5 text-gray-600" />
                   </div>
@@ -521,7 +521,7 @@ export default function AgenDashboardPage() {
               </Link>
 
               <Link href="/agen/calendar">
-                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex flex-col items-center p-3 md:p-4 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                   <div className="h-10 w-10 md:h-11 md:w-11 rounded-xl bg-emerald-50 flex items-center justify-center mb-1.5">
                     <Calendar className="h-5 w-5 text-emerald-600" />
                   </div>
@@ -535,7 +535,7 @@ export default function AgenDashboardPage() {
 
           {/* Referral Code */}
           {agentData?.referralCode && (
-            <Card className="border-0 shadow-md rounded-2xl overflow-hidden">
+            <Card className="border-0 shadow-md rounded-xl overflow-hidden">
               <CardContent className="p-0">
                 <div className="bg-[var(--color-primary)] p-4 md:p-5 text-white h-full">
                   <div className="flex items-center gap-2 mb-3">
@@ -543,7 +543,7 @@ export default function AgenDashboardPage() {
                     <p className="text-xs md:text-sm font-medium">Kode Referral</p>
                   </div>
                   <div className="bg-white/10 rounded-xl p-3 md:p-4 flex items-center justify-between">
-                    <code className="text-lg md:text-xl font-bold tracking-widest">
+                    <code className="text-lg md:text-xl font-semibold tracking-widest">
                       {agentData.referralCode}
                     </code>
                     <Button
@@ -567,11 +567,11 @@ export default function AgenDashboardPage() {
           )}
 
           {/* Tips Card */}
-          <Card className="border-0 shadow-sm rounded-2xl bg-amber-50">
+          <Card className="border-0 shadow-sm rounded-xl bg-amber-50">
             <CardContent className="p-4 md:p-5">
               <div className="flex items-start gap-3">
                 <div className="h-8 w-8 md:h-10 md:w-10 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
-                  <Sparkles className="h-4 w-4 md:h-5 md:w-5 text-amber-600" />
+                  <Pin className="h-4 w-4 md:h-5 md:w-5 text-amber-600" />
                 </div>
                 <div>
                   <p className="text-xs md:text-sm font-semibold text-amber-800 mb-1">

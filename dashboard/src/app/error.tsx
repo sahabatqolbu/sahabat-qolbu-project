@@ -25,12 +25,12 @@ export default function RootError({
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gray-50 dark:bg-gray-950">
-      <Card className="max-w-md w-full shadow-lg border-red-100 dark:border-red-900/30">
+      <Card className="max-w-md w-full shadow-sm border-red-100 dark:border-red-900/30">
         <CardHeader className="text-center pb-2">
           <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
             <AlertTriangle className="h-6 w-6" />
           </div>
-          <CardTitle className="text-xl font-bold text-gray-900 dark:text-gray-100">
+          <CardTitle className="text-xl font-semibold text-gray-900 dark:text-gray-100">
             Terjadi Kesalahan Aplikasi
           </CardTitle>
           <CardDescription className="text-gray-500 mt-1">

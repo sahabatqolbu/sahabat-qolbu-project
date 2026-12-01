@@ -57,7 +57,7 @@ const toAssetForm = (asset: any): AssetPayload => ({
 function FormRow({ label, hint, required, children }: { label: string; hint?: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-      <Label className="text-base font-bold text-slate-950">{label}{required && <span className="ml-1 text-red-500">*</span>}</Label>
+      <Label className="text-base font-semibold text-slate-950">{label}{required && <span className="ml-1 text-red-500">*</span>}</Label>
       {hint && <p className="mt-1 text-sm leading-relaxed text-slate-500">{hint}</p>}
       <div className="mt-3">{children}</div>
     </div>
@@ -111,7 +111,7 @@ export default function AssetFormPage({ assetId }: { assetId?: number }) {
     <div className="mx-auto max-w-3xl space-y-4">
       {saveMutation.isPending && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-5 text-center shadow-lg">
+          <div className="w-full max-w-sm rounded-lg border border-slate-200 bg-white p-5 text-center shadow-sm">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-white">
               <Loader2 className="h-6 w-6 animate-spin" />
             </div>

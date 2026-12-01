@@ -25,7 +25,7 @@ export default function CalonJamaahAccountPage() {
     <div className="min-h-screen bg-gray-50 pb-24 md:pb-8">
       <header className="border-b bg-white px-4 py-4 md:px-8">
         <div className="mx-auto max-w-3xl">
-          <h1 className="text-xl font-bold text-gray-900">Akun Calon Jamaah</h1>
+          <h1 className="text-xl font-semibold text-gray-900">Akun Calon Jamaah</h1>
           <p className="mt-1 text-sm text-gray-500">
             Data dasar ini dipakai admin untuk follow up dan membantu proses pendaftaran.
           </p>
@@ -34,16 +34,16 @@ export default function CalonJamaahAccountPage() {
 
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-5 md:px-8">
         {isLoading ? (
-          <Skeleton className="h-56 rounded-2xl" />
+          <Skeleton className="h-56 rounded-xl" />
         ) : (
-          <Card className="rounded-2xl border-0 shadow-sm">
+          <Card className="rounded-xl border-0 shadow-sm">
             <CardContent className="p-5">
               <div className="flex items-center gap-4">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
                   <UserCircle className="h-9 w-9" />
                 </div>
                 <div>
-                  <p className="text-lg font-bold text-gray-900">
+                  <p className="text-lg font-semibold text-gray-900">
                     {summaryUser?.fullName || user?.fullName || "Calon Jamaah"}
                   </p>
                   <p className="text-sm text-gray-500">Status: Calon Jamaah</p>
@@ -59,7 +59,7 @@ export default function CalonJamaahAccountPage() {
           </Card>
         )}
 
-        <Card className="rounded-2xl border-0 shadow-sm">
+        <Card className="rounded-xl border-0 shadow-sm">
           <CardContent className="space-y-3 p-5">
             <Link href="/calon-jamaah/packages">
               <Button className="w-full">Lihat Paket</Button>

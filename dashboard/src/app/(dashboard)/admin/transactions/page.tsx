@@ -106,7 +106,7 @@ export default function TransactionsPage() {
         <div className="space-y-6">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">Data Transaksi</h1>
+                    <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">Data Transaksi</h1>
                     <p className="text-gray-600 mt-1">Pantau semua aliran dana dan pembayaran jamaah</p>
                 </div>
             </div>
@@ -189,7 +189,7 @@ export default function TransactionsPage() {
                                             <TableCell className="font-medium text-gray-900">
                                                 Rp {new Intl.NumberFormat("id-ID").format(tx.totalAmount)}
                                             </TableCell>
-                                            <TableCell className="text-primary font-bold">
+                                            <TableCell className="text-primary font-semibold">
                                                 Rp {new Intl.NumberFormat("id-ID").format(tx.paidAmount)}
                                             </TableCell>
                                             <TableCell>{getStatusBadge(tx.status)}</TableCell>
@@ -230,11 +230,11 @@ export default function TransactionsPage() {
                             <div className="grid grid-cols-2 gap-4 text-sm">
                                 <div className="p-3 bg-gray-50 rounded-lg">
                                     <p className="text-gray-500 mb-1">Nama Jamaah</p>
-                                    <p className="font-bold">{selectedTx.jamaah?.user?.fullName}</p>
+                                    <p className="font-semibold">{selectedTx.jamaah?.user?.fullName}</p>
                                 </div>
                                 <div className="p-3 bg-gray-50 rounded-lg">
                                     <p className="text-gray-500 mb-1">Paket</p>
-                                    <p className="font-bold">{selectedTx.package?.name}</p>
+                                    <p className="font-semibold">{selectedTx.package?.name}</p>
                                 </div>
                                 <div className="p-3 bg-gray-50 rounded-lg">
                                     <p className="text-gray-500 mb-1">Metode Bayar</p>
@@ -242,7 +242,7 @@ export default function TransactionsPage() {
                                 </div>
                                 <div className="p-3 bg-gray-50 rounded-lg">
                                     <p className="text-gray-500 mb-1">Waktu Transaksi</p>
-                                    <p className="font-bold">
+                                    <p className="font-semibold">
                                         {format(new Date(selectedTx.createdAt), "dd MMMM yyyy, HH:mm", { locale: localeId })}
                                     </p>
                                 </div>
@@ -251,13 +251,13 @@ export default function TransactionsPage() {
                             <div className="border-t pt-4 space-y-2">
                                 <div className="flex justify-between text-lg">
                                     <span>Total Tagihan:</span>
-                                    <span className="font-bold">Rp {new Intl.NumberFormat("id-ID").format(selectedTx.totalAmount)}</span>
+                                    <span className="font-semibold">Rp {new Intl.NumberFormat("id-ID").format(selectedTx.totalAmount)}</span>
                                 </div>
                                 <div className="flex justify-between text-primary">
                                     <span>Telah Dibayar:</span>
-                                    <span className="font-bold">Rp {new Intl.NumberFormat("id-ID").format(selectedTx.paidAmount)}</span>
+                                    <span className="font-semibold">Rp {new Intl.NumberFormat("id-ID").format(selectedTx.paidAmount)}</span>
                                 </div>
-                                <div className="flex justify-between border-t pt-2 text-red-600 font-bold">
+                                <div className="flex justify-between border-t pt-2 text-red-600 font-semibold">
                                     <span>Sisa Pelunasan:</span>
                                     <span>Rp {new Intl.NumberFormat("id-ID").format(selectedTx.remainingAmount)}</span>
                                 </div>

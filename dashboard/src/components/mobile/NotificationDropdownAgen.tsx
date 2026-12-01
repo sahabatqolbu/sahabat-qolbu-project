@@ -61,17 +61,17 @@ const notificationIcons: Record<string, any> = {
 const notificationColors: Record<string, string> = {
   AGENT_APPROVED: "bg-green-100 text-green-600",
   AGENT_REJECTED: "bg-red-100 text-red-600",
-  JAMAAH_REGISTERED: "bg-purple-100 text-purple-600",
+  JAMAAH_REGISTERED: "bg-primary-50 text-primary-400",
   JAMAAH_SUBMITTED: "bg-amber-100 text-amber-600",
   PAYMENT_CREATED: "bg-emerald-100 text-emerald-600",
   PAYMENT_VERIFIED: "bg-green-100 text-green-600",
-  REMINDER_DOCUMENT: "bg-orange-100 text-orange-600",
+  REMINDER_DOCUMENT: "bg-amber-100 text-amber-600",
   REMINDER_PAYMENT: "bg-red-100 text-red-600",
   REMINDER_PROFILE: "bg-blue-100 text-blue-600",
   REMINDER_GENERAL: "bg-gray-100 text-gray-600",
   SYSTEM: "bg-gray-100 text-gray-600",
   AGENT_KTP_REUPLOAD: "bg-amber-100 text-amber-700",
-  AGENT_DOCS_REQUEST: "bg-indigo-100 text-indigo-600",
+  AGENT_DOCS_REQUEST: "bg-primary-50 text-primary-400",
 };
 
 interface Notification {
@@ -198,7 +198,7 @@ export function NotificationDropdownAgen() {
         <button className="relative h-10 w-10 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
           <Bell className="h-5 w-5 text-white" />
           {totalBadge > 0 && (
-            <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold">
+            <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-semibold">
               {totalBadge > 9 ? "9+" : totalBadge}
             </span>
           )}

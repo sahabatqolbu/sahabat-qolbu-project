@@ -828,10 +828,10 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
         label: "Pending Dokumen",
       },
       PENDING_PAYMENT: {
-        class: "bg-orange-100 text-orange-700",
+        class: "bg-amber-100 text-amber-700",
         label: "Pending Bayar",
       },
-      VERIFIED: { class: "bg-cyan-100 text-cyan-700", label: "Verified" },
+      VERIFIED: { class: "bg-primary-50 text-primary-500", label: "Verified" },
       APPROVED: { class: "bg-green-100 text-green-700", label: "Approved" },
       REJECTED: { class: "bg-red-100 text-red-700", label: "Rejected" },
     };
@@ -1051,7 +1051,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
               <div className="bg-green-50 p-4 rounded-lg border border-green-200 space-y-2">
                 <div className="flex justify-between">
                   <span className="text-gray-500">Booking:</span>
-                  <span className="font-mono font-bold text-primary">
+                  <span className="font-mono font-semibold text-primary">
                     {jamaah.bookingNumber}
                   </span>
                 </div>
@@ -1322,7 +1322,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
           </Link>
           <div>
             <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+              <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
                 {jamaah.namaPaspor || jamaah.user?.fullName || "Belum Ada Nama"}
               </h1>
               {jamaah.gender && (
@@ -1393,18 +1393,18 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
 
       {/* ===== APPROVAL STATUS CARD ===== */}
       {jamaah.registrationStatus === "VERIFIED" && (
-        <Card className="border-2 border-cyan-200 bg-cyan-50">
+        <Card className="border-2 border-primary-100 bg-primary-50">
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-full bg-cyan-100 flex items-center justify-center">
-                  <Clock className="h-6 w-6 text-cyan-600" />
+                <div className="h-12 w-12 rounded-full bg-primary-50 flex items-center justify-center">
+                  <Clock className="h-6 w-6 text-primary-400" />
                 </div>
                 <div>
-                  <p className="font-semibold text-cyan-800">
+                  <p className="font-semibold text-primary-500">
                     Menunggu Approval
                   </p>
-                  <p className="text-sm text-cyan-600">
+                  <p className="text-sm text-primary-400">
                     Jamaah sudah submit dokumen dan menunggu persetujuan admin
                   </p>
                 </div>
@@ -1506,7 +1506,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
         <Card className="bg-primary/5">
           <CardContent className="p-4">
             <p className="text-xs text-gray-500 font-medium">Harga Final</p>
-            <p className="text-xl font-bold text-primary mt-1">
+            <p className="text-xl font-semibold text-primary mt-1">
               {formatRupiah(jamaah.hargaFinal)}
             </p>
           </CardContent>
@@ -1514,7 +1514,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-gray-500 font-medium">Total Dibayar</p>
-            <p className="text-xl font-bold text-green-600 mt-1">
+            <p className="text-xl font-semibold text-green-600 mt-1">
               {formatRupiah(jamaah.totalPayment)}
             </p>
           </CardContent>
@@ -1523,7 +1523,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
           <CardContent className="p-4">
             <p className="text-xs text-gray-500 font-medium">Outstanding</p>
             <p
-              className={`text-xl font-bold mt-1 ${
+              className={`text-xl font-semibold mt-1 ${
                 parseFloat(jamaah.outstanding || "0") > 0
                   ? "text-red-600"
                   : "text-green-600"
@@ -1538,7 +1538,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
             <p className="text-xs text-gray-500 font-medium">Paket</p>
             <p className="text-lg font-semibold text-gray-800 mt-1 truncate">
               {jamaah.package?.name || (
-                <span className="text-orange-600 text-sm">Belum Pilih</span>
+                <span className="text-amber-600 text-sm">Belum Pilih</span>
               )}
             </p>
           </CardContent>
@@ -1553,7 +1553,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
               <span className="text-sm font-medium text-gray-600">
                 Progress Pembayaran
               </span>
-              <span className="text-sm font-bold text-primary">
+              <span className="text-sm font-semibold text-primary">
                 {getPaymentProgress().toFixed(0)}%
               </span>
             </div>
@@ -2467,7 +2467,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
                   <Separator />
                   <div className="flex justify-between py-2">
                     <span className="font-semibold text-lg">Harga Final</span>
-                    <span className="font-bold text-xl text-primary">
+                    <span className="font-semibold text-xl text-primary">
                       {formatRupiah(jamaah.hargaFinal)}
                     </span>
                   </div>
@@ -2481,7 +2481,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
                   <div className="flex justify-between py-2">
                     <span className="font-semibold">Sisa Tagihan</span>
                     <span
-                      className={`font-bold text-lg ${
+                      className={`font-semibold text-lg ${
                         parseFloat(jamaah.outstanding || "0") > 0
                           ? "text-red-600"
                           : "text-green-600"

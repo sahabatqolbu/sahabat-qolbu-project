@@ -24,7 +24,7 @@ export default function NotFound() {
                     <h1 className="text-8xl font-semibold text-primary tracking-tight">
                         404
                     </h1>
-                    <h2 className="text-2xl font-bold font-playfair text-gray-900">
+                    <h2 className="text-2xl font-semibold font-playfair text-gray-900">
                         Halaman Tidak Ditemukan
                     </h2>
                     <p className="text-gray-500 max-w-xs mx-auto">
@@ -34,7 +34,7 @@ export default function NotFound() {
 
                 {/* Action Buttons */}
                 <div className="pt-4 flex flex-col gap-3">
-                    <Button asChild className="w-full h-12 text-lg shadow-lg hover:shadow-md transition-colors">
+                    <Button asChild className="w-full h-12 text-lg shadow-sm hover:border-primary-200 transition-colors">
                         <Link href="/">
                             <Home className="mr-2 h-5 w-5" />
                             Kembali ke Beranda

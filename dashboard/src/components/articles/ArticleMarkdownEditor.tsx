@@ -197,17 +197,17 @@ export default function ArticleMarkdownEditor({
                 remarkPlugins={[remarkGfm]}
                 components={{
                   h1: ({ children }) => (
-                    <h2 className="mb-4 mt-9 text-3xl font-bold text-primary first:mt-0">
+                    <h2 className="mb-4 mt-9 text-3xl font-semibold text-primary first:mt-0">
                       {children}
                     </h2>
                   ),
                   h2: ({ children }) => (
-                    <h2 className="mb-4 mt-9 border-b border-amber-200 pb-3 text-2xl font-bold text-primary first:mt-0">
+                    <h2 className="mb-4 mt-9 border-b border-amber-200 pb-3 text-2xl font-semibold text-primary first:mt-0">
                       {children}
                     </h2>
                   ),
                   h3: ({ children }) => (
-                    <h3 className="mb-3 mt-7 text-xl font-bold text-primary">
+                    <h3 className="mb-3 mt-7 text-xl font-semibold text-primary">
                       {children}
                     </h3>
                   ),
@@ -228,7 +228,7 @@ export default function ArticleMarkdownEditor({
                     </ul>
                   ),
                   ol: ({ children }) => (
-                    <ol className="my-5 list-decimal space-y-2 pl-6 marker:font-bold marker:text-amber-500">
+                    <ol className="my-5 list-decimal space-y-2 pl-6 marker:font-semibold marker:text-amber-500">
                       {children}
                     </ol>
                   ),
@@ -243,7 +243,7 @@ export default function ArticleMarkdownEditor({
                   a: ({ href, children }) => (
                     <a
                       href={href}
-                      className="font-bold text-primary underline decoration-amber-400 decoration-2 underline-offset-4"
+                      className="font-semibold text-primary underline decoration-amber-400 decoration-2 underline-offset-4"
                     >
                       {children}
                     </a>

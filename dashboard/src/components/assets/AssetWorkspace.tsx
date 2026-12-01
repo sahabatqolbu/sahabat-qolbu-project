@@ -165,11 +165,11 @@ export default function AssetWorkspace() {
           <Table className="min-w-[920px] text-sm">
             <TableHeader className="bg-slate-100">
               <TableRow className="hover:bg-slate-100">
-                <TableHead className="font-bold text-slate-700">Aset</TableHead>
-                <TableHead className="font-bold text-slate-700">Tipe / Kategori</TableHead>
-                <TableHead className="font-bold text-slate-700">Status</TableHead>
-                <TableHead className="font-bold text-slate-700">Pemegang</TableHead>
-                <TableHead className="w-[210px] text-right font-bold text-slate-700">Aksi</TableHead>
+                <TableHead className="font-semibold text-slate-700">Aset</TableHead>
+                <TableHead className="font-semibold text-slate-700">Tipe / Kategori</TableHead>
+                <TableHead className="font-semibold text-slate-700">Status</TableHead>
+                <TableHead className="font-semibold text-slate-700">Pemegang</TableHead>
+                <TableHead className="w-[210px] text-right font-semibold text-slate-700">Aksi</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

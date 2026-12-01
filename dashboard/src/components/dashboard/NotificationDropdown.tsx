@@ -60,18 +60,18 @@ const notificationColors: Record<string, string> = {
   AGENT_SUBMITTED: "bg-amber-100 text-amber-600",
   AGENT_APPROVED: "bg-green-100 text-green-600",
   AGENT_REJECTED: "bg-red-100 text-red-600",
-  JAMAAH_REGISTERED: "bg-purple-100 text-purple-600",
+  JAMAAH_REGISTERED: "bg-primary-50 text-primary-400",
   JAMAAH_SUBMITTED: "bg-amber-100 text-amber-600",
   JAMAAH_APPROVED: "bg-green-100 text-green-600",
   PAYMENT_CREATED: "bg-emerald-100 text-emerald-600",
   PAYMENT_VERIFIED: "bg-green-100 text-green-600",
-  BOOKING_CREATED: "bg-indigo-100 text-indigo-600",
+  BOOKING_CREATED: "bg-primary-50 text-primary-400",
   SYSTEM: "bg-gray-100 text-gray-600",
-  REMINDER_DOCUMENT: "bg-orange-100 text-orange-600",
+  REMINDER_DOCUMENT: "bg-amber-100 text-amber-600",
   REMINDER_PAYMENT: "bg-red-100 text-red-600",
   REMINDER_PROFILE: "bg-blue-100 text-blue-600",
   REMINDER_GENERAL: "bg-gray-100 text-gray-600",
-  AGENT_DOCS_REQUEST: "bg-indigo-100 text-indigo-600",
+  AGENT_DOCS_REQUEST: "bg-primary-50 text-primary-400",
 };
 
 interface Notification {

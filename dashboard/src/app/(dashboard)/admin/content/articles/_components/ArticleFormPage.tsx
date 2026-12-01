@@ -479,7 +479,7 @@ export default function ArticleFormPage({
           </Button>
         </Link>
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-serif font-bold text-gray-900 md:text-3xl">
+          <h1 className="flex items-center gap-2 text-2xl font-serif font-semibold text-gray-900 md:text-3xl">
             <FileText className="h-7 w-7" />
             {isEdit ? "Edit Artikel" : "Tambah Artikel"}
           </h1>

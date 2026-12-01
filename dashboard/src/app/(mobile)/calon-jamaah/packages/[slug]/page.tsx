@@ -144,8 +144,8 @@ export default function CalonJamaahPackageDetailPage({ params }: PageProps) {
     return (
       <div className="min-h-screen bg-gray-50 p-4 pb-24">
         <Skeleton className="h-8 w-32" />
-        <Skeleton className="mt-4 h-80 rounded-2xl" />
-        <Skeleton className="mt-4 h-40 rounded-2xl" />
+        <Skeleton className="mt-4 h-80 rounded-xl" />
+        <Skeleton className="mt-4 h-40 rounded-xl" />
       </div>
     );
   }
@@ -182,7 +182,7 @@ export default function CalonJamaahPackageDetailPage({ params }: PageProps) {
     <div className="min-h-screen bg-gray-50 pb-32 md:pb-10">
       <Header title="Detail Paket" />
       <main className="mx-auto max-w-5xl space-y-4 px-4 py-5 md:px-8">
-        <Card className="overflow-hidden rounded-2xl border-0 shadow-lg">
+        <Card className="overflow-hidden rounded-xl border-0 shadow-sm">
           <div className="bg-gray-50">
             {primaryImage?.imageUrl ? (
               <img
@@ -201,7 +201,7 @@ export default function CalonJamaahPackageDetailPage({ params }: PageProps) {
               <Badge variant="secondary">{pkg.type || "UMROH"}</Badge>
               <span className="text-sm text-gray-500">{pkg.code || "-"}</span>
             </div>
-            <h1 className="mt-3 text-2xl font-bold text-gray-900">
+            <h1 className="mt-3 text-2xl font-semibold text-gray-900">
               {pkg.name}
             </h1>
             <div className="mt-4 grid gap-3 text-sm text-gray-600 sm:grid-cols-3">
@@ -220,7 +220,7 @@ export default function CalonJamaahPackageDetailPage({ params }: PageProps) {
             </div>
             <div className="mt-5 rounded-xl bg-[var(--color-primary)]/5 p-4">
               <p className="text-sm text-gray-500">Mulai dari</p>
-              <p className="text-2xl font-bold text-[var(--color-primary)]">
+              <p className="text-2xl font-semibold text-[var(--color-primary)]">
                 {money(selectedPrice)}
               </p>
             </div>
@@ -228,7 +228,7 @@ export default function CalonJamaahPackageDetailPage({ params }: PageProps) {
         </Card>
 
         {activeOptions.length > 0 ? (
-          <Card className="rounded-2xl border-0 shadow-sm">
+          <Card className="rounded-xl border-0 shadow-sm">
             <CardContent className="p-4">
               <div className="mb-4">
                 <h2 className="font-semibold text-gray-900">Pilih Paket</h2>
@@ -271,7 +271,7 @@ export default function CalonJamaahPackageDetailPage({ params }: PageProps) {
                           <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--color-primary)]" />
                         ) : null}
                       </div>
-                      <p className="mt-3 font-bold text-[var(--color-primary)]">
+                      <p className="mt-3 font-semibold text-[var(--color-primary)]">
                         {money(optionPrice)}
                       </p>
                     </button>
@@ -391,7 +391,7 @@ function InfoCard({
   lines: string[];
 }) {
   return (
-    <Card className="rounded-2xl border-0 shadow-sm">
+    <Card className="rounded-xl border-0 shadow-sm">
       <CardContent className="p-4">
         <div className="mb-3 flex items-center gap-2 font-semibold text-gray-900">
           <Icon className="h-5 w-5 text-[var(--color-primary)]" />
@@ -417,7 +417,7 @@ function TextCard({
   empty: string;
 }) {
   return (
-    <Card className="rounded-2xl border-0 shadow-sm">
+    <Card className="rounded-xl border-0 shadow-sm">
       <CardContent className="p-4">
         <h2 className="font-semibold text-gray-900">{title}</h2>
         {lines.length ? (

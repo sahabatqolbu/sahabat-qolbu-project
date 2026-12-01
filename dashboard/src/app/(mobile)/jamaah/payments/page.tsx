@@ -85,8 +85,8 @@ export default function JamaahPaymentsPage() {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <Skeleton className="h-8 w-32 mb-4" />
-        <Skeleton className="h-32 w-full rounded-2xl mb-4" />
-        <Skeleton className="h-24 w-full rounded-2xl" />
+        <Skeleton className="h-32 w-full rounded-xl mb-4" />
+        <Skeleton className="h-24 w-full rounded-xl" />
       </div>
     );
   }
@@ -112,7 +112,7 @@ export default function JamaahPaymentsPage() {
 
       <div className="p-4 space-y-4">
         {/* Summary Card */}
-        <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-sm rounded-xl overflow-hidden">
           <div
             className={`p-5 text-white ${
               summary?.statusPayment === "LUNAS"
@@ -134,7 +134,7 @@ export default function JamaahPaymentsPage() {
               ) : (
                 <AlertCircle className="h-6 w-6" />
               )}
-              <span className="text-2xl font-bold">
+              <span className="text-2xl font-semibold">
                 {summary?.statusPayment === "LUNAS"
                   ? "LUNAS"
                   : summary?.statusPayment === "CICILAN"
@@ -180,7 +180,7 @@ export default function JamaahPaymentsPage() {
                   <span className="text-sm text-amber-700">
                     Sisa Pembayaran
                   </span>
-                  <span className="font-bold text-amber-700">
+                  <span className="font-semibold text-amber-700">
                     Rp {outstanding.toLocaleString("id-ID")}
                   </span>
                 </div>
@@ -189,7 +189,7 @@ export default function JamaahPaymentsPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-1">
               <Upload className="h-5 w-5 text-[var(--color-primary)]" />
@@ -277,7 +277,7 @@ export default function JamaahPaymentsPage() {
         </Card>
 
         {/* Payment Info */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
               <AlertCircle className="h-5 w-5 text-blue-500" />
@@ -300,7 +300,7 @@ export default function JamaahPaymentsPage() {
           </h2>
 
           {payments.length === 0 ? (
-            <Card className="border-0 shadow-sm rounded-2xl">
+            <Card className="border-0 shadow-sm rounded-xl">
               <CardContent className="p-6 text-center">
                 <Receipt className="h-10 w-10 text-gray-300 mx-auto mb-2" />
                 <p className="text-sm text-gray-500">
@@ -313,7 +313,7 @@ export default function JamaahPaymentsPage() {
               {payments.map((payment: any) => (
                 <Card
                   key={payment.id}
-                  className="border-0 shadow-sm rounded-2xl"
+                  className="border-0 shadow-sm rounded-xl"
                 >
                   <CardContent className="p-4">
                     <div className="flex items-start justify-between mb-2">
@@ -357,7 +357,7 @@ export default function JamaahPaymentsPage() {
                           </>
                         )}
                       </div>
-                      <span className="font-bold text-[var(--color-primary)]">
+                      <span className="font-semibold text-[var(--color-primary)]">
                         Rp {parseFloat(payment.amount).toLocaleString("id-ID")}
                       </span>
                     </div>

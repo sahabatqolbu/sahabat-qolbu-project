@@ -253,7 +253,7 @@ export default function PackageDetailPage({ params }: PageProps) {
                 </Badge>
               )}
             </div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+            <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
               {pkg.name}
             </h1>
           </div>
@@ -315,7 +315,7 @@ export default function PackageDetailPage({ params }: PageProps) {
               <span className="text-sm text-gray-500">Seat</span>
               <Users className="h-4 w-4 text-gray-400" />
             </div>
-            <p className="text-2xl font-bold">
+            <p className="text-2xl font-semibold">
               {bookedSeats}/{pkg.totalSeats}
             </p>
             <Progress value={seatPercentage} className="h-2 mt-2" />
@@ -333,7 +333,7 @@ export default function PackageDetailPage({ params }: PageProps) {
               <Calendar className="h-4 w-4 text-gray-400" />
             </div>
             <div className="flex items-center gap-2">
-              <p className="text-2xl font-bold">
+              <p className="text-2xl font-semibold">
                 {pkg.daysUntilDeparture || 0}
               </p>
               <span className="text-gray-500">Hari</span>
@@ -354,7 +354,7 @@ export default function PackageDetailPage({ params }: PageProps) {
                 {formatCurrency(pkg.price)}
               </p>
             )}
-            <p className="text-xl font-bold text-green-600">
+            <p className="text-xl font-semibold text-green-600">
               {formatCurrency(pkg.discountPrice || pkg.price)}
             </p>
           </CardContent>
@@ -367,7 +367,7 @@ export default function PackageDetailPage({ params }: PageProps) {
               <span className="text-sm text-gray-500">Durasi</span>
               <Clock className="h-4 w-4 text-gray-400" />
             </div>
-            <p className="text-2xl font-bold">{pkg.duration} Hari</p>
+            <p className="text-2xl font-semibold">{pkg.duration} Hari</p>
             <p className="text-xs text-gray-500 mt-1">
               {pkg.departureDate && !isNaN(new Date(pkg.departureDate).getTime()) &&
                 format(new Date(pkg.departureDate), "dd MMM", {
@@ -448,7 +448,7 @@ export default function PackageDetailPage({ params }: PageProps) {
                   <p className="text-xs text-gray-500 mb-1 font-medium">
                     Double (2 org)
                   </p>
-                  <p className="font-bold text-gray-900">
+                  <p className="font-semibold text-gray-900">
                     {formatCurrency(pkg.priceDouble || 0)}
                   </p>
                 </div>
@@ -456,7 +456,7 @@ export default function PackageDetailPage({ params }: PageProps) {
                   <p className="text-xs text-gray-500 mb-1 font-medium">
                     Triple (3 org)
                   </p>
-                  <p className="font-bold text-gray-900">
+                  <p className="font-semibold text-gray-900">
                     {formatCurrency(pkg.priceTriple || 0)}
                   </p>
                 </div>
@@ -464,7 +464,7 @@ export default function PackageDetailPage({ params }: PageProps) {
                   <p className="text-xs text-gray-500 mb-1 font-medium">
                     Quad (4 org)
                   </p>
-                  <p className="font-bold text-gray-900">
+                  <p className="font-semibold text-gray-900">
                     {formatCurrency(pkg.priceQuad || 0)}
                   </p>
                 </div>
@@ -472,7 +472,7 @@ export default function PackageDetailPage({ params }: PageProps) {
                   <p className="text-xs text-gray-500 mb-1 font-medium">
                     Quint (5 org)
                   </p>
-                  <p className="font-bold text-gray-900">
+                  <p className="font-semibold text-gray-900">
                     {formatCurrency(pkg.priceQuint || 0)}
                   </p>
                 </div>

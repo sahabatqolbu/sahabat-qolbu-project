@@ -50,11 +50,11 @@ export default function UserDetailPage({ params }: PageProps) {
   // Role Badge Color
   const getRoleBadge = (role: string) => {
     const colors = {
-      ADMIN: "bg-purple-100 text-purple-800",
+      ADMIN: "bg-primary-50 text-primary-500",
       FINANCE: "bg-green-100 text-green-800",
-      STAFF: "bg-indigo-100 text-indigo-800",
+      STAFF: "bg-primary-50 text-primary-500",
       AGEN: "bg-blue-100 text-blue-800",
-      JAMAAH: "bg-orange-100 text-orange-800",
+      JAMAAH: "bg-amber-100 text-amber-800",
     };
     return colors[role as keyof typeof colors] || "bg-gray-100 text-gray-800";
   };
@@ -118,7 +118,7 @@ export default function UserDetailPage({ params }: PageProps) {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+            <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
               Detail User
             </h1>
             <p className="text-gray-600 mt-1">Informasi lengkap user</p>
@@ -177,7 +177,7 @@ export default function UserDetailPage({ params }: PageProps) {
                     <CheckCircle className="h-3 w-3" /> Terverifikasi
                   </span>
                 ) : (
-                  <span className="text-xs text-orange-600 flex items-center gap-1 mt-1">
+                  <span className="text-xs text-amber-600 flex items-center gap-1 mt-1">
                     <XCircle className="h-3 w-3" /> Belum Terverifikasi
                   </span>
                 )}
@@ -197,8 +197,8 @@ export default function UserDetailPage({ params }: PageProps) {
 
             {/* Role */}
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-lg bg-purple-100 flex items-center justify-center">
-                <Shield className="h-5 w-5 text-purple-600" />
+              <div className="h-10 w-10 rounded-lg bg-primary-50 flex items-center justify-center">
+                <Shield className="h-5 w-5 text-primary-400" />
               </div>
               <div>
                 <p className="text-sm text-gray-500">Role</p>
@@ -208,8 +208,8 @@ export default function UserDetailPage({ params }: PageProps) {
 
             {/* Created At */}
             <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-lg bg-orange-100 flex items-center justify-center">
-                <Calendar className="h-5 w-5 text-orange-600" />
+              <div className="h-10 w-10 rounded-lg bg-amber-100 flex items-center justify-center">
+                <Calendar className="h-5 w-5 text-amber-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-500">Terdaftar</p>

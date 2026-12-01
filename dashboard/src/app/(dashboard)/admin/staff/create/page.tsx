@@ -89,7 +89,7 @@ export default function CreateStaffPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">Tambah Staff Baru</h1>
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">Tambah Staff Baru</h1>
           <p className="text-gray-500 mt-1">
             Buat akun staff baru untuk mengelola sistem
           </p>

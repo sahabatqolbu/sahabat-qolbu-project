@@ -114,7 +114,7 @@ const deleteMutation = useMutation({
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-2">
             <Plane className="h-8 w-8" />
             Master Maskapai
           </h1>

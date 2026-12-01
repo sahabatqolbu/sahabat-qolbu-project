@@ -57,7 +57,7 @@ export default function WaitingApprovalPage() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 md:max-w-7xl md:px-6 mx-auto">
       <div className="max-w-sm w-full">
-        <Card className="border-0 shadow-md rounded-3xl overflow-hidden">
+        <Card className="border-0 shadow-md rounded-xl overflow-hidden">
           <CardContent className="p-0">
             {/* Header */}
             <div className="bg-amber-500 p-6 text-center text-white">
@@ -72,7 +72,7 @@ export default function WaitingApprovalPage() {
                 </div>
               </div>
 
-              <h1 className="text-xl font-bold mb-1">Menunggu Verifikasi</h1>
+              <h1 className="text-xl font-semibold mb-1">Menunggu Verifikasi</h1>
               <p className="text-sm text-white/80">
                 Data Anda sedang direview oleh admin
               </p>
@@ -81,7 +81,7 @@ export default function WaitingApprovalPage() {
             {/* Content */}
             <div className="p-6 space-y-4">
               {/* Status */}
-              <div className="bg-amber-50 rounded-2xl p-4">
+              <div className="bg-amber-50 rounded-xl p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs text-amber-700 font-medium">
                     Status
@@ -101,7 +101,7 @@ export default function WaitingApprovalPage() {
               {/* Booking Info */}
               <div className="bg-gray-50 rounded-xl p-4">
                 <p className="text-xs text-gray-500 mb-1">No. Booking</p>
-                <p className="font-bold text-lg tracking-wider">
+                <p className="font-semibold text-lg tracking-wider">
                   {profile?.bookingNumber}
                 </p>
               </div>

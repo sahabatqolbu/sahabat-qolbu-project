@@ -73,14 +73,14 @@ export default function AssetShell({ user, children }: { user: SessionAuthUser; 
               <h1 className="mt-1 text-xl font-semibold tracking-tight text-slate-950 md:text-2xl">Asset Management Dashboard</h1>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600">
-              Login sebagai <span className="font-bold text-slate-950">{user.fullName}</span> ({user.role})
+              Login sebagai <span className="font-semibold text-slate-950">{user.fullName}</span> ({user.role})
             </div>
           </div>
           <div className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:hidden">
             {navItems.map((item) => {
               const active = isActiveHref(item.href);
               return (
-                <Link key={item.label} href={item.href} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold", active ? "border-slate-950 bg-slate-950 text-white" : "border-slate-200 bg-white text-slate-600")}>
+                <Link key={item.label} href={item.href} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold", active ? "border-slate-950 bg-slate-950 text-white" : "border-slate-200 bg-white text-slate-600")}>
                   {item.label}
                 </Link>
               );

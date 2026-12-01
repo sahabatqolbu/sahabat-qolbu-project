@@ -240,7 +240,7 @@ export default function CompanyProfilePage() {
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-serif font-bold flex items-center gap-2">
+        <h1 className="text-2xl md:text-3xl font-serif font-semibold flex items-center gap-2">
           <Building2 className="h-8 w-8" />
           Profil Perusahaan
         </h1>

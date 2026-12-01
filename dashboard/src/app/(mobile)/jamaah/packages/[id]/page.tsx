@@ -68,9 +68,9 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <Skeleton className="h-8 w-32 mb-4" />
-        <Skeleton className="h-48 w-full rounded-2xl mb-4" />
-        <Skeleton className="h-28 w-full rounded-2xl mb-3" />
-        <Skeleton className="h-28 w-full rounded-2xl" />
+        <Skeleton className="h-48 w-full rounded-xl mb-4" />
+        <Skeleton className="h-28 w-full rounded-xl mb-3" />
+        <Skeleton className="h-28 w-full rounded-xl" />
       </div>
     );
   }
@@ -112,7 +112,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
       </div>
 
       <div className="p-4 space-y-4">
-        <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-sm rounded-xl overflow-hidden">
           <div className="w-full bg-gray-50">
             {primaryImage?.imageUrl ? (
               <Image
@@ -130,7 +130,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
               <Badge variant="secondary">{pkg.type || "UMROH"}</Badge>
               <span className="text-xs text-gray-500">{pkg.code || "-"}</span>
             </div>
-            <h2 className="text-lg font-bold text-gray-900">{pkg.name}</h2>
+            <h2 className="text-lg font-semibold text-gray-900">{pkg.name}</h2>
             <div className="text-sm text-gray-600 mt-2 space-y-1">
               {(pkg.description || "")
                 .split(/\r?\n+/)
@@ -144,7 +144,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
             <div className="mt-3 flex items-center justify-between border-t pt-2">
               <div>
                 <p className="text-xs text-gray-500">Harga dasar</p>
-                <p className="font-bold text-[var(--color-primary)] text-lg">
+                <p className="font-semibold text-[var(--color-primary)] text-lg">
                   Rp {finalPrice.toLocaleString("id-ID")}
                 </p>
               </div>
@@ -173,7 +173,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -196,7 +196,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4 grid grid-cols-2 gap-3 text-sm">
             <div className="flex items-center gap-2 text-gray-700">
               <Calendar className="h-4 w-4" />
@@ -221,7 +221,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4 space-y-3 text-sm text-gray-700">
             <div className="flex items-center gap-2 font-semibold text-gray-900">
               <Building className="h-4 w-4" />
@@ -238,7 +238,7 @@ export default function JamaahPackageDetailPage({ params }: PageProps) {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4 text-sm text-gray-700">
             <div className="flex items-center gap-2 font-semibold text-gray-900 mb-2">
               <FileText className="h-4 w-4" />

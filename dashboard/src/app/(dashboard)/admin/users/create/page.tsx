@@ -192,7 +192,7 @@ export default function CreateUserPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
             Tambah User Baru
           </h1>
           <p className="text-gray-600 mt-1">Buat akun user baru dalam sistem</p>

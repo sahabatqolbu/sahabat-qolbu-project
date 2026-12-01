@@ -52,11 +52,11 @@ const notificationColors: Record<string, string> = {
   JAMAAH_REJECTED: "bg-red-100 text-red-600",
   PAYMENT_VERIFIED: "bg-green-100 text-green-600",
   PAYMENT_CREATED: "bg-emerald-100 text-emerald-600",
-  REMINDER_DOCUMENT: "bg-orange-100 text-orange-600",
+  REMINDER_DOCUMENT: "bg-amber-100 text-amber-600",
   REMINDER_PAYMENT: "bg-red-100 text-red-600",
   REMINDER_PROFILE: "bg-blue-100 text-blue-600",
-  REMINDER_GENERAL: "bg-purple-100 text-purple-600",
-  BOOKING_CREATED: "bg-indigo-100 text-indigo-600",
+  REMINDER_GENERAL: "bg-primary-50 text-primary-400",
+  BOOKING_CREATED: "bg-primary-50 text-primary-400",
   SYSTEM: "bg-gray-100 text-gray-600",
 };
 
@@ -115,7 +115,7 @@ export function NotificationDropdownJamaah() {
         <button className="relative h-10 w-10 rounded-full bg-white/10 flex items-center justify-center border border-white/20">
           <Bell className="h-5 w-5 text-white" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-bold">
+            <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center rounded-full bg-red-500 text-white text-xs font-semibold">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}

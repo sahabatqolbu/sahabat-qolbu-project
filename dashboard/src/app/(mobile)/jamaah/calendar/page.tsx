@@ -58,12 +58,12 @@ const EVENT_COLORS: Record<string, { bg: string; text: string; dot: string }> =
       dot: "bg-yellow-500",
     },
     MANASIK: {
-      bg: "bg-purple-100",
-      text: "text-purple-800",
-      dot: "bg-purple-500",
+      bg: "bg-primary-50",
+      text: "text-primary-500",
+      dot: "bg-primary-400",
     },
     ANNOUNCEMENT: { bg: "bg-red-100", text: "text-red-800", dot: "bg-red-500" },
-    EVENT: { bg: "bg-pink-100", text: "text-pink-800", dot: "bg-pink-500" },
+    EVENT: { bg: "bg-primary-50", text: "text-primary-500", dot: "bg-primary-400" },
     OTHER: { bg: "bg-gray-100", text: "text-gray-800", dot: "bg-gray-500" },
   };
 
@@ -165,7 +165,7 @@ export default function JamaahCalendarPage() {
               </Button>
             </Link>
             <div>
-              <h1 className="font-bold text-lg">Jadwal</h1>
+              <h1 className="font-semibold text-lg">Jadwal</h1>
               <p className="text-xs text-gray-500">Jadwal perjalanan Anda</p>
             </div>
           </div>
@@ -249,14 +249,14 @@ export default function JamaahCalendarPage() {
                     `}
                   >
                     <span
-                      className={`text-sm ${hasEvents && !isSelected ? "font-bold" : "font-medium"}`}
+                      className={`text-sm ${hasEvents && !isSelected ? "font-semibold" : "font-medium"}`}
                     >
                       {format(day, "d")}
                     </span>
 
                     {/* Event count badge */}
                     {hasEvents && dayEvents.length > 1 && !isSelected && (
-                      <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-bold shadow-sm">
+                      <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-semibold shadow-sm">
                         {dayEvents.length}
                       </span>
                     )}
@@ -297,7 +297,7 @@ export default function JamaahCalendarPage() {
             {selectedDateEvents.map((event: any) => (
               <Card
                 key={event.id}
-                className="border-0 shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition-shadow"
+                className="border-0 shadow-sm overflow-hidden cursor-pointer hover:border-primary-200 transition-colors"
                 onClick={() => setSelectedEvent(event)}
               >
                 <div
@@ -356,7 +356,7 @@ export default function JamaahCalendarPage() {
                   .map((event: any) => (
                     <Card
                       key={event.id}
-                      className="border-0 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
+                      className="border-0 shadow-sm cursor-pointer hover:border-primary-200 transition-colors"
                       onClick={() => setSelectedEvent(event)}
                     >
                       <CardContent className="p-3">
@@ -412,7 +412,7 @@ export default function JamaahCalendarPage() {
         open={!!selectedEvent}
         onOpenChange={() => setSelectedEvent(null)}
       >
-        <DialogContent className="max-w-sm mx-4 rounded-2xl">
+        <DialogContent className="max-w-sm mx-4 rounded-xl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-left">
               <span className="text-2xl">{selectedEvent?.icon}</span>

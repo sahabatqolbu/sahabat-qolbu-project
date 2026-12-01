@@ -47,9 +47,9 @@ export default function CalonJamaahDashboardPage() {
   if (summaryLoading) {
     return (
       <div className="min-h-screen bg-gray-50 p-4 pb-24">
-        <Skeleton className="h-40 rounded-3xl" />
-        <Skeleton className="mt-4 h-28 rounded-2xl" />
-        <Skeleton className="mt-4 h-48 rounded-2xl" />
+        <Skeleton className="h-40 rounded-xl" />
+        <Skeleton className="mt-4 h-28 rounded-xl" />
+        <Skeleton className="mt-4 h-48 rounded-xl" />
       </div>
     );
   }
@@ -61,7 +61,7 @@ export default function CalonJamaahDashboardPage() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm text-white/70">Assalamu'alaikum,</p>
-              <h1 className="mt-1 text-2xl font-bold md:text-4xl">
+              <h1 className="mt-1 text-2xl font-semibold md:text-4xl">
                 {user?.fullName || "Calon Jamaah"}
               </h1>
               <p className="mt-2 max-w-2xl text-sm text-white/75 md:text-base">
@@ -79,7 +79,7 @@ export default function CalonJamaahDashboardPage() {
       </section>
 
       <main className="mx-auto -mt-10 max-w-7xl space-y-5 px-4 md:px-8">
-        <Card className="rounded-2xl border-0 shadow-lg">
+        <Card className="rounded-xl border-0 shadow-sm">
           <CardContent className="grid gap-3 p-4 sm:grid-cols-3">
             <Link href="/calon-jamaah/packages">
               <Button className="h-12 w-full justify-between">
@@ -109,9 +109,9 @@ export default function CalonJamaahDashboardPage() {
 
           {packagesLoading ? (
             <div className="grid gap-3 md:grid-cols-3">
-              <Skeleton className="h-36 rounded-2xl" />
-              <Skeleton className="h-36 rounded-2xl" />
-              <Skeleton className="h-36 rounded-2xl" />
+              <Skeleton className="h-36 rounded-xl" />
+              <Skeleton className="h-36 rounded-xl" />
+              <Skeleton className="h-36 rounded-xl" />
             </div>
           ) : packages.length === 0 ? (
             <EmptyCard title="Paket belum tersedia" description="Admin belum mempublikasikan paket." />
@@ -119,7 +119,7 @@ export default function CalonJamaahDashboardPage() {
             <div className="grid gap-3 md:grid-cols-3">
               {packages.map((pkg) => (
                 <Link key={pkg.id} href={`/calon-jamaah/packages/${packageSlug(pkg)}`}>
-                  <Card className="h-full rounded-2xl border-0 shadow-sm transition hover:shadow-md">
+                  <Card className="h-full rounded-xl border-0 shadow-sm transition hover:border-primary-200">
                     <CardContent className="p-4">
                       <Badge variant="secondary">{pkg.type || "UMROH"}</Badge>
                       <h3 className="mt-2 line-clamp-2 font-semibold text-gray-900">{pkg.name}</h3>
@@ -130,7 +130,7 @@ export default function CalonJamaahDashboardPage() {
                       <div className="mt-4 flex items-end justify-between gap-3">
                         <div>
                           <p className="text-xs text-gray-500">Mulai dari</p>
-                          <p className="font-bold text-[var(--color-primary)]">
+                          <p className="font-semibold text-[var(--color-primary)]">
                             {money(pkg.discountPrice || pkg.price)}
                           </p>
                         </div>
@@ -159,7 +159,7 @@ export default function CalonJamaahDashboardPage() {
           ) : (
             <div className="space-y-3">
               {interests.slice(0, 3).map((interest) => (
-                <Card key={interest.id} className="rounded-2xl border-0 shadow-sm">
+                <Card key={interest.id} className="rounded-xl border-0 shadow-sm">
                   <CardContent className="flex items-center justify-between gap-3 p-4">
                     <div className="min-w-0">
                       <Badge variant="outline">{interest.actionType.replaceAll("_", " ")}</Badge>
@@ -184,7 +184,7 @@ export default function CalonJamaahDashboardPage() {
 
 function EmptyCard({ title, description }: { title: string; description: string }) {
   return (
-    <Card className="rounded-2xl border-0 shadow-sm">
+    <Card className="rounded-xl border-0 shadow-sm">
       <CardContent className="p-6 text-center">
         <Package className="mx-auto h-10 w-10 text-gray-300" />
         <p className="mt-3 font-medium text-gray-800">{title}</p>

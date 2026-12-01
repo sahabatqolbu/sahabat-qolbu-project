@@ -200,7 +200,7 @@ export default function EditHotelPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-serif font-bold">Edit Hotel</h1>
+          <h1 className="text-3xl font-serif font-semibold">Edit Hotel</h1>
           <p className="text-gray-600">Update data hotel Makkah/Madinah</p>
         </div>
       </div>

@@ -192,7 +192,7 @@ export default function AdminAgenPage() {
     const config = [
       { bg: "bg-gray-100", text: "text-gray-800", label: "Pra-Agent" },
       { bg: "bg-yellow-100", text: "text-yellow-800", label: "Bintang 1" },
-      { bg: "bg-purple-100", text: "text-purple-800", label: "Bintang 2" },
+      { bg: "bg-primary-50", text: "text-primary-500", label: "Bintang 2" },
     ];
     return config[star] || config[0];
   };
@@ -283,7 +283,7 @@ export default function AdminAgenPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-2">
             <UserCog className="h-8 w-8" />
             Kelola Agen
           </h1>
@@ -322,7 +322,7 @@ export default function AdminAgenPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <UserCog className="h-5 w-5 text-primary" />
-              <span className="text-2xl font-bold">{stats.total}</span>
+              <span className="text-2xl font-semibold">{stats.total}</span>
             </div>
           </CardContent>
         </Card>
@@ -336,7 +336,7 @@ export default function AdminAgenPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-yellow-600" />
-              <span className="text-2xl font-bold">{stats.pending}</span>
+              <span className="text-2xl font-semibold">{stats.pending}</span>
             </div>
           </CardContent>
         </Card>
@@ -350,7 +350,7 @@ export default function AdminAgenPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <CheckCircle className="h-5 w-5 text-green-600" />
-              <span className="text-2xl font-bold">{stats.approved}</span>
+              <span className="text-2xl font-semibold">{stats.approved}</span>
             </div>
           </CardContent>
         </Card>
@@ -364,7 +364,7 @@ export default function AdminAgenPage() {
           <CardContent>
             <div className="flex items-center gap-2">
               <Users className="h-5 w-5 text-blue-600" />
-              <span className="text-2xl font-bold">{stats.totalJamaah}</span>
+              <span className="text-2xl font-semibold">{stats.totalJamaah}</span>
             </div>
           </CardContent>
         </Card>
@@ -477,7 +477,7 @@ export default function AdminAgenPage() {
                         <TableCell className="font-medium">
                           <div className="flex items-center gap-3">
                             <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                              <span className="text-sm font-bold text-primary">
+                              <span className="text-sm font-semibold text-primary">
                                 {agent.fullName?.charAt(0) || "A"}
                               </span>
                             </div>

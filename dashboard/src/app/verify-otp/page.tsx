@@ -178,7 +178,7 @@ export default function VerifyOTPPage() {
         </button>
 
         {/* OTP Card */}
-        <Card className="shadow-lg">
+        <Card className="shadow-sm">
           <CardHeader className="text-center">
             <div className="mx-auto w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-4">
               <Mail className="h-8 w-8 text-secondary" />
@@ -208,7 +208,7 @@ export default function VerifyOTPPage() {
                 renderInput={(props) => (
                   <input
                     {...props}
-                    className="w-12 h-14 text-2xl font-bold text-center border-2 border-gray-300 rounded-lg focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-colors mx-1"
+                    className="w-12 h-14 text-2xl font-semibold text-center border-2 border-gray-300 rounded-lg focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-colors mx-1"
                     disabled={verifyMutation.isPending}
                   />
                 )}

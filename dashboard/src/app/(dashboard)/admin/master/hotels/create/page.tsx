@@ -138,7 +138,7 @@ export default function CreateHotelPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
             Tambah Hotel
           </h1>
           <p className="text-gray-600 mt-1">Tambah data hotel baru</p>

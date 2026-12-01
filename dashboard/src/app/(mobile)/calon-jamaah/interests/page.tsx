@@ -34,7 +34,7 @@ export default function CalonJamaahInterestsPage() {
     <div className="min-h-screen bg-gray-50 pb-24 md:pb-8">
       <header className="border-b bg-white px-4 py-4 md:px-8">
         <div className="mx-auto max-w-5xl">
-          <h1 className="text-xl font-bold text-gray-900">Paket Diminati</h1>
+          <h1 className="text-xl font-semibold text-gray-900">Paket Diminati</h1>
           <p className="mt-1 text-sm text-gray-500">
             Riwayat paket yang Anda simpan, konsultasikan, atau ajukan.
           </p>
@@ -44,12 +44,12 @@ export default function CalonJamaahInterestsPage() {
       <main className="mx-auto max-w-5xl space-y-3 px-4 py-5 md:px-8">
         {isLoading ? (
           <>
-            <Skeleton className="h-24 rounded-2xl" />
-            <Skeleton className="h-24 rounded-2xl" />
-            <Skeleton className="h-24 rounded-2xl" />
+            <Skeleton className="h-24 rounded-xl" />
+            <Skeleton className="h-24 rounded-xl" />
+            <Skeleton className="h-24 rounded-xl" />
           </>
         ) : interests.length === 0 ? (
-          <Card className="rounded-2xl border-0 shadow-sm">
+          <Card className="rounded-xl border-0 shadow-sm">
             <CardContent className="p-10 text-center">
               <Heart className="mx-auto h-12 w-12 text-gray-300" />
               <p className="mt-3 font-medium text-gray-800">Belum ada paket diminati</p>
@@ -63,7 +63,7 @@ export default function CalonJamaahInterestsPage() {
           </Card>
         ) : (
           interests.map((interest) => (
-            <Card key={interest.id} className="rounded-2xl border-0 shadow-sm">
+            <Card key={interest.id} className="rounded-xl border-0 shadow-sm">
               <CardContent className="flex items-start justify-between gap-3 p-4">
                 <div className="min-w-0">
                   <Badge variant={interest.actionType === "CONVERT_REQUEST" ? "default" : "secondary"}>

@@ -42,12 +42,12 @@ export function AssetAssignmentListPage({ mode }: { mode: "handover" | "returns"
         <Table className="min-w-[920px] text-sm">
           <TableHeader className="bg-slate-100">
             <TableRow className="hover:bg-slate-100">
-              <TableHead className="font-bold text-slate-700">Aset</TableHead>
-              <TableHead className="font-bold text-slate-700">Pemegang</TableHead>
-              <TableHead className="font-bold text-slate-700">Tanggal</TableHead>
-              <TableHead className="font-bold text-slate-700">Kondisi</TableHead>
-              <TableHead className="font-bold text-slate-700">Status</TableHead>
-              <TableHead className="text-right font-bold text-slate-700">Aksi</TableHead>
+              <TableHead className="font-semibold text-slate-700">Aset</TableHead>
+              <TableHead className="font-semibold text-slate-700">Pemegang</TableHead>
+              <TableHead className="font-semibold text-slate-700">Tanggal</TableHead>
+              <TableHead className="font-semibold text-slate-700">Kondisi</TableHead>
+              <TableHead className="font-semibold text-slate-700">Status</TableHead>
+              <TableHead className="text-right font-semibold text-slate-700">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -112,11 +112,11 @@ export function AssetDocumentListPage() {
         <Table className="min-w-[880px] text-sm">
           <TableHeader className="bg-slate-100">
             <TableRow className="hover:bg-slate-100">
-              <TableHead className="font-bold text-slate-700">Dokumen</TableHead>
-              <TableHead className="font-bold text-slate-700">Aset</TableHead>
-              <TableHead className="font-bold text-slate-700">Pemegang</TableHead>
-              <TableHead className="font-bold text-slate-700">Tanggal Dibuat</TableHead>
-              <TableHead className="text-right font-bold text-slate-700">Aksi</TableHead>
+              <TableHead className="font-semibold text-slate-700">Dokumen</TableHead>
+              <TableHead className="font-semibold text-slate-700">Aset</TableHead>
+              <TableHead className="font-semibold text-slate-700">Pemegang</TableHead>
+              <TableHead className="font-semibold text-slate-700">Tanggal Dibuat</TableHead>
+              <TableHead className="text-right font-semibold text-slate-700">Aksi</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

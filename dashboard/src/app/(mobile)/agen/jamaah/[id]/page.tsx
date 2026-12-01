@@ -141,10 +141,10 @@ export default function JamaahDetailPage({ params }: PageProps) {
         label: "Pending Dokumen",
       },
       PENDING_PAYMENT: {
-        class: "bg-orange-100 text-orange-700",
+        class: "bg-amber-100 text-amber-700",
         label: "Pending Bayar",
       },
-      VERIFIED: { class: "bg-cyan-100 text-cyan-700", label: "Verified" },
+      VERIFIED: { class: "bg-primary-50 text-primary-500", label: "Verified" },
       APPROVED: { class: "bg-green-100 text-green-700", label: "Approved" },
       REJECTED: { class: "bg-red-100 text-red-700", label: "Rejected" },
     };
@@ -280,7 +280,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-lg font-bold truncate">
+            <h1 className="text-lg font-semibold truncate">
               {jamaah.namaPaspor || jamaah.user?.fullName || "Belum Ada Nama"}
             </h1>
             <p className="text-sm opacity-80 font-mono">
@@ -363,21 +363,21 @@ export default function JamaahDetailPage({ params }: PageProps) {
             className={`border-2 ${
               profileStatus.isComplete
                 ? "border-green-200 bg-green-50"
-                : "border-orange-200 bg-orange-50"
+                : "border-amber-200 bg-amber-50"
             }`}
           >
             <CardContent className="p-4">
               <div className="flex items-center gap-4 mb-3">
                 <div
                   className={`h-14 w-14 rounded-full flex items-center justify-center flex-shrink-0 ${
-                    profileStatus.isComplete ? "bg-green-100" : "bg-orange-100"
+                    profileStatus.isComplete ? "bg-green-100" : "bg-amber-100"
                   }`}
                 >
                   <span
-                    className={`text-xl font-bold ${
+                    className={`text-xl font-semibold ${
                       profileStatus.isComplete
                         ? "text-green-600"
-                        : "text-orange-600"
+                        : "text-amber-600"
                     }`}
                   >
                     {profileStatus.percentage}%
@@ -394,8 +394,8 @@ export default function JamaahDetailPage({ params }: PageProps) {
                       </>
                     ) : (
                       <>
-                        <AlertTriangle className="h-5 w-5 text-orange-600" />
-                        <span className="font-semibold text-orange-800">
+                        <AlertTriangle className="h-5 w-5 text-amber-600" />
+                        <span className="font-semibold text-amber-800">
                           Belum Lengkap
                         </span>
                       </>
@@ -410,7 +410,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
 
               <Progress
                 value={profileStatus.percentage}
-                className={`h-2 mb-3 ${profileStatus.isComplete ? "" : "bg-orange-200"}`}
+                className={`h-2 mb-3 ${profileStatus.isComplete ? "" : "bg-amber-200"}`}
               />
 
               {/* Category Status */}
@@ -442,7 +442,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
               {/* Missing Fields */}
               {!profileStatus.isComplete &&
                 profileStatus.missing.length > 0 && (
-                  <div className="pt-3 border-t border-orange-200">
+                  <div className="pt-3 border-t border-amber-200">
                     <p className="text-xs font-medium text-gray-700 mb-2">
                       <AlertCircle className="h-3 w-3 inline mr-1" />
                       Data yang belum diisi:
@@ -452,7 +452,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                         <Badge
                           key={idx}
                           variant="outline"
-                          className="text-xs bg-white text-orange-700 border-orange-200"
+                          className="text-xs bg-white text-amber-700 border-amber-200"
                         >
                           {field.label}
                         </Badge>
@@ -474,7 +474,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
           <Card className="bg-primary/5">
             <CardContent className="p-3">
               <p className="text-xs text-gray-500">Harga Final</p>
-              <p className="text-lg font-bold text-primary">
+              <p className="text-lg font-semibold text-primary">
                 {formatCurrency(jamaah.hargaFinal)}
               </p>
             </CardContent>
@@ -482,7 +482,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
           <Card>
             <CardContent className="p-3">
               <p className="text-xs text-gray-500">Total Dibayar</p>
-              <p className="text-lg font-bold text-green-600">
+              <p className="text-lg font-semibold text-green-600">
                 {formatCurrency(jamaah.totalPayment)}
               </p>
             </CardContent>
@@ -491,7 +491,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
             <CardContent className="p-3">
               <p className="text-xs text-gray-500">Sisa Tagihan</p>
               <p
-                className={`text-lg font-bold ${
+                className={`text-lg font-semibold ${
                   parseFloat(jamaah.outstanding || "0") > 0
                     ? "text-red-600"
                     : "text-green-600"
@@ -506,7 +506,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
               <p className="text-xs text-gray-500">Paket</p>
               <p className="text-sm font-semibold text-gray-800 truncate">
                 {jamaah.package?.name || (
-                  <span className="text-orange-600 text-xs">Belum Pilih</span>
+                  <span className="text-amber-600 text-xs">Belum Pilih</span>
                 )}
               </p>
             </CardContent>
@@ -521,7 +521,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                 <span className="text-sm font-medium text-gray-600">
                   Progress Pembayaran
                 </span>
-                <span className="text-sm font-bold text-primary">
+                <span className="text-sm font-semibold text-primary">
                   {getPaymentProgress().toFixed(0)}%
                 </span>
               </div>
@@ -572,7 +572,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <User className="h-5 w-5 text-purple-500" />
+                  <User className="h-5 w-5 text-primary-400" />
                   Data Pribadi
                 </CardTitle>
               </CardHeader>
@@ -631,7 +631,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <FileText className="h-5 w-5 text-indigo-500" />
+                  <FileText className="h-5 w-5 text-primary-400" />
                   Data Paspor
                 </CardTitle>
               </CardHeader>
@@ -683,7 +683,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <Users className="h-5 w-5 text-pink-500" />
+                    <Users className="h-5 w-5 text-primary-400" />
                     Data Mahram
                   </CardTitle>
                 </CardHeader>
@@ -856,7 +856,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                     <Separator />
                     <div className="flex justify-between py-2">
                       <span className="font-semibold">Harga Final</span>
-                      <span className="font-bold text-lg text-primary">
+                      <span className="font-semibold text-lg text-primary">
                         {formatCurrency(jamaah.hargaFinal)}
                       </span>
                     </div>
@@ -870,7 +870,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                     <div className="flex justify-between py-2">
                       <span className="font-semibold">Sisa Tagihan</span>
                       <span
-                        className={`font-bold text-lg ${
+                        className={`font-semibold text-lg ${
                           parseFloat(jamaah.outstanding || "0") > 0
                             ? "text-red-600"
                             : "text-green-600"
@@ -945,7 +945,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="font-bold text-green-600">
+                          <p className="font-semibold text-green-600">
                             {formatCurrency(payment.amount)}
                           </p>
                         </div>
@@ -1001,7 +1001,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                             isUploaded
                               ? "border-green-300 bg-green-50"
                               : doc.required
-                                ? "border-orange-300 bg-orange-50"
+                                ? "border-amber-300 bg-amber-50"
                                 : "border-gray-200 bg-gray-50"
                           }`}
                         >
@@ -1025,7 +1025,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                             <FileText
                               className={`h-6 w-6 ${
                                 doc.required
-                                  ? "text-orange-300"
+                                  ? "text-amber-300"
                                   : "text-gray-300"
                               }`}
                             />
@@ -1038,7 +1038,7 @@ export default function JamaahDetailPage({ params }: PageProps) {
                           {isUploaded ? (
                             <CheckCircle2 className="h-3.5 w-3.5 text-green-500" />
                           ) : doc.required ? (
-                            <AlertCircle className="h-3.5 w-3.5 text-orange-500" />
+                            <AlertCircle className="h-3.5 w-3.5 text-amber-500" />
                           ) : (
                             <span className="h-3.5 w-3.5" />
                           )}
@@ -1089,7 +1089,7 @@ function InfoRow({
       <span className="text-gray-500 text-sm flex items-center gap-1">
         {label}
         {required && isEmpty && (
-          <AlertCircle className="h-3 w-3 text-orange-500" />
+          <AlertCircle className="h-3 w-3 text-amber-500" />
         )}
       </span>
       <span

@@ -46,7 +46,7 @@ export default function AdminDashboardPage() {
         stats?.users?.finance || 0
       } Finance`,
       icon: Users,
-      color: "bg-blue-500",
+      color: "bg-primary-50",
       href: "/admin/users",
     },
     {
@@ -54,7 +54,7 @@ export default function AdminDashboardPage() {
       value: stats?.users?.jamaah || 0,
       subtitle: `${stats?.jamaahData?.completed || 0} lengkap`,
       icon: Users,
-      color: "bg-green-500",
+      color: "bg-primary-50",
       href: "/admin/jamaah",
     },
     {
@@ -62,7 +62,7 @@ export default function AdminDashboardPage() {
       value: stats?.users?.agen || 0,
       subtitle: `${stats?.agents?.pending || 0} pending approval`,
       icon: TrendingUp,
-      color: "bg-purple-500",
+      color: "bg-primary-50",
       href: "/admin/agen",
     },
     {
@@ -70,7 +70,7 @@ export default function AdminDashboardPage() {
       value: `${stats?.packages?.active || 0}/${stats?.packages?.total || 0}`,
       subtitle: `${stats?.packages?.availableSeats || 0} seat tersisa`,
       icon: Package,
-      color: "bg-orange-500",
+      color: "bg-primary-50",
       href: "/admin/packages",
     },
   ];
@@ -79,11 +79,11 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       {/* Welcome Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+        <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
           Dashboard Admin
         </h1>
         <p className="text-gray-600 mt-1">
-          Selamat datang kembali, {user?.fullName}!
+          Selamat datang kembali, {user?.fullName}.
         </p>
       </div>
 
@@ -118,20 +118,20 @@ export default function AdminDashboardPage() {
             const Icon = stat.icon;
             return (
               <Link key={index} href={stat.href}>
-                <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full">
+                <Card className="hover:border-primary-200 transition-colors cursor-pointer h-full">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm text-gray-600">{stat.title}</p>
-                        <p className="text-2xl font-bold mt-1">{stat.value}</p>
+                        <p className="text-2xl font-semibold mt-1 tabular-nums">{stat.value}</p>
                         <p className="text-sm text-gray-500 mt-1">
                           {stat.subtitle}
                         </p>
                       </div>
                       <div
-                        className={`w-12 h-12 ${stat.color} rounded-lg flex items-center justify-center`}
+                        className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center`}
                       >
-                        <Icon className="h-6 w-6 text-white" />
+                        <Icon className="h-5 w-5 text-primary" />
                       </div>
                     </div>
                   </CardContent>
@@ -217,12 +217,12 @@ export default function AdminDashboardPage() {
                         variant="secondary"
                         className={
                           user.role === "ADMIN"
-                            ? "bg-purple-100 text-purple-800"
+                            ? "bg-primary-50 text-primary-500"
                             : user.role === "FINANCE"
                             ? "bg-green-100 text-green-800"
                             : user.role === "AGEN"
                             ? "bg-blue-100 text-blue-800"
-                            : "bg-orange-100 text-orange-800"
+                            : "bg-amber-100 text-amber-800"
                         }
                       >
                         {user.role}

@@ -23,11 +23,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  Pin,
   PinOff,
   ArrowUp,
   ArrowDown,
-  Sparkles,
+  Pin,
   Loader2,
   Plus,
   Calendar,
@@ -157,7 +156,7 @@ export default function PinnedPackagesDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col p-6">
         <DialogHeader className="pb-2">
-          <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+          <DialogTitle className="flex items-center gap-2 text-xl font-semibold">
             <span className="p-1.5 rounded-lg bg-amber-100 text-amber-700">
               <Pin className="h-5 w-5 fill-amber-600" />
             </span>
@@ -191,7 +190,7 @@ export default function PinnedPackagesDialog({
                   ) : (
                     unpinnedOptions.map((p) => (
                       <SelectItem key={p.id} value={p.id.toString()}>
-                        {p.code} — {p.name} (Rp {Number(p.price || 0).toLocaleString("id-ID")})
+                        {p.code}: {p.name} (Rp {Number(p.price || 0).toLocaleString("id-ID")})
                       </SelectItem>
                     ))
                   )}
@@ -233,7 +232,7 @@ export default function PinnedPackagesDialog({
               </div>
             ) : pinnedList.length === 0 ? (
               <div className="py-10 text-center border-2 border-dashed rounded-lg border-gray-200 dark:border-gray-800">
-                <Sparkles className="h-8 w-8 text-amber-400 mx-auto mb-2 opacity-70" />
+                <Pin className="h-8 w-8 text-amber-400 mx-auto mb-2 opacity-70" />
                 <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                   Belum ada paket yang disematkan
                 </p>
@@ -275,7 +274,7 @@ export default function PinnedPackagesDialog({
                     </div>
 
                     {/* Rank Badge */}
-                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 font-bold text-xs shrink-0 border border-amber-300">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 font-semibold text-xs shrink-0 border border-amber-300">
                       #{index + 1}
                     </div>
 

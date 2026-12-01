@@ -177,7 +177,7 @@ export default function StaffPage() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">Kelola Staff</h1>
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">Kelola Staff</h1>
           <p className="text-gray-600 mt-1">
             Kelola akun staff untuk mengelola sistem
           </p>
@@ -202,7 +202,7 @@ export default function StaffPage() {
             <CardContent>
               <div className="flex items-center justify-between">
                 <Users className="w-5 h-5 text-blue-600" />
-                <span className="text-2xl font-bold">{statsData.data.total}</span>
+                <span className="text-2xl font-semibold">{statsData.data.total}</span>
               </div>
             </CardContent>
           </Card>
@@ -216,7 +216,7 @@ export default function StaffPage() {
             <CardContent>
               <div className="flex items-center justify-between">
                 <UserCheck className="w-5 h-5 text-green-600" />
-                <span className="text-2xl font-bold">{statsData.data.active}</span>
+                <span className="text-2xl font-semibold">{statsData.data.active}</span>
               </div>
             </CardContent>
           </Card>
@@ -230,7 +230,7 @@ export default function StaffPage() {
             <CardContent>
               <div className="flex items-center justify-between">
                 <UserX className="w-5 h-5 text-red-600" />
-                <span className="text-2xl font-bold">{statsData.data.inactive}</span>
+                <span className="text-2xl font-semibold">{statsData.data.inactive}</span>
               </div>
             </CardContent>
           </Card>
@@ -243,8 +243,8 @@ export default function StaffPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
-                <Mail className="w-5 h-5 text-violet-600" />
-                <span className="text-2xl font-bold">{statsData.data.recentLogins}</span>
+                <Mail className="w-5 h-5 text-primary-400" />
+                <span className="text-2xl font-semibold">{statsData.data.recentLogins}</span>
               </div>
             </CardContent>
           </Card>

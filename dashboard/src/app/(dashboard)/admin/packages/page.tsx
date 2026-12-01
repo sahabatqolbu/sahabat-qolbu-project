@@ -79,10 +79,9 @@ import {
   Check,
   RefreshCw,
   ListPlus,
-  Pin,
   PinOff,
   ArrowUpDown,
-  Sparkles,
+  Pin,
 } from "lucide-react";
 import Link from "next/link";
 import { format, differenceInDays } from "date-fns";
@@ -346,7 +345,7 @@ export default function PackagesPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
             Kelola Paket Umrah
           </h1>
           <p className="text-gray-600 mt-1">Manajemen paket perjalanan umrah</p>
@@ -384,7 +383,7 @@ export default function PackagesPage() {
               <Pin className="h-4 w-4 fill-amber-600 text-amber-600" />
               <span>Kelola Pinned</span>
               {Boolean(summary?.totalPinned) && (
-                <Badge className="bg-amber-200 text-amber-900 hover:bg-amber-200 px-1.5 py-0 text-xs font-bold ml-0.5">
+                <Badge className="bg-amber-200 text-amber-900 hover:bg-amber-200 px-1.5 py-0 text-xs font-semibold ml-0.5">
                   {summary.totalPinned}
                 </Badge>
               )}
@@ -423,7 +422,7 @@ export default function PackagesPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <Users className="h-5 w-5 text-blue-600" />
-              <span className="text-2xl font-bold">
+              <span className="text-2xl font-semibold">
                 {summary?.totalSeats || 0}
               </span>
             </div>
@@ -439,7 +438,7 @@ export default function PackagesPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <CheckCircle2 className="h-5 w-5 text-green-600" />
-              <span className="text-2xl font-bold">
+              <span className="text-2xl font-semibold">
                 {summary?.bookedSeats || 0}
               </span>
             </div>
@@ -460,8 +459,8 @@ export default function PackagesPage() {
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
-              <Calendar className="h-5 w-5 text-orange-600" />
-              <span className="text-2xl font-bold">
+              <Calendar className="h-5 w-5 text-amber-600" />
+              <span className="text-2xl font-semibold">
                 {summary?.remainingSeats || 0}
               </span>
             </div>
@@ -477,13 +476,13 @@ export default function PackagesPage() {
               <CardTitle className="text-sm font-medium text-amber-900 dark:text-amber-300">
                 Paket Pinned
               </CardTitle>
-              <Sparkles className="h-4 w-4 text-amber-500" />
+              <Pin className="h-4 w-4 text-amber-500" />
             </div>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
               <Pin className="h-5 w-5 text-amber-600 fill-amber-600" />
-              <span className="text-2xl font-bold text-amber-900 dark:text-amber-200">
+              <span className="text-2xl font-semibold text-amber-900 dark:text-amber-200">
                 {summary?.totalPinned || 0}
               </span>
             </div>

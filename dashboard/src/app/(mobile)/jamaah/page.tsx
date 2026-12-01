@@ -40,9 +40,9 @@ export default function JamaahDashboardPage() {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <div className="space-y-4">
-          <Skeleton className="h-32 w-full rounded-2xl" />
-          <Skeleton className="h-24 w-full rounded-2xl" />
-          <Skeleton className="h-48 w-full rounded-2xl" />
+          <Skeleton className="h-32 w-full rounded-xl" />
+          <Skeleton className="h-24 w-full rounded-xl" />
+          <Skeleton className="h-48 w-full rounded-xl" />
         </div>
       </div>
     );
@@ -144,7 +144,7 @@ export default function JamaahDashboardPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs md:text-sm text-white/60">Assalamu&apos;alaikum,</p>
-              <h1 className="text-lg md:text-3xl font-bold">
+              <h1 className="text-lg md:text-3xl font-semibold">
                 {profile.user?.fullName?.split(" ")[0] || "Jamaah"}
               </h1>
             </div>
@@ -176,7 +176,7 @@ export default function JamaahDashboardPage() {
         <TripTicket bookingNumber={profile.bookingNumber} pkg={packageData} />
 
         {/* Payment Status */}
-        <Card className="rounded-2xl border border-gray-200 shadow-sm">
+        <Card className="rounded-xl border border-gray-200 shadow-sm">
           <CardContent className="p-5">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-gray-900">Pembayaran</p>
@@ -219,7 +219,7 @@ export default function JamaahDashboardPage() {
           </h2>
           <div className="grid grid-cols-4 md:grid-cols-6 gap-2 md:gap-4">
             <Link href="/jamaah/packages">
-              <div className="flex flex-col items-center p-3 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col items-center p-3 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                 <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center mb-1.5">
                   <Package className="h-5 w-5 text-[var(--color-primary)]" />
                 </div>
@@ -230,7 +230,7 @@ export default function JamaahDashboardPage() {
             </Link>
 
             <Link href="/jamaah/payments">
-              <div className="flex flex-col items-center p-3 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col items-center p-3 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                 <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center mb-1.5">
                   <CreditCard className="h-5 w-5 text-[var(--color-primary)]" />
                 </div>
@@ -241,7 +241,7 @@ export default function JamaahDashboardPage() {
             </Link>
 
             <Link href="/jamaah/documents">
-              <div className="flex flex-col items-center p-3 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col items-center p-3 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                 <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center mb-1.5">
                   <FileText className="h-5 w-5 text-[var(--color-primary)]" />
                 </div>
@@ -252,7 +252,7 @@ export default function JamaahDashboardPage() {
             </Link>
 
             <Link href="/jamaah/profile">
-              <div className="flex flex-col items-center p-3 bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex flex-col items-center p-3 bg-white rounded-xl shadow-sm hover:border-primary-200 transition-colors">
                 <div className="h-10 w-10 rounded-xl bg-gray-100 flex items-center justify-center mb-1.5">
                   <User className="h-5 w-5 text-gray-600" />
                 </div>
@@ -265,7 +265,7 @@ export default function JamaahDashboardPage() {
         </div>
 
         {/* Document Checklist */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-semibold text-sm flex items-center gap-2">
@@ -314,7 +314,7 @@ export default function JamaahDashboardPage() {
 
         {/* Contact Agen */}
         {profile.agen && (
-          <Card className="border-0 shadow-md rounded-2xl">
+          <Card className="border-0 shadow-md rounded-xl">
             <CardContent className="p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">

@@ -126,7 +126,7 @@ export default function EditAirportPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold">
             Edit Bandara
           </h1>
           <p className="text-gray-600 mt-1">Update data bandara</p>

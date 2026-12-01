@@ -86,7 +86,7 @@ export default function PackageScheduleForm({ value, saving, onSubmit }: {
         </CardContent>
       </Card>
 
-      <div className="flex items-center justify-between"><div><h2 className="text-xl font-bold">Jadwal Keberangkatan</h2><p className="text-sm text-gray-500">Rute kosong otomatis menjadi JED-JED.</p></div><Button type="button" variant="outline" onClick={() => addItem()}><Plus className="mr-2 h-4 w-4" />Tambah Baris</Button></div>
+      <div className="flex items-center justify-between"><div><h2 className="text-xl font-semibold">Jadwal Keberangkatan</h2><p className="text-sm text-gray-500">Rute kosong otomatis menjadi JED-JED.</p></div><Button type="button" variant="outline" onClick={() => addItem()}><Plus className="mr-2 h-4 w-4" />Tambah Baris</Button></div>
       {form.items.map((item, index) => (
         <Card key={`${item.id || "new"}-${index}`}>
           <CardHeader className="flex-row items-center justify-between space-y-0"><div><CardTitle className="text-base">Jadwal {index + 1}</CardTitle><CardDescription>{item.departureDate || "Tanggal belum dipilih"}</CardDescription></div><div className="flex gap-2"><Button type="button" size="icon" variant="outline" title="Duplikat baris" onClick={() => addItem(index)}><Copy className="h-4 w-4" /></Button><Button type="button" size="icon" variant="outline" className="text-red-600" title="Hapus baris" disabled={form.items.length === 1} onClick={() => removeItem(index)}><Trash2 className="h-4 w-4" /></Button></div></CardHeader>

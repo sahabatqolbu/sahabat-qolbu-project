@@ -195,7 +195,7 @@ export default function EditAirlinePage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-serif font-bold">Edit Maskapai</h1>
+          <h1 className="text-3xl font-serif font-semibold">Edit Maskapai</h1>
           <p className="text-gray-600">Update data maskapai</p>
         </div>
       </div>

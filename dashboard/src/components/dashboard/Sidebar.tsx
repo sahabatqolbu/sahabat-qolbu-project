@@ -63,7 +63,7 @@ export function Sidebar() {
             <img src="/images/icon.png" alt="" />
           </div>
           <div>
-            <h1 className="font-serif font-bold text-lg text-primary">
+            <h1 className="font-serif font-semibold text-lg text-primary">
               Sahabat <span className="text-secondary">Qolbu</span>
             </h1>
             <p className="text-xs text-gray-500">Dashboard {user.role}</p>

@@ -469,10 +469,10 @@ export default function AgenRegisterPage() {
         )}
 
         {/* Progress Card */}
-        <div className="bg-white/10 rounded-2xl p-4">
+        <div className="bg-white/10 rounded-xl p-4">
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-medium">Kelengkapan Data</span>
-            <span className="text-2xl font-bold">{completionPercentage}%</span>
+            <span className="text-2xl font-semibold">{completionPercentage}%</span>
           </div>
           <div className="bg-white/20 rounded-full h-2 overflow-hidden">
             <div
@@ -861,14 +861,14 @@ export default function AgenRegisterPage() {
                       {level.star > 0 ? (
                         <div className="inline-flex items-center gap-1.5 bg-secondary/10 text-secondary-700 px-2.5 py-1 rounded-full">
                           {/* <DollarSign className="h-3.5 w-3.5" /> */}
-                          <span className="text-sm font-bold">
+                          <span className="text-sm font-semibold">
                             Rp {parseInt(level.price).toLocaleString("id-ID")}
                           </span>
                         </div>
                       ) : (
                         <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">
                           <CheckCircle className="h-3.5 w-3.5" />
-                          <span className="text-sm font-bold">Gratis</span>
+                          <span className="text-sm font-semibold">Gratis</span>
                         </div>
                       )}
                     </div>
@@ -1006,7 +1006,7 @@ export default function AgenRegisterPage() {
 
           <Button
             type="button"
-            className="w-full h-12 bg-primary hover:bg-primary-600 text-white font-semibold rounded-xl shadow-lg"
+            className="w-full h-12 bg-primary hover:bg-primary-600 text-white font-semibold rounded-xl shadow-sm"
             onClick={handleSubmitForApproval}
             disabled={
               submitMutation.isPending ||

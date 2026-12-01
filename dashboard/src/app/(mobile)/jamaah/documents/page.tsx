@@ -55,9 +55,9 @@ export default function JamaahDocumentsPage() {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <Skeleton className="h-8 w-32 mb-4" />
-        <Skeleton className="h-24 w-full rounded-2xl mb-3" />
-        <Skeleton className="h-24 w-full rounded-2xl mb-3" />
-        <Skeleton className="h-24 w-full rounded-2xl" />
+        <Skeleton className="h-24 w-full rounded-xl mb-3" />
+        <Skeleton className="h-24 w-full rounded-xl mb-3" />
+        <Skeleton className="h-24 w-full rounded-xl" />
       </div>
     );
   }
@@ -136,7 +136,7 @@ export default function JamaahDocumentsPage() {
 
       <div className="p-4 md:py-6 space-y-4 md:space-y-6">
         {/* Status */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-3">
               <span className="text-sm font-medium">Kelengkapan Dokumen</span>

@@ -221,7 +221,7 @@ export default function CreateJamaahPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-3xl font-serif font-bold">Tambah Jamaah Baru</h1>
+          <h1 className="text-3xl font-serif font-semibold">Tambah Jamaah Baru</h1>
           <p className="text-gray-600">Buat booking jamaah</p>
         </div>
       </div>
@@ -542,7 +542,7 @@ export default function CreateJamaahPage() {
               <div className="p-4 bg-white rounded-lg border-2 border-green-500">
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-semibold">Harga Final:</span>
-                  <span className="text-2xl font-bold text-green-600">
+                  <span className="text-2xl font-semibold text-green-600">
                     {formatRupiah(hargaFinal)}
                   </span>
                 </div>

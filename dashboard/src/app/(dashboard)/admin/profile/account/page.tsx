@@ -254,15 +254,15 @@ export default function AdminAccountPage() {
       {/* LOGOUT COUNTDOWN OVERLAY */}
       {logoutCountdown !== null && (
         <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl p-8 text-center max-w-sm w-full shadow-lg animate-in fade-in zoom-in duration-300">
+          <div className="bg-white rounded-xl p-8 text-center max-w-sm w-full shadow-sm animate-in fade-in zoom-in duration-300">
             <div className="h-20 w-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="h-10 w-10 text-green-600" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">
+            <h2 className="text-xl font-semibold text-gray-900 mb-2">
               {logoutMessage.title}
             </h2>
             <p className="text-gray-600 mb-4">{logoutMessage.description}</p>
-            <div className="text-5xl font-bold text-primary mb-4">
+            <div className="text-5xl font-semibold text-primary mb-4">
               {logoutCountdown}
             </div>
             <p className="text-sm text-gray-500">
@@ -283,7 +283,7 @@ export default function AdminAccountPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">Keamanan Akun</h1>
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">Keamanan Akun</h1>
           <p className="text-gray-500 mt-1">Kelola password dan keamanan</p>
         </div>
       </div>

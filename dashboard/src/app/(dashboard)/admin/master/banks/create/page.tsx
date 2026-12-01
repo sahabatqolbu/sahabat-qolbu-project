@@ -95,7 +95,7 @@ export default function CreateBankPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold">
             Tambah Rekening Bank
           </h1>
           <p className="text-gray-600 mt-1">Tambah rekening perusahaan</p>

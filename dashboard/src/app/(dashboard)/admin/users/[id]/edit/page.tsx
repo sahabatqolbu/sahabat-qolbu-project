@@ -165,7 +165,7 @@ export default function EditUserPage({ params }: PageProps) {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">
             Edit User
           </h1>
           <p className="text-gray-600 mt-1">Ubah data {user.fullName}</p>
@@ -184,7 +184,7 @@ export default function EditUserPage({ params }: PageProps) {
           <CardContent className="space-y-6">
             {/* DEBUG RAW DATA (Hapus setelah fix) */}
             {/* <div className="text-xs text-gray-500 p-3 bg-yellow-50 rounded border border-yellow-200">
-              <p className="font-bold mb-2">Raw User Data dari API:</p>
+              <p className="font-semibold mb-2">Raw User Data dari API:</p>
               <pre className="overflow-auto">
                 {JSON.stringify(user, null, 2)}
               </pre>
@@ -283,7 +283,7 @@ export default function EditUserPage({ params }: PageProps) {
 
             {/* DEBUG FORM VALUES */}
             {/* <div className="text-xs text-gray-500 p-3 bg-blue-50 rounded border border-blue-200">
-              <p className="font-bold mb-2">Current Form Values:</p>
+              <p className="font-semibold mb-2">Current Form Values:</p>
               <pre>{JSON.stringify(watch(), null, 2)}</pre>
             </div> */}
 

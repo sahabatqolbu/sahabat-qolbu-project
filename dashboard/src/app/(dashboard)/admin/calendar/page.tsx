@@ -159,7 +159,7 @@ export default function AdminCalendarPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-2">
             <Calendar className="h-8 w-8" />
             Kalender
           </h1>
@@ -207,7 +207,7 @@ export default function AdminCalendarPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-500">Total Event</p>
-                <p className="text-2xl font-bold">{stats.total}</p>
+                <p className="text-2xl font-semibold">{stats.total}</p>
               </div>
               <Calendar className="h-8 w-8 text-gray-300" />
             </div>
@@ -222,7 +222,7 @@ export default function AdminCalendarPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-500">Paket</p>
-                <p className="text-2xl font-bold text-green-600">
+                <p className="text-2xl font-semibold text-green-600">
                   {stats.packages}
                 </p>
               </div>
@@ -239,7 +239,7 @@ export default function AdminCalendarPage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-500">Deadline</p>
-                <p className="text-2xl font-bold text-yellow-600">
+                <p className="text-2xl font-semibold text-yellow-600">
                   {stats.deadlines}
                 </p>
               </div>
@@ -249,14 +249,14 @@ export default function AdminCalendarPage() {
         </Card>
 
         <Card
-          className="cursor-pointer hover:border-purple-500"
+          className="cursor-pointer hover:border-primary-400"
           onClick={() => setTypeFilter("EVENT")}
         >
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-gray-500">Event Lain</p>
-                <p className="text-2xl font-bold text-purple-600">
+                <p className="text-2xl font-semibold text-primary-400">
                   {stats.events}
                 </p>
               </div>

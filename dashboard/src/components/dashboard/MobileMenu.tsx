@@ -96,7 +96,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               />
             </div>
             <div>
-              <h2 className="font-serif font-bold text-lg text-primary">
+              <h2 className="font-serif font-semibold text-lg text-primary">
                 Sahabat <span className="text-secondary">Qolbu</span>
               </h2>
               <p className="text-xs text-gray-500">Dashboard {user.role}</p>
@@ -111,7 +111,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         <div className="p-4 bg-primary/5 border-b border-gray-200 flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center">
-              <span className="text-xl font-bold text-primary">
+              <span className="text-xl font-semibold text-primary">
                 {user.fullName.charAt(0).toUpperCase()}
               </span>
             </div>
@@ -121,11 +121,11 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 <span
                   className={cn(
                     "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-semibold",
-                    user.role === "ADMIN" && "bg-purple-100 text-purple-800",
+                    user.role === "ADMIN" && "bg-primary-50 text-primary-500",
                     user.role === "FINANCE" && "bg-green-100 text-green-800",
                     user.role === "STAFF" && "bg-slate-100 text-slate-800",
                     user.role === "AGEN" && "bg-blue-100 text-blue-800",
-                    user.role === "JAMAAH" && "bg-orange-100 text-orange-800"
+                    user.role === "JAMAAH" && "bg-amber-100 text-amber-800"
                   )}
                 >
                 {user.role}

@@ -26,7 +26,7 @@ export default function AdminProfilePage() {
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900">Profil Saya</h1>
+        <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900">Profil Saya</h1>
         <p className="text-gray-500 mt-1">Kelola informasi akun Anda</p>
       </div>
 
@@ -35,12 +35,12 @@ export default function AdminProfilePage() {
         <CardContent className="p-6">
           <div className="flex items-center gap-4">
             <div className="h-20 w-20 rounded-full bg-primary/10 flex items-center justify-center">
-              <span className="text-3xl font-bold text-primary">
+              <span className="text-3xl font-semibold text-primary">
                 {user.fullName.charAt(0).toUpperCase()}
               </span>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-900">
+              <h2 className="text-xl font-semibold text-gray-900">
                 {user.fullName}
               </h2>
               <p className="text-gray-500">{user.email}</p>

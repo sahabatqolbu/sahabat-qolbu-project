@@ -41,7 +41,7 @@ const statusClass: Record<string, string> = {
   DIHUBUNGI: "bg-amber-100 text-amber-800 border-amber-200",
   TERTARIK: "bg-green-100 text-green-800 border-green-200",
   BELUM_RESPON: "bg-gray-100 text-gray-800 border-gray-200",
-  CONVERTED: "bg-purple-100 text-purple-800 border-purple-200",
+  CONVERTED: "bg-primary-50 text-primary-500 border-primary-100",
 };
 
 const date = (value?: string | null) =>
@@ -85,7 +85,7 @@ export default function ProspectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Calon Jamaah</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">Calon Jamaah</h1>
           <p className="mt-1 text-sm text-gray-500">
             Leads dari register dashboard, paket diminati, dan histori follow up.
           </p>

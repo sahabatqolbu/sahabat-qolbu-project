@@ -69,9 +69,9 @@ import * as XLSX from "xlsx";
 // Role Badge Color
 const getRoleBadge = (role: string) => {
   const variants: Record<string, string> = {
-    ADMIN: "bg-purple-100 text-purple-800 border-purple-200",
+    ADMIN: "bg-primary-50 text-primary-500 border-primary-100",
     FINANCE: "bg-green-100 text-green-800 border-green-200",
-    STAFF: "bg-orange-100 text-orange-800 border-orange-200",
+    STAFF: "bg-amber-100 text-amber-800 border-amber-200",
     AGEN: "bg-blue-100 text-blue-800 border-blue-200",
     JAMAAH: "bg-gray-100 text-gray-800 border-gray-200",
     CALON_JAMAAH: "bg-amber-100 text-amber-800 border-amber-200",
@@ -285,7 +285,7 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 flex items-center gap-2">
+          <h1 className="text-2xl md:text-3xl font-serif font-semibold text-gray-900 flex items-center gap-2">
             <Users className="h-8 w-8" />
             Kelola User
           </h1>

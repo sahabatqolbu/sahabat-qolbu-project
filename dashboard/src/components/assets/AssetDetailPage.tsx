@@ -20,7 +20,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 function InfoItem({ label, value }: { label: string; value?: React.ReactNode }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <div className="text-xs font-bold tracking-[0.16em] text-slate-400">{label}</div>
+      <div className="text-xs font-semibold tracking-[0.16em] text-slate-400">{label}</div>
       <div className="mt-2 text-sm font-semibold text-slate-900">{value || <span className="font-normal text-slate-400">-</span>}</div>
     </div>
   );
@@ -88,7 +88,7 @@ export default function AssetDetailPage({ assetId }: { assetId: number }) {
         <Button asChild variant="ghost" className="mb-3 -ml-3 text-slate-600"><Link href="/assets"><ArrowLeft className="mr-2 h-4 w-4" /> Kembali ke list</Link></Button>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
-            <div className="font-mono text-xs font-bold tracking-[0.2em] text-slate-400">{asset.assetCode}</div>
+            <div className="font-mono text-xs font-semibold tracking-[0.2em] text-slate-400">{asset.assetCode}</div>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 md:text-3xl">{asset.name}</h2>
             <p className="mt-2 text-sm text-slate-500">{identity || "Detail identitas belum dilengkapi"}</p>
           </div>
@@ -153,7 +153,7 @@ export default function AssetDetailPage({ assetId }: { assetId: number }) {
           <div className="mt-4 space-y-3">
             {(asset.assignments || []).length === 0 ? <p className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-500">Belum ada riwayat serah terima.</p> : (asset.assignments || []).map((assignment) => (
               <div key={assignment.id} className="rounded-lg border border-slate-200 p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2"><div className="font-bold text-slate-900">{assignment.holder?.fullName || "-"}</div><Badge variant="outline">{assignment.status}</Badge></div>
+                <div className="flex flex-wrap items-center justify-between gap-2"><div className="font-semibold text-slate-900">{assignment.holder?.fullName || "-"}</div><Badge variant="outline">{assignment.status}</Badge></div>
                 <div className="mt-2 text-sm text-slate-600">Serah: {assignment.assignedAt} {assignment.returnedAt ? `• Kembali: ${assignment.returnedAt}` : ""}</div>
                 <div className="mt-1 text-sm text-slate-500">{assignment.purpose}</div>
               </div>
@@ -183,7 +183,7 @@ export default function AssetDetailPage({ assetId }: { assetId: number }) {
                         <div className="flex items-start gap-2 text-sm text-slate-700">
                           <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
                           <div>
-                            <div className="font-bold text-slate-900">Bukti signed sudah diupload</div>
+                            <div className="font-semibold text-slate-900">Bukti signed sudah diupload</div>
                             <div className="text-xs text-slate-500">{document.signedFileName || "Dokumen bertanda tangan"}</div>
                           </div>
                         </div>
@@ -191,7 +191,7 @@ export default function AssetDetailPage({ assetId }: { assetId: number }) {
                       </div>
                     ) : (
                       <div className="space-y-3">
-                        <div className="text-sm font-bold text-slate-900">Upload bukti dokumen yang sudah ditandatangani</div>
+                        <div className="text-sm font-semibold text-slate-900">Upload bukti dokumen yang sudah ditandatangani</div>
                         <Input
                           type="file"
                           accept=".pdf,image/*"

@@ -26,7 +26,7 @@ export default function TripTicket({ bookingNumber, pkg }: TripTicketProps) {
   ].filter(([, value]) => value);
 
   return (
-    <section aria-label="Tiket perjalanan" className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <section aria-label="Tiket perjalanan" className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <div className="h-1 bg-[var(--color-secondary)]" />
       <div className="p-5">
         {pkg ? (

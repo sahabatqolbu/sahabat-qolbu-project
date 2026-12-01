@@ -44,7 +44,7 @@ const statusClass: Record<string, string> = {
   DIHUBUNGI: "bg-amber-100 text-amber-800 border-amber-200",
   TERTARIK: "bg-green-100 text-green-800 border-green-200",
   BELUM_RESPON: "bg-gray-100 text-gray-800 border-gray-200",
-  CONVERTED: "bg-purple-100 text-purple-800 border-purple-200",
+  CONVERTED: "bg-primary-50 text-primary-500 border-primary-100",
 };
 
 const date = (value?: string | null) =>
@@ -163,7 +163,7 @@ export default function ProspectDetailPage({ params }: PageProps) {
             <ArrowLeft className="mr-1 h-4 w-4" />
             Kembali
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900">{prospect.fullName}</h1>
+          <h1 className="text-2xl font-semibold text-gray-900">{prospect.fullName}</h1>
           <p className="text-sm text-gray-500">Detail calon jamaah dan timeline follow up.</p>
         </div>
         <Badge className={statusClass[prospect.followUpStatus] || ""} variant="outline">

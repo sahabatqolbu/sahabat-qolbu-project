@@ -106,7 +106,7 @@ export default function PaymentPage() {
             </Button>
           </Link>
           <div className="flex-1">
-            <h1 className="text-2xl font-bold">Bayar Training</h1>
+            <h1 className="text-2xl font-semibold">Bayar Training</h1>
             <p className="text-sm opacity-90 mt-1">
               Upload bukti transfer Anda
             </p>
@@ -213,7 +213,7 @@ export default function PaymentPage() {
         {/* Submit Button */}
         <div className="sticky bottom-20">
           <Button
-            className="w-full bg-green-600 hover:bg-green-700 text-white shadow-lg h-14 text-lg"
+            className="w-full bg-green-600 hover:bg-green-700 text-white shadow-sm h-14 text-lg"
             onClick={handleUpload}
             disabled={!paymentProofFile || uploadMutation.isPending}
           >

@@ -268,7 +268,7 @@ const packages = Array.isArray(packagesData?.data)
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="flex-1">
-            <h1 className="text-lg font-bold">Edit Jamaah</h1>
+            <h1 className="text-lg font-semibold">Edit Jamaah</h1>
             <p className="text-sm opacity-80 font-mono">
               {jamaah.bookingNumber}
             </p>
@@ -302,8 +302,8 @@ const packages = Array.isArray(packagesData?.data)
           <AccordionItem value="biodata" className="border rounded-lg bg-white">
             <AccordionTrigger className="px-4 hover:no-underline">
               <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center">
-                  <User className="h-4 w-4 text-purple-600" />
+                <div className="h-8 w-8 rounded-full bg-primary-50 flex items-center justify-center">
+                  <User className="h-4 w-4 text-primary-400" />
                 </div>
                 <div className="text-left">
                   <p className="font-medium">Data Pribadi</p>
@@ -314,7 +314,7 @@ const packages = Array.isArray(packagesData?.data)
                 {biodataStatus.complete ? (
                   <CheckCircle2 className="h-4 w-4 text-green-500 ml-auto mr-2" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-orange-500 ml-auto mr-2" />
+                  <AlertCircle className="h-4 w-4 text-amber-500 ml-auto mr-2" />
                 )}
               </div>
             </AccordionTrigger>
@@ -429,7 +429,7 @@ const packages = Array.isArray(packagesData?.data)
                 {alamatStatus.complete ? (
                   <CheckCircle2 className="h-4 w-4 text-green-500 ml-auto mr-2" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-orange-500 ml-auto mr-2" />
+                  <AlertCircle className="h-4 w-4 text-amber-500 ml-auto mr-2" />
                 )}
               </div>
             </AccordionTrigger>
@@ -497,8 +497,8 @@ const packages = Array.isArray(packagesData?.data)
           <AccordionItem value="paspor" className="border rounded-lg bg-white">
             <AccordionTrigger className="px-4 hover:no-underline">
               <div className="flex items-center gap-3">
-                <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center">
-                  <FileText className="h-4 w-4 text-indigo-600" />
+                <div className="h-8 w-8 rounded-full bg-primary-50 flex items-center justify-center">
+                  <FileText className="h-4 w-4 text-primary-400" />
                 </div>
                 <div className="text-left">
                   <p className="font-medium">Data Paspor</p>
@@ -509,7 +509,7 @@ const packages = Array.isArray(packagesData?.data)
                 {pasporStatus.complete ? (
                   <CheckCircle2 className="h-4 w-4 text-green-500 ml-auto mr-2" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-orange-500 ml-auto mr-2" />
+                  <AlertCircle className="h-4 w-4 text-amber-500 ml-auto mr-2" />
                 )}
               </div>
             </AccordionTrigger>
@@ -581,7 +581,7 @@ const packages = Array.isArray(packagesData?.data)
                 {emergencyStatus.complete ? (
                   <CheckCircle2 className="h-4 w-4 text-green-500 ml-auto mr-2" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-orange-500 ml-auto mr-2" />
+                  <AlertCircle className="h-4 w-4 text-amber-500 ml-auto mr-2" />
                 )}
               </div>
             </AccordionTrigger>
@@ -638,7 +638,7 @@ const packages = Array.isArray(packagesData?.data)
                 {paketStatus.complete ? (
                   <CheckCircle2 className="h-4 w-4 text-green-500 ml-auto mr-2" />
                 ) : (
-                  <AlertCircle className="h-4 w-4 text-orange-500 ml-auto mr-2" />
+                  <AlertCircle className="h-4 w-4 text-amber-500 ml-auto mr-2" />
                 )}
               </div>
             </AccordionTrigger>
@@ -733,8 +733,8 @@ const packages = Array.isArray(packagesData?.data)
             >
               <AccordionTrigger className="px-4 hover:no-underline">
                 <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 rounded-full bg-pink-100 flex items-center justify-center">
-                    <Users className="h-4 w-4 text-pink-600" />
+                  <div className="h-8 w-8 rounded-full bg-primary-50 flex items-center justify-center">
+                    <Users className="h-4 w-4 text-primary-400" />
                   </div>
                   <div className="text-left">
                     <p className="font-medium">Data Mahram</p>
@@ -746,8 +746,8 @@ const packages = Array.isArray(packagesData?.data)
               </AccordionTrigger>
               <AccordionContent className="px-4 pb-4">
                 <div className="space-y-4">
-                  <div className="p-3 bg-pink-50 rounded-lg border border-pink-100">
-                    <p className="text-sm text-pink-800">
+                  <div className="p-3 bg-primary-50 rounded-lg border border-primary-50">
+                    <p className="text-sm text-primary-500">
                       Jamaah wanita wajib didampingi mahram. Pilih jamaah lain
                       yang menjadi mahram.
                     </p>
@@ -810,7 +810,7 @@ const packages = Array.isArray(packagesData?.data)
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
-              <Camera className="h-5 w-5 text-cyan-500" />
+              <Camera className="h-5 w-5 text-primary-400" />
               Upload Dokumen
             </CardTitle>
           </CardHeader>

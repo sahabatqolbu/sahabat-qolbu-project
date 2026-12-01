@@ -173,7 +173,7 @@ export default function AgenWebsitePage() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-xl font-bold">Kelola Website</h1>
+                <h1 className="text-xl font-semibold">Kelola Website</h1>
                 <p className="text-sm text-white/75">Landing page agen & branding custom</p>
               </div>
             </div>
@@ -282,7 +282,7 @@ export default function AgenWebsitePage() {
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <Palette className="h-4 w-4 text-indigo-600" />
+                <Palette className="h-4 w-4 text-primary-400" />
                 Warna Landing Page (2 warna)
               </CardTitle>
             </CardHeader>

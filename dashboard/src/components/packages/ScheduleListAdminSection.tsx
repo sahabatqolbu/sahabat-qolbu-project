@@ -38,7 +38,7 @@ export default function ScheduleListAdminSection({ readOnly = false }: { readOnl
               <div key={list.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-bold text-gray-900">{list.name}</p>
+                    <p className="font-semibold text-gray-900">{list.name}</p>
                     <Badge variant={list.isPublished ? "default" : "secondary"}>{list.isPublished ? "Publik" : "Draft"}</Badge>
                     {!list.isActive ? <Badge variant="outline">Nonaktif</Badge> : null}
                   </div>

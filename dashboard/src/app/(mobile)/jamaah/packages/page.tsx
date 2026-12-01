@@ -79,8 +79,8 @@ export default function JamaahPackagePage() {
     return (
       <div className="min-h-screen bg-gray-50 p-4">
         <Skeleton className="h-8 w-32 mb-4" />
-        <Skeleton className="h-48 w-full rounded-2xl mb-4" />
-        <Skeleton className="h-32 w-full rounded-2xl" />
+        <Skeleton className="h-48 w-full rounded-xl mb-4" />
+        <Skeleton className="h-32 w-full rounded-xl" />
       </div>
     );
   }
@@ -101,7 +101,7 @@ export default function JamaahPackagePage() {
         </div>
 
         <div className="p-4 space-y-4">
-          <Card className="border-0 shadow-md rounded-2xl">
+          <Card className="border-0 shadow-md rounded-xl">
             <CardContent className="p-4">
               <div className="flex items-start gap-3">
                 <Package className="h-5 w-5 text-[var(--color-primary)] mt-0.5" />
@@ -117,12 +117,12 @@ export default function JamaahPackagePage() {
 
           {isAvailableLoading ? (
             <div className="space-y-3">
-              <Skeleton className="h-28 w-full rounded-2xl" />
-              <Skeleton className="h-28 w-full rounded-2xl" />
-              <Skeleton className="h-28 w-full rounded-2xl" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+              <Skeleton className="h-28 w-full rounded-xl" />
             </div>
           ) : availablePackages.length === 0 ? (
-            <Card className="border-0 shadow-md rounded-2xl">
+            <Card className="border-0 shadow-md rounded-xl">
               <CardContent className="p-8 text-center">
                 <Package className="h-12 w-12 text-gray-300 mx-auto mb-3" />
                 <p className="font-medium text-gray-700">Belum ada paket tersedia</p>
@@ -137,7 +137,7 @@ export default function JamaahPackagePage() {
 
                 return (
                   <Link key={pkg.id} href={`/jamaah/packages/${pkg.id}`}>
-                    <Card className="border-0 shadow-md rounded-2xl hover:shadow-lg transition-shadow cursor-pointer">
+                    <Card className="border-0 shadow-md rounded-xl hover:border-primary-200 transition-colors cursor-pointer">
                       <CardContent className="p-4">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
@@ -165,7 +165,7 @@ export default function JamaahPackagePage() {
                           </div>
                           <div className="text-right">
                             <p className="text-xs text-gray-500">Mulai dari</p>
-                            <p className="font-bold text-[var(--color-primary)] text-sm">
+                            <p className="font-semibold text-[var(--color-primary)] text-sm">
                               Rp {finalPrice.toLocaleString("id-ID")}
                             </p>
                             <p className="text-[11px] text-[var(--color-primary)] mt-2">
@@ -212,7 +212,7 @@ export default function JamaahPackagePage() {
 
       <div className="p-4 space-y-4">
         {/* Package Header */}
-        <Card className="border-0 shadow-lg rounded-2xl overflow-hidden">
+        <Card className="border-0 shadow-sm rounded-xl overflow-hidden">
           {primaryImage ? (
             <div className="w-full bg-gray-50">
               <img
@@ -227,7 +227,7 @@ export default function JamaahPackagePage() {
             <Badge className="bg-white/20 text-white border-0 mb-2">
               {bookingInfo?.notePaket || "FULLSERVICE"}
             </Badge>
-            <h2 className="text-xl font-bold mb-2">{packageData.name}</h2>
+            <h2 className="text-xl font-semibold mb-2">{packageData.name}</h2>
             <div className="flex items-center gap-4 text-sm">
               <span className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
@@ -246,7 +246,7 @@ export default function JamaahPackagePage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs text-gray-500">No. Booking</p>
-                <p className="font-bold">{bookingInfo?.bookingNumber}</p>
+                <p className="font-semibold">{bookingInfo?.bookingNumber}</p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-gray-500">Tanggal Booking</p>
@@ -261,7 +261,7 @@ export default function JamaahPackagePage() {
         </Card>
 
         {packageImages.length > 1 && (
-          <Card className="border-0 shadow-md rounded-2xl">
+          <Card className="border-0 shadow-md rounded-xl">
             <CardContent className="p-4">
               <h3 className="font-semibold mb-3">Galeri Paket</h3>
               <div className="grid grid-cols-3 gap-2">
@@ -286,7 +286,7 @@ export default function JamaahPackagePage() {
         )}
 
         {/* Flight */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <div className="flex items-center gap-2 mb-3">
               <Plane className="h-5 w-5 text-blue-500" />
@@ -323,7 +323,7 @@ export default function JamaahPackagePage() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-3">Itinerary</h3>
             {itineraryUrl ? (
@@ -341,7 +341,7 @@ export default function JamaahPackagePage() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-3">Deskripsi Paket</h3>
             {descriptionLines.length > 0 ? (
@@ -356,7 +356,7 @@ export default function JamaahPackagePage() {
           </CardContent>
         </Card>
 
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-3">Fasilitas</h3>
             {facilityLines.length > 0 ? (
@@ -375,7 +375,7 @@ export default function JamaahPackagePage() {
         </Card>
 
         {/* Hotels */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4 space-y-4">
             <div className="flex items-center gap-2 mb-1">
               <Building className="h-5 w-5 text-amber-500" />
@@ -447,7 +447,7 @@ export default function JamaahPackagePage() {
         </Card>
 
         {/* Pricing */}
-        <Card className="border-0 shadow-md rounded-2xl">
+        <Card className="border-0 shadow-md rounded-xl">
           <CardContent className="p-4">
             <h3 className="font-semibold mb-3">Rincian Biaya</h3>
 
@@ -499,7 +499,7 @@ export default function JamaahPackagePage() {
               )}
 
               <div className="border-t pt-2 mt-2">
-                <div className="flex justify-between font-bold text-lg">
+                <div className="flex justify-between font-semibold text-lg">
                   <span>Total</span>
                   <span className="text-[var(--color-primary)]">
                     Rp{" "}

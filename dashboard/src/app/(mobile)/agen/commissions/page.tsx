@@ -70,7 +70,7 @@ export default function CommissionsPage() {
         <div className="bg-green-600 text-white p-6 pb-8 rounded-b-[2rem] shadow-md">
           <div className="text-center mb-6">
             <Wallet className="h-12 w-12 mx-auto mb-3 opacity-90" />
-            <h1 className="text-2xl font-bold">Komisi Saya</h1>
+            <h1 className="text-2xl font-semibold">Komisi Saya</h1>
             <p className="text-sm opacity-90 mt-1">
               Pendapatan dari closing jamaah
             </p>
@@ -80,20 +80,20 @@ export default function CommissionsPage() {
           <Card className="bg-white/10 border-white/20">
             <CardContent className="p-6 text-center">
               <p className="text-sm opacity-90 mb-2">Total Komisi</p>
-              <p className="text-4xl font-bold mb-1">
+              <p className="text-4xl font-semibold mb-1">
                 Rp {commissionData.total.toLocaleString("id-ID")}
               </p>
               <div className="flex items-center justify-center gap-4 mt-4 text-sm">
                 <div>
                   <p className="opacity-75">Pending</p>
-                  <p className="font-bold">
+                  <p className="font-semibold">
                     Rp {commissionData.pending.toLocaleString("id-ID")}
                   </p>
                 </div>
                 <div className="h-8 w-px bg-white/30" />
                 <div>
                   <p className="opacity-75">Sudah Dibayar</p>
-                  <p className="font-bold">
+                  <p className="font-semibold">
                     Rp {commissionData.paid.toLocaleString("id-ID")}
                   </p>
                 </div>
@@ -111,17 +111,17 @@ export default function CommissionsPage() {
                   <TrendingUp className="h-5 w-5 text-blue-600" />
                   <p className="text-xs text-gray-600">Rate Komisi</p>
                 </div>
-                <p className="text-2xl font-bold text-gray-900">10%</p>
+                <p className="text-2xl font-semibold text-gray-900">10%</p>
               </CardContent>
             </Card>
 
             <Card className="border-none shadow-md">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2 mb-2">
-                  <Users className="h-5 w-5 text-purple-600" />
+                  <Users className="h-5 w-5 text-primary-400" />
                   <p className="text-xs text-gray-600">Total Closing</p>
                 </div>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-2xl font-semibold text-gray-900">
                   {commissionData.history?.length || 0}
                 </p>
               </CardContent>
@@ -178,7 +178,7 @@ export default function CommissionsPage() {
                     return (
                       <div
                         key={item.id}
-                        className="border rounded-lg p-4 hover:shadow-md transition-colors"
+                        className="border rounded-lg p-4 hover:border-primary-200 transition-colors"
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex-1">
@@ -206,7 +206,7 @@ export default function CommissionsPage() {
                           </div>
                           <div className="flex items-center gap-1">
                             <DollarSign className="h-4 w-4 text-green-600" />
-                            <span className="font-bold text-green-600">
+                            <span className="font-semibold text-green-600">
                               Rp {item.amount.toLocaleString("id-ID")}
                             </span>
                           </div>
@@ -228,7 +228,7 @@ export default function CommissionsPage() {
                     <p className="text-sm font-semibold text-gray-900">
                       Saldo Tersedia
                     </p>
-                    <p className="text-2xl font-bold text-primary">
+                    <p className="text-2xl font-semibold text-primary">
                       Rp {commissionData.paid.toLocaleString("id-ID")}
                     </p>
                   </div>
