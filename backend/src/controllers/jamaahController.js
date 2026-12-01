@@ -1075,7 +1075,9 @@ async function addPaymentHandler(req, res, next) {
     if (!jamaah.packageId || Number(jamaah.hargaFinal || 0) <= 0) {
       return errorResponse(
         res,
-        "Paket jamaah belum dipilih. Pilih paket dan simpan data jamaah terlebih dahulu sebelum mencatat pembayaran.",
+        jamaah.packageId
+          ? "Harga paket jamaah ini masih Rp 0. Edit data jamaah, pilih tipe kamar dan isi harga paket, lalu simpan sebelum mencatat pembayaran."
+          : "Paket jamaah belum dipilih. Pilih paket dan simpan data jamaah terlebih dahulu sebelum mencatat pembayaran.",
         422,
         null,
         "JAMAAH_PACKAGE_REQUIRED",
@@ -1102,7 +1104,7 @@ async function addPaymentHandler(req, res, next) {
       if (membersWithoutPackage.length > 0) {
         return errorResponse(
           res,
-          "Semua anggota keluarga harus sudah memiliki paket sebelum pembayaran keluarga dicatat.",
+          `Paket atau harga belum lengkap untuk ${membersWithoutPackage.map((m) => m.bookingNumber).join(", ")}. Edit tiap jamaah tersebut, pilih paket dan tipe kamar sampai harga terisi, lalu catat pembayaran lagi.`,
           422,
           { bookingNumbers: membersWithoutPackage.map((member) => member.bookingNumber) },
           "FAMILY_PACKAGE_REQUIRED",
