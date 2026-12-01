@@ -288,6 +288,8 @@ export default function JamaahDetailPage({ params }: PageProps) {
 
   // ===== DIALOG STATES =====
   const [paymentDialogOpen, setPaymentDialogOpen] = useState(false);
+  // Gagal simpan pembayaran ditampilkan sebagai popup supaya alasannya terbaca jelas.
+  const [paymentError, setPaymentError] = useState<{ message: string; bookingNumbers: string[] } | null>(null);
 const [rejectPaymentDialogOpen, setRejectPaymentDialogOpen] = useState(false);
 const [selectedPaymentId, setSelectedPaymentId] = useState<number | null>(null);
 const [paymentRejectReason, setPaymentRejectReason] = useState("");
@@ -414,10 +416,11 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
       resetPaymentForm();
     },
     onError: (error: unknown) => {
-      toast({
-        variant: "destructive",
-        title: "Gagal",
-        description: getErrorMessage(error),
+      const details = (error as { response?: { data?: { errors?: { bookingNumbers?: unknown } } } })
+        ?.response?.data?.errors?.bookingNumbers;
+      setPaymentError({
+        message: getErrorMessage(error),
+        bookingNumbers: Array.isArray(details) ? details.map(String) : [],
       });
     },
   });
@@ -1010,6 +1013,32 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
   return (
     <div className="space-y-6">
       {/* ===== APPROVE DIALOG ===== */}
+      <AlertDialog open={Boolean(paymentError)} onOpenChange={(open) => !open && setPaymentError(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Pembayaran belum bisa disimpan</AlertDialogTitle>
+            <AlertDialogDescription>{paymentError?.message}</AlertDialogDescription>
+          </AlertDialogHeader>
+          {paymentError?.bookingNumbers.length ? (
+            <div className="space-y-2">
+              <p className="text-sm font-medium">Lengkapi harga di jamaah berikut:</p>
+              <ul className="space-y-1">
+                {paymentError.bookingNumbers.map((number) => (
+                  <li key={number}>
+                    <Link className="text-sm text-primary underline" href={`${jamaahBasePath}/${number}/edit`}>
+                      Edit {number}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setPaymentError(null)}>Mengerti</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <AlertDialog open={approveDialogOpen} onOpenChange={setApproveDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
