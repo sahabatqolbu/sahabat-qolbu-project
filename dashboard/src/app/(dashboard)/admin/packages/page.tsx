@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getImageUrl } from "@/lib/utils";
-import { PACKAGE_TYPE_LABELS, getTypeBadge } from "@/lib/utils";
+import { PACKAGE_TYPE_LABELS } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -53,7 +53,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Plus,
@@ -65,15 +64,10 @@ import {
   Loader2,
   Plane,
   Building2,
-  Calendar,
-  Users,
   Download,
   Upload,
   FileSpreadsheet,
   CalendarDays,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
   Image as ImageIcon,
   Ban,
   Check,
@@ -85,6 +79,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { format, differenceInDays } from "date-fns";
+import { cn } from "@/lib/utils";
+import { StatusPill as Pill, STATUS_DOT as DOT } from "@/components/ui/status-pill";
 import { id as localeId } from "date-fns/locale";
 import PinnedPackagesDialog from "@/components/packages/PinnedPackagesDialog";
 
@@ -249,95 +245,34 @@ export default function PackagesPage() {
 
   // Status Badge
   const getStatusBadge = (status: string) => {
-    switch (status) {
-      case "CONFIRMED":
-        return (
-          <Badge className="bg-green-100 text-green-800">
-            <CheckCircle2 className="w-3 h-3 mr-1" />
-            Confirmed
-          </Badge>
-        );
-      case "PLANNING":
-        return (
-          <Badge variant="secondary">
-            <Clock className="w-3 h-3 mr-1" />
-            Planning
-          </Badge>
-        );
-      case "PAID":
-        return <Badge className="bg-green-100 text-green-800">Paid</Badge>;
-      case "PARTIAL":
-        return <Badge className="bg-yellow-100 text-yellow-800">Partial</Badge>;
-      case "UNPAID":
-        return <Badge variant="destructive">Unpaid</Badge>;
-      default:
-        return <Badge variant="secondary">{status}</Badge>;
-    }
+    const label: Record<string, string> = { CONFIRMED: "Confirmed", PLANNING: "Planning", PAID: "Paid", PARTIAL: "Partial", UNPAID: "Unpaid" };
+    const tone: Record<string, keyof typeof DOT> = { CONFIRMED: "green", PAID: "green", PARTIAL: "amber", UNPAID: "red" };
+    return (
+      <span className="inline-flex items-center gap-1 text-[11px] text-gray-500">
+        <span aria-hidden className={cn("size-1.5 rounded-full", DOT[tone[status] || "gray"])} />
+        {label[status] || status}
+      </span>
+    );
   };
 
   // Days until departure badge
   const getDaysBadge = (days: number) => {
-    if (days < 0) {
-      return <Badge variant="secondary">Sudah Lewat</Badge>;
-    } else if (days <= 14) {
-      return (
-        <Badge variant="destructive">
-          <AlertTriangle className="w-3 h-3 mr-1" />
-          H-{days}
-        </Badge>
-      );
-    } else if (days <= 45) {
-      return <Badge className="bg-yellow-100 text-yellow-800">H-{days}</Badge>;
-    } else {
-      return <Badge className="bg-green-100 text-green-800">H-{days}</Badge>;
-    }
+    if (days < 0) return <span className="text-sm text-gray-400">Lewat</span>;
+    return (
+      <span className={cn("text-sm font-medium tabular-nums", days <= 14 ? "text-red-600" : days <= 45 ? "text-amber-700" : "text-gray-700")}>
+        H-{days}
+      </span>
+    );
   };
 
   const getBookingStatusBadge = (pkg: Package) => {
-    const isManualSoldOut = pkg.manualBookingStatus === "SOLD_OUT";
-    const isManualClosed = pkg.manualBookingStatus === "CLOSED";
-    const isManualOpen = pkg.manualBookingStatus === "OPEN";
-
-    if (pkg.bookingStatus === "SOLD_OUT" || pkg.remainingSeats <= 0) {
-      return (
-        <div className="flex flex-col gap-1 items-start">
-          <Badge variant="destructive">Sold Out</Badge>
-          {isManualSoldOut && (
-            <span className="text-[10px] text-red-600 font-medium">(Manual)</span>
-          )}
-        </div>
-      );
-    }
-
-    if (pkg.bookingStatus === "COMING_SOON") {
-      return (
-        <Badge className="bg-amber-100 text-amber-800">
-          {pkg.bookingStatusLabel || "Coming Soon"}
-        </Badge>
-      );
-    }
-
-    if (pkg.bookingStatus === "CLOSED" || pkg.isBookable === false) {
-      return (
-        <div className="flex flex-col gap-1 items-start">
-          <Badge className="bg-slate-100 text-slate-800">
-            {pkg.bookingStatusLabel || "Paket Close"}
-          </Badge>
-          {isManualClosed && (
-            <span className="text-[10px] text-slate-500 font-medium">(Manual)</span>
-          )}
-        </div>
-      );
-    }
-
-    return (
-      <div className="flex flex-col gap-1 items-start">
-        <Badge className="bg-green-100 text-green-800">Aktif</Badge>
-        {isManualOpen && (
-          <span className="text-[10px] text-green-600 font-medium">(Buka Manual)</span>
-        )}
-      </div>
-    );
+    const manual = pkg.manualBookingStatus ? <span className="text-[11px] text-gray-400">Diatur manual</span> : null;
+    let pill: React.ReactNode;
+    if (pkg.bookingStatus === "SOLD_OUT" || pkg.remainingSeats <= 0) pill = <Pill tone="red">Sold out</Pill>;
+    else if (pkg.bookingStatus === "COMING_SOON") pill = <Pill tone="amber">{pkg.bookingStatusLabel || "Coming soon"}</Pill>;
+    else if (pkg.bookingStatus === "CLOSED" || pkg.isBookable === false) pill = <Pill>{pkg.bookingStatusLabel || "Ditutup"}</Pill>;
+    else pill = <Pill tone="green">Aktif</Pill>;
+    return <div className="flex flex-col items-start gap-1">{pill}{manual}</div>;
   };
 
   return (
@@ -375,18 +310,10 @@ export default function PackagesPage() {
               <Download className="h-4 w-4 mr-2" />
               Export
             </Button>
-            <Button
-              variant="outline"
-              className="border-amber-300 text-amber-900 bg-amber-50 hover:bg-amber-100 hover:text-amber-950 gap-1.5"
-              onClick={() => setShowPinnedDialog(true)}
-            >
-              <Pin className="h-4 w-4 fill-amber-600 text-amber-600" />
-              <span>Kelola Pinned</span>
-              {Boolean(summary?.totalPinned) && (
-                <Badge className="bg-amber-200 text-amber-900 hover:bg-amber-200 px-1.5 py-0 text-xs font-semibold ml-0.5">
-                  {summary.totalPinned}
-                </Badge>
-              )}
+            <Button variant="outline" onClick={() => setShowPinnedDialog(true)}>
+              <Pin className="h-4 w-4" />
+              Kelola pinned
+              {Boolean(summary?.totalPinned) && <span className="text-gray-400 tabular-nums">{summary.totalPinned}</span>}
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -412,86 +339,33 @@ export default function PackagesPage() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
-              Total Seat
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between">
-              <Users className="h-5 w-5 text-blue-600" />
-              <span className="text-2xl font-semibold">
-                {summary?.totalSeats || 0}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
-              Seat Terisi
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between">
-              <CheckCircle2 className="h-5 w-5 text-green-600" />
-              <span className="text-2xl font-semibold">
-                {summary?.bookedSeats || 0}
-              </span>
-            </div>
-            {summary && summary.totalSeats > 0 && (
-              <p className="text-xs text-gray-500 mt-2">
-                {Math.round((summary.bookedSeats / summary.totalSeats) * 100)}%
-                dari total seat
-              </p>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-gray-600">
-              Sisa Seat
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between">
-              <Calendar className="h-5 w-5 text-amber-600" />
-              <span className="text-2xl font-semibold">
-                {summary?.remainingSeats || 0}
-              </span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card
-          className="border-amber-200 bg-amber-50/30 dark:bg-amber-950/10 cursor-pointer hover:border-amber-400 transition-colors"
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[
+          { label: "Total seat", value: summary?.totalSeats || 0, note: "" },
+          {
+            label: "Seat terisi",
+            value: summary?.bookedSeats || 0,
+            note: summary && summary.totalSeats > 0 ? `${Math.round((summary.bookedSeats / summary.totalSeats) * 100)}% dari total` : "",
+          },
+          { label: "Sisa seat", value: summary?.remainingSeats || 0, note: "" },
+        ].map((stat) => (
+          <Card key={stat.label} className="gap-0 py-4">
+            <CardContent className="px-4">
+              <p className="text-sm text-gray-500">{stat.label}</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">{Number(stat.value).toLocaleString("id-ID")}</p>
+              {stat.note ? <p className="mt-1 text-xs text-gray-500">{stat.note}</p> : null}
+            </CardContent>
+          </Card>
+        ))}
+        <button
+          type="button"
+          className="rounded-xl border bg-card px-4 py-4 text-left transition-colors hover:border-primary-200"
           onClick={() => setShowPinnedDialog(true)}
         >
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-sm font-medium text-amber-900 dark:text-amber-300">
-                Paket Pinned
-              </CardTitle>
-              <Pin className="h-4 w-4 text-amber-500" />
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between">
-              <Pin className="h-5 w-5 text-amber-600 fill-amber-600" />
-              <span className="text-2xl font-semibold text-amber-900 dark:text-amber-200">
-                {summary?.totalPinned || 0}
-              </span>
-            </div>
-            <p className="text-xs text-amber-700 dark:text-amber-400 mt-2 font-medium flex items-center justify-between">
-              <span>Tampil di paling atas</span>
-              <span className="underline text-[11px]">Atur Urutan &rarr;</span>
-            </p>
-          </CardContent>
-        </Card>
+          <p className="flex items-center gap-1.5 text-sm text-gray-500"><Pin className="h-3.5 w-3.5" />Paket pinned</p>
+          <p className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">{summary?.totalPinned || 0}</p>
+          <p className="mt-1 text-xs text-primary">Atur urutan</p>
+        </button>
       </div>
 
       {/* Filters */}
@@ -514,18 +388,14 @@ export default function PackagesPage() {
               type="button"
               variant={pinnedOnlyFilter ? "default" : "outline"}
               size="sm"
-              className={`h-8 text-xs font-medium gap-1.5 ${
-                pinnedOnlyFilter
-                  ? "bg-amber-600 hover:bg-amber-700 text-white"
-                  : "border-amber-300 text-amber-800 bg-amber-50/80 hover:bg-amber-100"
-              }`}
+              className="h-8 text-xs font-medium gap-1.5"
               onClick={() => {
                 setPinnedOnlyFilter(true);
                 setPage(1);
               }}
             >
-              <Pin className="h-3.5 w-3.5 fill-amber-500" />
-              Hanya Pinned / Pilihan Utama {Boolean(summary?.totalPinned) && `(${summary.totalPinned})`}
+              <Pin className="h-3.5 w-3.5" />
+              Hanya pinned {Boolean(summary?.totalPinned) && `(${summary.totalPinned})`}
             </Button>
           </div>
 
@@ -613,11 +483,7 @@ export default function PackagesPage() {
                     {packages.map((pkg: Package) => (
                       <TableRow
                         key={pkg.id}
-                        className={`cursor-pointer group transition-colors ${
-                          pkg.isPinned
-                            ? "bg-amber-50/60 hover:bg-amber-100/60 dark:bg-amber-950/20 border-l-4 border-l-amber-500"
-                            : "hover:bg-gray-50/50"
-                        }`}
+                        className="cursor-pointer transition-colors hover:bg-gray-50"
                         onClick={() => router.push(`/admin/packages/${pkg.id}`)}
                       >
                         {/* ID & Images */}
@@ -664,19 +530,17 @@ export default function PackagesPage() {
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <p className="font-medium truncate">{pkg.name}</p>
                               {pkg.isPinned && (
-                                <Badge className="bg-amber-100 text-amber-900 border-amber-300 hover:bg-amber-100 shrink-0 text-[10px] px-1.5 py-0 font-semibold gap-0.5">
-                                  <Pin className="w-2.5 h-2.5 fill-amber-600 text-amber-600" />
-                                  #{pkg.pinnedOrder || 1}
-                                </Badge>
+                                <span className="inline-flex shrink-0 items-center gap-0.5 text-xs text-gray-500 tabular-nums" title="Urutan pinned">
+                                  <Pin className="h-3 w-3" />
+                                  {pkg.pinnedOrder || 1}
+                                </span>
                               )}
                             </div>
                             <div className="flex items-center gap-2 mt-1">
                               <span className="text-xs text-gray-500 font-mono">
                                 {pkg.code}
                               </span>
-                              <Badge className={getTypeBadge(pkg.type)}>
-                                {PACKAGE_TYPE_LABELS[pkg.type] || pkg.type}
-                              </Badge>
+                              <span className="text-xs text-gray-500">{PACKAGE_TYPE_LABELS[pkg.type] || pkg.type}</span>
                             </div>
                           </div>
                         </TableCell>
@@ -711,7 +575,7 @@ export default function PackagesPage() {
                                 {formatCurrency(pkg.price)}
                               </p>
                             )}
-                            <p className="font-medium text-green-600">
+                            <p className="font-medium tabular-nums text-gray-900">
                               {formatCurrency(pkg.discountPrice || pkg.price)}
                             </p>
                           </div>
@@ -720,7 +584,7 @@ export default function PackagesPage() {
                         {/* Seat */}
                         <TableCell>
                           <div className="text-sm">
-                            <p className="font-medium">
+                            <p className="font-medium tabular-nums">
                               {pkg.bookedSeats || 0}/{pkg.totalSeats}
                             </p>
                             <Progress
@@ -783,7 +647,7 @@ export default function PackagesPage() {
                         {/* Status */}
                         <TableCell>
                           {!pkg.isActive ? (
-                            <Badge variant="secondary">Nonaktif</Badge>
+                            <Pill>Nonaktif</Pill>
                           ) : (
                             getBookingStatusBadge(pkg)
                           )}
@@ -802,11 +666,7 @@ export default function PackagesPage() {
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      className={`h-8 w-8 ${
-                                        pkg.isPinned
-                                          ? "text-amber-600 hover:text-amber-700 hover:bg-amber-100"
-                                          : "text-gray-400 hover:text-amber-600 hover:bg-amber-50"
-                                      }`}
+                                      className={cn("h-8 w-8", pkg.isPinned ? "text-primary" : "text-gray-400")}
                                       disabled={togglePinMutation.isPending}
                                       onClick={() =>
                                         togglePinMutation.mutate({
@@ -817,7 +677,7 @@ export default function PackagesPage() {
                                       }
                                     >
                                       {pkg.isPinned ? (
-                                        <Pin className="h-4 w-4 fill-amber-500 text-amber-600" />
+                                        <Pin className="h-4 w-4 fill-current" />
                                       ) : (
                                         <PinOff className="h-4 w-4" />
                                       )}
@@ -880,12 +740,12 @@ export default function PackagesPage() {
                                     >
                                       {pkg.isPinned ? (
                                         <>
-                                          <PinOff className="mr-2 h-4 w-4 text-gray-500" />
+                                          <PinOff className="mr-2 h-4 w-4" />
                                           Lepas Sematan
                                         </>
                                       ) : (
                                         <>
-                                          <Pin className="mr-2 h-4 w-4 fill-amber-500 text-amber-600" />
+                                          <Pin className="mr-2 h-4 w-4" />
                                           Sematkan di Paling Atas
                                         </>
                                       )}
@@ -893,8 +753,8 @@ export default function PackagesPage() {
                                     <DropdownMenuItem
                                       onClick={() => setShowPinnedDialog(true)}
                                     >
-                                      <ArrowUpDown className="mr-2 h-4 w-4 text-amber-600" />
-                                      Kelola Urutan Pinned...
+                                      <ArrowUpDown className="mr-2 h-4 w-4" />
+                                      Kelola urutan pinned
                                     </DropdownMenuItem>
                                   </>
                                 )}
@@ -913,7 +773,7 @@ export default function PackagesPage() {
                                         }
                                         disabled={updateStatusMutation.isPending}
                                       >
-                                        <RefreshCw className="mr-2 h-4 w-4 text-blue-600" />
+                                        <RefreshCw className="mr-2 h-4 w-4" />
                                         Reset ke Otomatis (Buka)
                                       </DropdownMenuItem>
                                     ) : (
@@ -925,9 +785,8 @@ export default function PackagesPage() {
                                           })
                                         }
                                         disabled={updateStatusMutation.isPending}
-                                        className="text-amber-700"
                                       >
-                                        <Ban className="mr-2 h-4 w-4 text-amber-600" />
+                                        <Ban className="mr-2 h-4 w-4" />
                                         Set Habis / Sold Out
                                       </DropdownMenuItem>
                                     )}
@@ -942,7 +801,7 @@ export default function PackagesPage() {
                                         }
                                         disabled={updateStatusMutation.isPending}
                                       >
-                                        <RefreshCw className="mr-2 h-4 w-4 text-blue-600" />
+                                        <RefreshCw className="mr-2 h-4 w-4" />
                                         Reset ke Otomatis
                                       </DropdownMenuItem>
                                     ) : (
@@ -955,7 +814,7 @@ export default function PackagesPage() {
                                         }
                                         disabled={updateStatusMutation.isPending}
                                       >
-                                        <Ban className="mr-2 h-4 w-4 text-gray-500" />
+                                        <Ban className="mr-2 h-4 w-4" />
                                         Tutup Pendaftaran (Close)
                                       </DropdownMenuItem>
                                     )}

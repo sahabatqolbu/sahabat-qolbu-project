@@ -117,14 +117,7 @@ export const PACKAGE_TYPE_LABELS: Record<string, string> = {
   LA: "Land Arrangement",
 };
 
-export function getTypeBadge(type: string): string {
-  const badges: Record<string, string> = {
-    FULL_SERVICE: "bg-blue-100 text-blue-800",
-    EXTREME: "bg-red-100 text-red-800",
-    SEMI_MANDIRI: "bg-orange-100 text-orange-800",
-    FLEKSIBILITAS: "bg-purple-100 text-purple-800",
-    KONSORSIUM: "bg-indigo-100 text-indigo-800",
-    LA: "bg-green-100 text-green-800",
-  };
-  return badges[type] || "bg-gray-100 text-gray-800";
+export function getTypeBadge(_type: string): string {
+  // Tipe paket cukup dibedakan lewat labelnya; satu gaya netral untuk semua tipe.
+  return "bg-gray-100 text-gray-700 hover:bg-gray-100 font-medium";
 }
