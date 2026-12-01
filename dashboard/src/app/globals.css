@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dashboard hanya didesain terang: dark: aktif lewat class .dark saja, bukan setting OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* HAPUS baris ini jika Anda menggunakan Solusi 2 */
 /* @plugin "tailwindcss-animate"; */
 
