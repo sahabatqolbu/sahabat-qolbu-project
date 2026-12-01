@@ -7,7 +7,8 @@ export const createUserSchema = z.object({
     .min(3, "Nama minimal 3 karakter")
     .max(100, "Nama maksimal 100 karakter"),
 
-  email: z.string().email("Format email tidak valid").toLowerCase(),
+  // Kosong hanya untuk jamaah: akun jadi catatan internal admin, tidak ada email terkirim.
+  email: z.union([z.literal(""), z.string().email("Format email tidak valid").toLowerCase()]).optional(),
 
   phone: z
     .string()
@@ -28,6 +29,9 @@ export const createUserSchema = z.object({
     )
     .max(19, "Maksimal 20 jamaah dalam satu akun keluarga")
     .optional(),
+}).refine((data) => data.role === "JAMAAH" || Boolean(data.email), {
+  message: "Email wajib untuk role selain Jamaah",
+  path: ["email"],
 });
 
 export const updateUserSchema = z.object({

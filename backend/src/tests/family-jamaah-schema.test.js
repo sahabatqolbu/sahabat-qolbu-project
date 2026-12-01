@@ -32,3 +32,13 @@ test("family account rejects incomplete member identity", () => {
 
   assert.equal(result.success, false);
 });
+
+test("admin can create an internal jamaah account without email", () => {
+  const { email: _omit, ...noEmail } = basePayload;
+  const result = adminUserSchemas.create.safeParse({ ...noEmail, email: "" });
+  assert.equal(result.success, true);
+  assert.equal(result.data.email, undefined);
+  assert.equal(adminUserSchemas.create.safeParse(noEmail).success, true);
+  assert.equal(adminUserSchemas.create.safeParse({ ...basePayload, email: "bukan-email" }).success, false);
+  assert.equal(adminUserSchemas.create.safeParse({ ...basePayload, email: "A@Example.com" }).data.email, "a@example.com");
+});

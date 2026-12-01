@@ -9,6 +9,7 @@ import {
   jamaahPayments,
   agentData,
 } from "../db/schema.js";
+import { randomBytes } from "node:crypto";
 import { eq, like, or, and, sql, inArray } from "drizzle-orm";
 import { sendCredentialsEmail } from "../utils/email.js";
 import {
@@ -110,17 +111,26 @@ export const createUser = async (req, res, next) => {
     }
 
     // ✅ VALIDASI
-    if (!fullName || !email || !phone || !role) {
+    if (!fullName || !phone || !role) {
       return errorResponse(
         res,
-        "Data tidak lengkap (fullName, email, phone, role wajib)",
+        "Data tidak lengkap (fullName, phone, role wajib)",
         400,
       );
     }
+    // Jamaah tanpa email (mis. lansia) = catatan internal admin. Alamat .invalid
+    // tidak pernah dikirimi email (lihat utils/email.js) dan tidak dipakai login.
+    const internalOnly = !email;
+    if (internalOnly && role !== "JAMAAH") {
+      return errorResponse(res, "Email wajib untuk role selain Jamaah", 400);
+    }
+    const accountEmail = internalOnly
+      ? `jamaah-${Date.now()}-${randomBytes(3).toString("hex")}@tanpa-email.invalid`
+      : email.toLowerCase();
 
     // ✅ CEK EMAIL DUPLIKAT
     const existingUser = await db.query.users.findFirst({
-      where: eq(users.email, email.toLowerCase()),
+      where: eq(users.email, accountEmail),
     });
 
     if (existingUser) {
@@ -155,7 +165,7 @@ export const createUser = async (req, res, next) => {
       const [createdUser] = await tx
         .insert(users)
         .values({
-          email: email.toLowerCase(),
+          email: accountEmail,
           password: hashedPassword,
           fullName,
           phone,
@@ -203,8 +213,10 @@ export const createUser = async (req, res, next) => {
     });
 
     // ✅ KIRIM EMAIL (async, non-blocking)
-    if (typeof sendCredentialsEmail === "function") {
-      sendCredentialsEmail(email.toLowerCase(), fullName, tempPassword)
+    if (internalOnly) {
+      logger.info("Internal jamaah account created without email", { userId: newUser.id });
+    } else if (typeof sendCredentialsEmail === "function") {
+      sendCredentialsEmail(accountEmail, fullName, tempPassword)
         .then((result) => {
           if (!result || !result.success) {
             logger.error("Credentials email failed", result?.error);
@@ -224,8 +236,9 @@ export const createUser = async (req, res, next) => {
         user: {
           id: newUser.id,
           fullName,
-          email: email.toLowerCase(),
+          email: accountEmail,
           role,
+          internalOnly,
           bookingNumber: bookingNumbers[0] || null,
           bookingNumbers,
           jamaahCount: bookingNumbers.length,

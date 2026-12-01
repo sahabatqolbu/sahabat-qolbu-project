@@ -45,7 +45,7 @@ export const adminService = {
     // FIX: Hapus password, tambah packageId
     createUser: async (data: {
       fullName: string;
-      email: string;
+      email?: string;
       phone: string;
       role: UserRole;
       packageId?: number | null;

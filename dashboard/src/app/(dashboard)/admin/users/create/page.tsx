@@ -46,6 +46,7 @@ interface CreatedUserResult {
   user: {
     fullName: string;
     email: string;
+    internalOnly?: boolean;
     jamaahCount?: number;
     bookingNumbers?: string[];
   };
@@ -206,10 +207,26 @@ export default function CreateUserPage() {
               User Berhasil Dibuat!
             </CardTitle>
             <CardDescription className="text-green-700">
-              Email berisi instruksi login telah dikirim ke{" "}
-              <strong>{createdUser.user.email}</strong>
+              {createdUser.user.internalOnly ? (
+                "Disimpan sebagai catatan internal. Tidak ada email atau info login yang dikirim ke jamaah."
+              ) : (
+                <>Email berisi instruksi login telah dikirim ke{" "}<strong>{createdUser.user.email}</strong></>
+              )}
             </CardDescription>
           </CardHeader>
+          {createdUser.user.internalOnly ? (
+            <CardContent className="space-y-4">
+              {createdUser.user.bookingNumbers?.length ? (
+                <p className="text-sm text-gray-700">
+                  Nomor booking: <strong>{createdUser.user.bookingNumbers.join(", ")}</strong>. Lengkapi data tiap jamaah dari menu Jamaah.
+                </p>
+              ) : null}
+              <Button onClick={createAnother} className="w-full">
+                <UserPlus className="h-4 w-4 mr-2" />
+                Buat User Lagi
+              </Button>
+            </CardContent>
+          ) : (
           <CardContent className="space-y-4">
             {/* INFO BOX (DI DALAM CONDITIONAL!) */}
             <Alert className="border-blue-200 bg-blue-50">
@@ -271,6 +288,7 @@ export default function CreateUserPage() {
               </Button>
             </div>
           </CardContent>
+          )}
         </Card>
       )}
 
@@ -304,7 +322,12 @@ export default function CreateUserPage() {
               {/* Email */}
               <div className="space-y-2">
                 <Label htmlFor="email">
-                  Email <span className="text-red-500">*</span>
+                  Email{" "}
+                  {selectedRole === "JAMAAH" ? (
+                    <span className="text-gray-500 font-normal">(opsional)</span>
+                  ) : (
+                    <span className="text-red-500">*</span>
+                  )}
                 </Label>
                 <Input
                   id="email"
@@ -316,6 +339,11 @@ export default function CreateUserPage() {
                 {errors.email && (
                   <p className="text-sm text-red-500">{errors.email.message}</p>
                 )}
+                {selectedRole === "JAMAAH" ? (
+                  <p className="text-xs text-gray-500">
+                    Kosongkan untuk jamaah yang datanya dicatat admin saja (misalnya lansia). Tidak ada email atau info login yang dikirim.
+                  </p>
+                ) : null}
               </div>
 
               {/* Phone */}

@@ -190,11 +190,14 @@ export const userSchemas = {
 
 export const adminUserSchemas = {
   create: z.object({
+    // Kosong = akun jamaah internal tanpa email (dicek di createUser).
     email: z
-      .string()
-      .min(1, messages.email.required)
-      .email(messages.email.invalid)
-      .transform((val) => val.toLowerCase().trim()),
+      .union([
+        z.literal(""),
+        z.string().email(messages.email.invalid).transform((val) => val.toLowerCase().trim()),
+      ])
+      .optional()
+      .transform((val) => val || undefined),
     fullName: z.string().min(2, "Nama lengkap minimal 2 karakter").max(255),
     phone: z.string().regex(patterns.phone, "Format nomor telepon tidak valid"),
     role: z.enum([
