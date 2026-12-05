@@ -82,6 +82,7 @@ export default function AnalyticsConsent({ src }: { src: string }) {
     script.async = true;
     script.src = src;
     document.head.appendChild(script);
+    window.dispatchEvent(new Event("sq-analytics-ready"));
   }, [choice, src]);
 
   function choose(value: Exclude<Choice, null>) {

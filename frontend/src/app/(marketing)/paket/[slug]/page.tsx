@@ -374,7 +374,7 @@ export default async function PackageDetailPage({
   ];
 
   return (
-    <div className="has-mbar">
+    <div className="has-mbar" data-sq-package-id={pkg.id}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
       <PageHead
         crumbs={[{ href: "/", label: "Beranda" }, { href: "/paket", label: "Paket Umroh" }, { label: name }]}

@@ -7,7 +7,7 @@ on:
       - 'frontend/**'
       - '.github/workflows/sq-seo-preflight.yml'
   push:
-    branches: [sq-technical-seo-foundation-v1]
+    branches: [sq-technical-seo-foundation-v1, sq-google-organic-lead-conversion-v1]
   workflow_dispatch:
 
 permissions:
@@ -128,6 +128,60 @@ jobs:
               assert.equal(otherGoogleHits,0,'no unmocked Google measurement requests');
               console.log('PASS: fresh visitor, reject, accept, reload, revoke; ads denied; Google transport mocked');
 
+
+              // SQ intent event unit-in-browser: synthetic anchors, no navigation or registrations.
+              const addIntentFixtures = () => page.evaluate(() => {
+                for (const [id,href] of [
+                  ['sq-uat-wa','https://wa.me/628000000000?text=SQ_DUMMY_PRIVATE_TEXT'],
+                  ['sq-uat-reg','https://dashboard.sahabatqolbu.com/daftar-paket?paket=21&token=SQ_DUMMY_PRIVATE_TOKEN'],
+                  ['sq-uat-other','https://example.invalid/?email=sq-test@example.invalid']
+                ]) {
+                  const a=document.createElement('a');
+                  a.id=id; a.href=href; a.textContent=id;
+                  a.style.cssText='display:block;position:relative;z-index:99;background:white;color:black;padding:8px';
+                  a.addEventListener('click', e=>e.preventDefault());
+                  document.body.prepend(a);
+                }
+              });
+              const intentCommands = () => page.evaluate(() => (window.dataLayer || []).map(x=>Array.from(x)).filter(x=>x[0]==='event'));
+              await addIntentFixtures();
+              await page.locator('#sq-uat-wa').click();
+              assert.equal((await intentCommands()).length,0,'no intent before consent');
+              await settings.click();
+              await Promise.all([page.waitForRequest(r=>r.url().includes('gtm.js?id=GTM-NJ2K9CLW')),allow.click()]);
+              await loader.waitFor({state:'attached'});
+              await page.locator('#sq-uat-wa').click();
+              await page.locator('#sq-uat-reg').click();
+              await page.locator('#sq-uat-other').click();
+              let intents=await intentCommands();
+              assert.deepEqual(intents.map(x=>x[1]),['click_whatsapp','click_registration']);
+              for(const x of intents) {
+                assert.equal(x[2].send_to,'G-N161C0WD6B');
+                assert.ok(!JSON.stringify(x).includes('SQ_DUMMY_PRIVATE'));
+                assert.ok(!('link_url' in x[2]));
+              }
+              await page.evaluate(() => {
+                const marker=document.createElement('div');
+                marker.setAttribute('data-sq-package-id','21');
+                document.body.prepend(marker);
+                history.pushState({},'', '/paket/sq-uat-fixture');
+              });
+              await page.waitForFunction(() => (window.dataLayer || []).some(x=>x[0]==='event' && x[1]==='view_package'));
+              await page.evaluate(()=>window.dispatchEvent(new Event('sq-analytics-ready')));
+              intents=await intentCommands();
+              const packageViews=intents.filter(x=>x[1]==='view_package');
+              assert.equal(packageViews.length,1,'one package view per route');
+              assert.equal(packageViews[0][2].sq_package_id,21);
+              await settings.click();
+              await Promise.all([page.waitForEvent('domcontentloaded'),deny.click()]);
+              // Synthetic route may be 404 on reload; return to verified public route.
+              await page.goto(base);
+              await settings.waitFor();
+              await addIntentFixtures();
+              await page.locator('#sq-uat-wa').click();
+              assert.equal((await intentCommands()).length,0,'no custom events after revocation');
+              console.log('PASS: consent-gated intent commands, no raw URL or WhatsApp text, no duplicate package view, no registration submitted');
+
               // Real tag configuration: permit only known Google tag script downloads,
               // block all measurement requests and other external destinations.
               const live = await browser.newContext({serviceWorkers:'block'});
@@ -198,6 +252,46 @@ jobs:
               assert.equal(captured.searchParams.get('utm_source'),'google','organic attribution must survive redaction');
               assert.equal(captured.searchParams.get('utm_medium'),'organic','organic medium must survive redaction');
               console.log('PASS: real Google tag, intercepted page_view, dummy redaction, UTM preserved, one expected GA4 destination; all measurement blocked');
+
+              // Validate custom intent events with the actual published Google tag.
+              // Intercept every measurement request; never create a real registration.
+              await livePage.evaluate(() => {
+                for (const [id,href] of [
+                  ['sq-live-wa','https://wa.me/628000000000?text=SQ_UAT_PRIVATE_MESSAGE'],
+                  ['sq-live-reg','https://dashboard.sahabatqolbu.com/daftar-paket?paket=21&token=SQ_UAT_PRIVATE_LINK_TOKEN']
+                ]) {
+                  const a=document.createElement('a');
+                  a.id=id; a.href=href; a.textContent=id;
+                  a.style.cssText='display:block;position:relative;z-index:99;background:white;color:black;padding:8px';
+                  a.addEventListener('click',e=>e.preventDefault());
+                  document.body.prepend(a);
+                }
+              });
+              await livePage.locator('#sq-live-wa').click();
+              await livePage.locator('#sq-live-reg').click();
+              await livePage.evaluate(() => {
+                const marker=document.createElement('div');
+                marker.setAttribute('data-sq-package-id','21');
+                document.body.prepend(marker);
+                history.pushState({},'', '/paket/sq-uat-live-fixture');
+              });
+              const expectedIntents=['click_whatsapp','click_registration','view_package'];
+              for(let i=0;i<35 && !expectedIntents.every(n=>hits.some(p=>p.get('en')===n));i++) await livePage.waitForTimeout(1000);
+              await livePage.waitForTimeout(1500);
+              for(const n of expectedIntents) {
+                const matching=hits.filter(p=>p.get('en')===n);
+                assert.equal(matching.length,1,'expected exactly one intercepted custom intent: '+n);
+                const p=matching[0];
+                assert.equal(p.get('tid'),'G-N161C0WD6B');
+                assert.ok(!p.has('ep.link_url'),'custom intent must not send link_url');
+                const values=[...p.values()].join(' ');
+                for(const v of [...Object.values(synthetic).slice(0,5),'SQ_UAT_PRIVATE_MESSAGE','SQ_UAT_PRIVATE_LINK_TOKEN','628000000000']) {
+                  assert.ok(!values.includes(v)&&!values.includes(encodeURIComponent(v)),'custom intent leaked a dummy private value');
+                }
+              }
+              const pkgHit=hits.find(p=>p.get('en')==='view_package');
+              assert.equal(pkgHit.get('epn.sq_package_id')||pkgHit.get('ep.sq_package_id'),'21');
+              console.log('PASS: real published Google tag produced three unique intent payloads; package ID preserved; no dummy private values; measurement intercepted');
               console.log('Additional Google endpoints blocked (paths only): '+JSON.stringify([...blockedHosts].sort()));
               await live.close();
 
