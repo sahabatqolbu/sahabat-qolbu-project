@@ -5,6 +5,7 @@ import { generateMetadata as getMetadata, safeJsonLd } from "@/lib/seo";
 import QueryProvider from "@/components/providers/QueryProvider";
 import { BrandingProvider } from "@/components/providers/BrandingProvider";
 import { Toaster } from "@/components/ui/toaster";
+import AnalyticsConsent from "@/components/providers/AnalyticsConsent";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -119,16 +120,6 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning className="scroll-smooth">
       <head>
-        {/* Google tag — existing GTM container with GA4 destination */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
-          }}
-        />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ2K9CLW"
-        />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="shortcut icon" type="image/png" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
@@ -152,6 +143,7 @@ export default function RootLayout({
           <BrandingProvider>
             {children}
             <Toaster />
+            <AnalyticsConsent src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ2K9CLW" />
           </BrandingProvider>
         </QueryProvider>
       </body>
