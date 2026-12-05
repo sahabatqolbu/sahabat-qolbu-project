@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 
 const KEY = "sq_analytics_consent_v1";
 const CHANGED = "sq-analytics-consent-change";
@@ -66,6 +67,8 @@ export default function AnalyticsConsent({ src }: { src: string }) {
     if (!w.gtag) {
       w.gtag = function (...args: unknown[]) {
         void args;
+        // Google tag expects the original arguments object in dataLayer.
+        // eslint-disable-next-line prefer-rest-params
         w.dataLayer?.push(arguments);
       };
     }
@@ -98,7 +101,7 @@ export default function AnalyticsConsent({ src }: { src: string }) {
   return (
     <section aria-label="Pilihan privasi analitik" className="fixed bottom-3 left-3 z-50 max-w-[calc(100%-1.5rem)] rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800 shadow-lg sm:max-w-sm">
       <p className="mb-1 font-semibold">Pilihan privasi analitik</p>
-      <p className="mb-3">Dengan izin Anda, kami menggunakan Google Analytics untuk mengukur kunjungan dan meningkatkan website. Anda tetap dapat menggunakan website tanpa mengizinkan analitik. <a className="underline" href="/kebijakan-privasi">Kebijakan privasi</a>.</p>
+      <p className="mb-3">Dengan izin Anda, kami menggunakan Google Analytics untuk mengukur kunjungan dan meningkatkan website. Anda tetap dapat menggunakan website tanpa mengizinkan analitik. <Link className="underline" href="/kebijakan-privasi">Kebijakan privasi</Link>.</p>
       <div className="flex flex-wrap gap-2">
         <button type="button" onClick={() => choose("denied")} className="rounded-md border border-slate-500 px-3 py-2 font-medium">Tolak analitik</button>
         <button type="button" onClick={() => choose("granted")} className="rounded-md bg-slate-900 px-3 py-2 font-medium text-white">Izinkan analitik</button>
