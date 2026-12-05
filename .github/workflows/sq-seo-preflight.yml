@@ -127,6 +127,80 @@ jobs:
               assert.equal(loaders,2,'revocation must not load GTM again');
               assert.equal(otherGoogleHits,0,'no unmocked Google measurement requests');
               console.log('PASS: fresh visitor, reject, accept, reload, revoke; ads denied; Google transport mocked');
+
+              // Real tag configuration: permit only known Google tag script downloads,
+              // block all measurement requests and other external destinations.
+              const live = await browser.newContext({serviceWorkers:'block'});
+              const livePage = await live.newPage();
+              const hits = [];
+              const blockedHosts = new Set();
+              let realLoader = 0;
+              const localOrigin = 'http://127.0.0.1:3100';
+              const synthetic = {
+                name:'SQ_DUMMY_NAME_20261205',
+                phone:'SQ_DUMMY_PHONE_20261205',
+                email:'sq-test@example.invalid',
+                token:'SQ_DUMMY_TOKEN_20261205',
+                passport:'SQ_DUMMY_PASSPORT_20261205',
+                utm_source:'google',
+                utm_medium:'organic'
+              };
+              await live.route('**/*', async route => {
+                const req = route.request();
+                const u = new URL(req.url());
+                if (u.origin === localOrigin) return route.continue();
+                if (u.protocol === 'https:' && u.hostname === 'www.googletagmanager.com' &&
+                    req.resourceType() === 'script' &&
+                    ((u.pathname === '/gtm.js' && u.searchParams.get('id') === 'GTM-NJ2K9CLW') ||
+                     (u.pathname === '/gtag/js' && ['G-N161C0WD6B','GTM-NJ2K9CLW'].includes(u.searchParams.get('id'))) ||
+                     (u.pathname === '/gtag/destination' && u.searchParams.get('id') === 'G-N161C0WD6B')) &&
+                    ![...Object.values(synthetic).slice(0,5)].some(value => req.url().includes(value))) {
+                  if (u.pathname === '/gtm.js') realLoader++;
+                  return route.continue({headers:{...req.headers(),referer:localOrigin+'/'}});
+                }
+                if (/(^|\.)google-analytics\.com$/.test(u.hostname) && /\/collect$/.test(u.pathname)) {
+                  const params = new URLSearchParams(u.search);
+                  const body = req.postData() || '';
+                  for (const line of body.split('\n')) {
+                    const p = new URLSearchParams(line);
+                    const combined = new URLSearchParams(params);
+                    for (const [k,v] of p) combined.set(k,v);
+                    hits.push(combined);
+                  }
+                  return route.abort();
+                }
+                // Other external resources are deliberately not sent by this test.
+                if (/(^|\.)(googletagmanager\.com|doubleclick\.net|googleadservices\.com|google\.com|google-analytics\.com)$/.test(u.hostname)) {
+                  blockedHosts.add(u.hostname + u.pathname);
+                }
+                return route.abort();
+              });
+              await livePage.goto(base+'?'+new URLSearchParams(synthetic).toString(),{waitUntil:'domcontentloaded'});
+              await livePage.getByRole('button',{name:'Izinkan analitik',exact:true}).waitFor();
+              await livePage.waitForTimeout(1000);
+              assert.equal(realLoader,0,'live loader before consent');
+              assert.equal(hits.length,0,'live measurement before consent');
+              await livePage.getByRole('button',{name:'Izinkan analitik',exact:true}).click();
+              for(let i=0;i<30 && !hits.some(p=>p.get('en')==='page_view');i++) await livePage.waitForTimeout(1000);
+              assert.equal(realLoader,1,'exactly one real tag loader after consent');
+              const views = hits.filter(p=>p.get('en')==='page_view' && p.get('tid')==='G-N161C0WD6B');
+              assert.ok(views.length>0,'no actual GA4 page_view payload intercepted; review tag configuration or blocked script dependencies');
+              await livePage.waitForTimeout(1500);
+              assert.equal(hits.filter(p=>p.get('en')==='page_view' && p.get('tid')==='G-N161C0WD6B').length,1,'duplicate page_view on initial navigation');
+              for(const p of hits) {
+                assert.equal(p.get('tid'),'G-N161C0WD6B','unexpected GA4 destination');
+                const values=[...p.values()].join(' ');
+                for (const v of Object.values(synthetic).slice(0,5)) {
+                  assert.ok(!values.includes(v) && !values.includes(encodeURIComponent(v)),'dummy sensitive value was not redacted');
+                }
+              }
+              const captured = new URL(views[0].get('dl'));
+              assert.equal(captured.searchParams.get('utm_source'),'google','organic attribution must survive redaction');
+              assert.equal(captured.searchParams.get('utm_medium'),'organic','organic medium must survive redaction');
+              console.log('PASS: real Google tag, intercepted page_view, dummy redaction, UTM preserved, one expected GA4 destination; all measurement blocked');
+              console.log('Additional Google endpoints blocked (paths only): '+JSON.stringify([...blockedHosts].sort()));
+              await live.close();
+
             } finally { await browser.close(); }
           })().catch(error=>{console.error(error);process.exitCode=1;});
           NODE
