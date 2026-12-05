@@ -1,5 +1,6 @@
 import { Amiri, Poppins } from "next/font/google";
 import PromotionalPopup from "@/components/marketing/PromotionalPopup";
+import SeoIntentTracking from "@/components/marketing/SeoIntentTracking";
 import { SiteFooter, SiteHeader } from "@/components/sq/chrome";
 import "@/components/sq/sq.css";
 
@@ -28,6 +29,7 @@ export default function MarketingLayout({
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />
+      <SeoIntentTracking />
     </div>
   );
 }
