@@ -1,0 +1,206 @@
+name: SQ SEO frontend preflight
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/sq-seo-preflight.yml'
+  push:
+    branches: [sq-technical-seo-foundation-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Setup Node 20
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Check one GTM loader in public root layout
+        run: |
+          node -e "const s=require('node:fs').readFileSync('src/app/layout.tsx','utf8'); const count=s.split('https://www.googletagmanager.com/gtm.js?id=GTM-NJ2K9CLW').length-1; if(count!==1) throw new Error('Expected exactly one GTM loader in root layout'); console.log('GTM source check PASS');"
+
+      - name: Browser consent acceptance (mock Google transport)
+        run: |
+          set -euo pipefail
+          BROWSER_DIR="$RUNNER_TEMP/sq-seo-browser"
+          npm install --prefix "$BROWSER_DIR" --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          node "$BROWSER_DIR/node_modules/playwright/cli.js" install --with-deps chromium
+          npm run start -- --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/sq-frontend.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent --max-time 5 http://127.0.0.1:3100/kebijakan-privasi >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --max-time 15 http://127.0.0.1:3100/kebijakan-privasi >/dev/null
+          NODE_PATH="$BROWSER_DIR/node_modules" node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              const context = await browser.newContext({serviceWorkers:'block'});
+              const page = await context.newPage();
+              let loaders = 0, otherGoogleHits = 0;
+              await context.route('**/*', async route => {
+                const url = new URL(route.request().url());
+                if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtm.js' && url.searchParams.get('id') === 'GTM-NJ2K9CLW') {
+                  loaders++;
+                  return route.fulfill({status:200,contentType:'application/javascript',body:'/* SQ mocked tag: no analytics sent */'});
+                }
+                if (/(^|\.)(googletagmanager\.com|google-analytics\.com|doubleclick\.net|googleadservices\.com)$/.test(url.hostname)) {
+                  otherGoogleHits++;
+                  return route.abort();
+                }
+                return route.continue();
+              });
+              const base = 'http://127.0.0.1:3100/kebijakan-privasi';
+              const settings = page.getByRole('button',{name:'Privasi analitik',exact:true});
+              const deny = page.getByRole('button',{name:'Tolak analitik',exact:true});
+              const allow = page.getByRole('button',{name:'Izinkan analitik',exact:true});
+              const loader = page.locator('#sq-google-tag-loader');
+              const choice = () => page.evaluate(() => localStorage.getItem('sq_analytics_consent_v1'));
+              await page.goto(base);
+              await deny.waitFor();
+              await page.waitForTimeout(750);
+              assert.equal(loaders,0,'fresh visitor must not load GTM');
+              assert.equal(await loader.count(),0);
+              await deny.click();
+              await settings.waitFor();
+              assert.equal(await choice(),'denied');
+              await page.reload();
+              await settings.waitFor();
+              await page.waitForTimeout(750);
+              assert.equal(loaders,0,'rejected visitor must not load GTM');
+              await settings.click();
+              await Promise.all([
+                page.waitForRequest(r => r.url().includes('gtm.js?id=GTM-NJ2K9CLW')),
+                allow.click()
+              ]);
+              await loader.waitFor({state:'attached'});
+              await settings.waitFor();
+              assert.equal(await choice(),'granted');
+              assert.equal(await loader.count(),1);
+              const commands = await page.evaluate(() => (window.dataLayer || []).map(x=>Array.from(x)));
+              const defaults = commands.find(x=>x[0]==='consent' && x[1]==='default');
+              const update = commands.find(x=>x[0]==='consent' && x[1]==='update');
+              assert.equal(defaults[2].analytics_storage,'denied');
+              assert.equal(update[2].analytics_storage,'granted');
+              for (const key of ['ad_storage','ad_user_data','ad_personalization']) {
+                assert.equal(defaults[2][key],'denied');
+                assert.equal(update[2][key],'denied');
+              }
+              assert.equal(loaders,1);
+              await Promise.all([
+                page.waitForRequest(r=>r.url().includes('gtm.js?id=GTM-NJ2K9CLW')),
+                page.reload()
+              ]);
+              await settings.waitFor();
+              assert.equal(await loader.count(),1);
+              assert.equal(loaders,2,'granted visitor loads exactly once per full page');
+              await settings.click();
+              await Promise.all([page.waitForEvent('domcontentloaded'),deny.click()]);
+              await settings.waitFor();
+              await page.waitForTimeout(750);
+              assert.equal(await choice(),'denied');
+              assert.equal(await loader.count(),0);
+              assert.equal(loaders,2,'revocation must not load GTM again');
+              assert.equal(otherGoogleHits,0,'no unmocked Google measurement requests');
+              console.log('PASS: fresh visitor, reject, accept, reload, revoke; ads denied; Google transport mocked');
+
+              // Real tag configuration: permit only known Google tag script downloads,
+              // block all measurement requests and other external destinations.
+              const live = await browser.newContext({serviceWorkers:'block'});
+              const livePage = await live.newPage();
+              const hits = [];
+              const blockedHosts = new Set();
+              let realLoader = 0;
+              const localOrigin = 'http://127.0.0.1:3100';
+              const synthetic = {
+                name:'SQ_DUMMY_NAME_20261205',
+                phone:'SQ_DUMMY_PHONE_20261205',
+                email:'sq-test@example.invalid',
+                token:'SQ_DUMMY_TOKEN_20261205',
+                passport:'SQ_DUMMY_PASSPORT_20261205',
+                utm_source:'google',
+                utm_medium:'organic'
+              };
+              await live.route('**/*', async route => {
+                const req = route.request();
+                const u = new URL(req.url());
+                if (u.origin === localOrigin) return route.continue();
+                if (u.protocol === 'https:' && u.hostname === 'www.googletagmanager.com' &&
+                    req.resourceType() === 'script' &&
+                    ((u.pathname === '/gtm.js' && u.searchParams.get('id') === 'GTM-NJ2K9CLW') ||
+                     (u.pathname === '/gtag/js' && ['G-N161C0WD6B','GTM-NJ2K9CLW'].includes(u.searchParams.get('id'))) ||
+                     (u.pathname === '/gtag/destination' && u.searchParams.get('id') === 'G-N161C0WD6B')) &&
+                    ![...Object.values(synthetic).slice(0,5)].some(value => req.url().includes(value))) {
+                  if (u.pathname === '/gtm.js') realLoader++;
+                  return route.continue({headers:{...req.headers(),referer:localOrigin+'/'}});
+                }
+                if (/(^|\.)google-analytics\.com$/.test(u.hostname) && /\/collect$/.test(u.pathname)) {
+                  const params = new URLSearchParams(u.search);
+                  const body = req.postData() || '';
+                  for (const line of body.split('\n')) {
+                    const p = new URLSearchParams(line);
+                    const combined = new URLSearchParams(params);
+                    for (const [k,v] of p) combined.set(k,v);
+                    hits.push(combined);
+                  }
+                  return route.abort();
+                }
+                // Other external resources are deliberately not sent by this test.
+                if (/(^|\.)(googletagmanager\.com|doubleclick\.net|googleadservices\.com|google\.com|google-analytics\.com)$/.test(u.hostname)) {
+                  blockedHosts.add(u.hostname + u.pathname);
+                }
+                return route.abort();
+              });
+              await livePage.goto(base+'?'+new URLSearchParams(synthetic).toString(),{waitUntil:'domcontentloaded'});
+              await livePage.getByRole('button',{name:'Izinkan analitik',exact:true}).waitFor();
+              await livePage.waitForTimeout(1000);
+              assert.equal(realLoader,0,'live loader before consent');
+              assert.equal(hits.length,0,'live measurement before consent');
+              await livePage.getByRole('button',{name:'Izinkan analitik',exact:true}).click();
+              for(let i=0;i<30 && !hits.some(p=>p.get('en')==='page_view');i++) await livePage.waitForTimeout(1000);
+              assert.equal(realLoader,1,'exactly one real tag loader after consent');
+              const views = hits.filter(p=>p.get('en')==='page_view' && p.get('tid')==='G-N161C0WD6B');
+              assert.ok(views.length>0,'no actual GA4 page_view payload intercepted; review tag configuration or blocked script dependencies');
+              await livePage.waitForTimeout(1500);
+              assert.equal(hits.filter(p=>p.get('en')==='page_view' && p.get('tid')==='G-N161C0WD6B').length,1,'duplicate page_view on initial navigation');
+              for(const p of hits) {
+                assert.equal(p.get('tid'),'G-N161C0WD6B','unexpected GA4 destination');
+                const values=[...p.values()].join(' ');
+                for (const v of Object.values(synthetic).slice(0,5)) {
+                  assert.ok(!values.includes(v) && !values.includes(encodeURIComponent(v)),'dummy sensitive value was not redacted');
+                }
+              }
+              const captured = new URL(views[0].get('dl'));
+              assert.equal(captured.searchParams.get('utm_source'),'google','organic attribution must survive redaction');
+              assert.equal(captured.searchParams.get('utm_medium'),'organic','organic medium must survive redaction');
+              console.log('PASS: real Google tag, intercepted page_view, dummy redaction, UTM preserved, one expected GA4 destination; all measurement blocked');
+              console.log('Additional Google endpoints blocked (paths only): '+JSON.stringify([...blockedHosts].sort()));
+              await live.close();
+
+            } finally { await browser.close(); }
+          })().catch(error=>{console.error(error);process.exitCode=1;});
+          NODE

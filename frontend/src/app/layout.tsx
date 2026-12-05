@@ -5,6 +5,7 @@ import { generateMetadata as getMetadata, safeJsonLd } from "@/lib/seo";
 import QueryProvider from "@/components/providers/QueryProvider";
 import { BrandingProvider } from "@/components/providers/BrandingProvider";
 import { Toaster } from "@/components/ui/toaster";
+import AnalyticsConsent from "@/components/providers/AnalyticsConsent";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -142,6 +143,7 @@ export default function RootLayout({
           <BrandingProvider>
             {children}
             <Toaster />
+            <AnalyticsConsent src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ2K9CLW" />
           </BrandingProvider>
         </QueryProvider>
       </body>
