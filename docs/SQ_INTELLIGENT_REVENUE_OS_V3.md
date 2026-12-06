@@ -45,7 +45,7 @@ Product intelligence is cross-cutting. Advisor is optional: Meta instant forms, 
 - Advisor existing repository sahabatqolbu/sq-family-umrah-advisor-staging, README and app/api/recommend/route.ts, main deployment d082a5557fac73fcd8c7a95c79111cc21ebbc5ee. Internal only.
 - Existing CRM bridge PR #4; docs/PAYMENT_FLOW.md; docs/PII_ACCESS_MATRIX.md.
 - Owner's approved controlled operating model and existing automation instructions remain authoritative for tracker writes.
-- Current audit is read-only for business data. Production integration and E2E are NOT COMPLETE.
+- Historical audit checkpoint (5 Dec 2026): the audit was read-only for business data; production integration and E2E were not complete at that checkpoint. This is historical evidence, NOT a permanent read-only restriction; current task scope and the controlled execution rules below govern.
 
 Every Lead Matters. Every Rupiah Must Be Traceable.
 
@@ -67,6 +67,11 @@ Owner direction, 2026-12-05: transition from audit-only to CONTROLLED READ-WRITE
 
 ## Owner trigger — KONSEP SQ IROS V3.0
 Owner-approved 2026-12-05: when the owner invokes the exact phrase **KONSEP SQ IROS V3.0**, consult the [Cantolan Anak — SQ_IROS_V3_CONTROLLED_READ_WRITE_VERIFICATION_V1](SQ_IROS_V3_CONTROLLED_READ_WRITE_VERIFICATION_V1.md) before this master architecture. Apply the mandatory execution cycle and all authority boundaries to the requested scope, without bypassing any existing gate or expanding permissions.
+
+## Owner reaffirmation — KONSEP SQ IROS V3.0 (6 Dec 2026)
+The current default operating mode for all ten IROS layers is **CONTROLLED READ-WRITE + ACTUAL READ-BACK VERIFICATION**, not blanket READ-ONLY. When Owner invokes **KONSEP SQ IROS V3.0**, first read the [Cantolan Anak — SQ_IROS_V3_CONTROLLED_READ_WRITE_VERIFICATION_V1](SQ_IROS_V3_CONTROLLED_READ_WRITE_VERIFICATION_V1.md), then this master architecture. Execute the authorized work directly using existing components, independently read back the changed target, run relevant isolated and regression tests, complete the remaining permitted work, and accept E2E only on actual evidence. Do not stop at recommendations if authorized execution is feasible; do not repeat verified work.
+
+The Raw Meta Lead Sheet, SQ Follow-up Monitor — 3 PIC, read-only connectors, and explicit READ-ONLY or TEST ONLY/no-write tasks remain read-only. Preserve one canonical identity, existing PIC, one master tracker, one controlled write gateway, and the existing single scheduled writer. No automatic outbound WhatsApp/email/CAPI, no fabricated Finance verification, no unapproved public offer or deployment, no bypass of identity, consent, UAT, access, commercial, Finance or release gates. Authorization to execute does not itself confer additional connector rights. Resolve permitted work even when another layer is blocked; report exact blockers and distinguish configuration, staging, runtime and E2E. Historical read-only audit checkpoints do not override this operating mode. The technical IDs, existing workflow names, schedule and authority scopes remain unchanged.
 
 ## Real-time dispatch E2E completion checkpoint — 2026-12-05
 Program: SQ_IROS_V3_REALTIME_DISPATCH_E2E_COMPLETION_V1. Existing workflows only; no live delivery, no parallel pipeline.
