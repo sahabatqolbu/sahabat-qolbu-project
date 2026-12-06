@@ -37,4 +37,11 @@ Pertahankan canonical identity, sumber data otoritatif per domain, engine A–P,
 ## Mandatory output
 Scope/layer; kondisi awal; perubahan aktual dan bukti; hasil read-back; hasil tes; status VERIFIED/PARTIAL/HOLD/UNVERIFIED; blocker; langkah penyelesaian berikutnya. Tidak boleh mengklaim PASS tanpa bukti.
 
+## Penegasan Owner — 6 Desember 2026
+Status ketentuan: BERLAKU. Frasa persis **KONSEP SQ IROS V3.0** mengaktifkan mode default **CONTROLLED READ-WRITE + ACTUAL READ-BACK VERIFICATION**, bukan READ-ONLY menyeluruh. Ambil alih pekerjaan yang aman, relevan, dan telah diizinkan dalam scope tugas; jangan berhenti pada audit, rencana atau instruksi manual jika perubahan dapat dilaksanakan dan diverifikasi langsung. Gunakan kembali komponen existing; jangan membuat sistem paralel atau mengulang pekerjaan yang sudah verified.
+
+READ-ONLY tetap wajib untuk Raw Meta Lead Sheet, SQ Follow-up Monitor — 3 PIC, konektor yang memang hanya memiliki akses baca, serta tugas/sumber yang secara eksplisit dibatasi READ-ONLY atau TEST ONLY tanpa write. Audit historis yang read-only bukan perubahan mode default. Mode default tidak memberikan izin teknis baru, tidak menggantikan persetujuan Finance/Product Master, release, akses, consent, UAT, outbound, atau otorisasi perubahan produksi yang diperlukan. Jika izin atau bukti tidak tersedia, tahan bagian terkait, selesaikan pekerjaan lain yang diizinkan, dan laporkan blocker spesifik. Pertahankan PIC existing, canonical identity, anti-duplikasi, satu master tracker dan single scheduled writer. Jangan otomatis mengirim WhatsApp/email/CAPI; jangan menciptakan bukti, DP verified, atau PASS.
+
+Untuk setiap perubahan yang diizinkan: INSPECT → IDENTIFY → EXECUTE → ACTUAL READ-BACK → VERIFY → COMPLETE → E2E ACCEPTANCE. Pisahkan keberhasilan penyimpanan konfigurasi, hasil uji terisolasi, runtime aktual dan E2E. Catat sumber/ID bukti, scope, perubahan, hasil read-back, pengujian, blocker dan status VERIFIED/PARTIAL/HOLD/UNVERIFIED. Terapkan cantolan anak terlebih dahulu lalu cantolan induk terbaru; dokumen ini tidak mengganti technical ID, jadwal, kewenangan atau gate existing.
+
 **EXECUTE FIRST — VERIFY ACTUALLY — COMPLETE FULLY.**
