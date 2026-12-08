@@ -45,3 +45,18 @@ READ-ONLY tetap wajib untuk Raw Meta Lead Sheet, SQ Follow-up Monitor — 3 PIC,
 Untuk setiap perubahan yang diizinkan: INSPECT → IDENTIFY → EXECUTE → ACTUAL READ-BACK → VERIFY → COMPLETE → E2E ACCEPTANCE. Pisahkan keberhasilan penyimpanan konfigurasi, hasil uji terisolasi, runtime aktual dan E2E. Catat sumber/ID bukti, scope, perubahan, hasil read-back, pengujian, blocker dan status VERIFIED/PARTIAL/HOLD/UNVERIFIED. Terapkan cantolan anak terlebih dahulu lalu cantolan induk terbaru; dokumen ini tidak mengganti technical ID, jadwal, kewenangan atau gate existing.
 
 **EXECUTE FIRST — VERIFY ACTUALLY — COMPLETE FULLY.**
+
+## Protokol wajib anti-loop navigasi Mekari Qontak — 8 Desember 2026
+
+Instruksi Owner berlaku untuk seluruh pekerjaan Mekari Qontak ketika **KONSEP SQ IROS V3.0** dipakai, termasuk lintas room/chat. Sebelum menyarankan klik, membuka halaman, meminta screenshot baru, atau mengulang uji:
+
+1. **CHECK PRIOR WORK FIRST:** gunakan alat untuk memeriksa versi terbaru Master Arsip Navigasi Mekari Qontak di Library beserta checkpoint, URL, timestamp, screenshot dan status. Jangan mengandalkan ingatan atau screenshot yang terakhir ditampilkan saja. Gunakan arsip terbaru (misalnya V32 atau versi lebih baru yang ditemukan), bukan dokumen V27/V26 lama sebagai sumber tunggal.
+2. **URL/PAGE EXACT MATCH:** normalisasi rute halaman; bandingkan apakah halaman, submenu, tab, tombol `Manage`, atau target pemeriksaan sudah dibuka. Tuliskan `SUDAH DIPERIKSA / BELUM DIPERIKSA / PERLU VERIFIKASI ULANG` dan bukti pendukung. Kunjungan ke daftar Channel integrations tidak otomatis membuktikan halaman detail WhatsApp atau routing AI Agent.
+3. **NO REPEAT:** jangan minta pengguna mengulang halaman atau tes yang telah VERIFIED hanya untuk melihat status yang sama. Verifikasi ulang hanya bila ada perubahan konfigurasi, data dinamis yang perlu bukti segar, persyaratan runtime/E2E, atau arsip belum membuktikan hal tertentu. Jelaskan *mengapa* pengulangan terbatas dibutuhkan.
+4. **ONE NEXT STEP:** jika halaman sudah pernah diperiksa, langsung arahkan ke checkpoint terdekat yang belum terbukti; sebutkan tindakan *baru* minimum tanpa instruksi berulang dan tanpa membuat sistem paralel. Jangan ulang navigasi `Settings → Integrations → Channel integration` bila status `Connected` dari bukti masih relevan.
+5. **ACTUAL READ-BACK:** untuk perubahan konfigurasi yang diizinkan, bandingkan sebelum-sesudah dan catat bukti aktual pada arsip/master existing. Jaga pemisahan `UI CONNECTED` vs nomor WhatsApp tepat vs routing AI Agent vs waktu respons 0–5 menit vs E2E PASS.
+6. **SAFETY:** tetap berlaku semua gate IROS V3.0: tidak Disconnect/Reconnect, regenerasi token, mengaktifkan pengiriman otomatis, menimpa PIC, atau membuat workflow/CRM/lead duplikat tanpa izin/UAT/release gate. Jika akses alat ke UI tidak ada, gunakan arsip lalu minta satu screenshot yang spesifik dan belum pernah tersedia.
+
+Checkpoint faktual 8 Desember 2026: `https://chat.qontak.com/integrations/landing-page` telah dibuka berulang pada 14 Nov dan 8 Des. Screenshot baru di `https://chat.qontak.com/integrations/whatsapp` menunjukkan satu baris akun **CS Travel Umroh Sahabat Qolbu**, tipe koneksi **WhatsApp Cloud**, nomor bisnis SQ yang diminta Owner, dan status **Connected**. Hal ini mengonfirmasi identitas nomor dan status channel pada waktu screenshot, **bukan** routing ke `SQ_FAMILY_20JAN27_QA`, status AI Agent, atau SLA E2E 0–5 menit. Setelah itu prioritas verifikasi adalah **routing/channel assignment AI Agent existing**, dengan terlebih dulu mencari catatan pengujian/halaman AI Agent pada Master Arsip terbaru.
+
+Protokol ini menambah disiplin checkpoint, tidak mengubah komponen existing, kewenangan, atau gate pelaksanaan.
