@@ -39,11 +39,8 @@ END IF;
 call_candidate:=left(pr,2) IN ('P0','P1');
 IF left(pr,2) IN ('P2','P3') THEN
  IF q2='5_orang_atau_lebih' THEN call_candidate:=true;
- ELSIF q2 ~ '^[0-9]{1,3},to_jsonb('PIC existing tetap; cek riwayat komunikasi aktual dan Finance sebelum tindakan; draf historis bukan instruksi pengiriman'::text),true);
-RETURN jsonb_build_object('sections',sections,'ap_metadata',jsonb_build_object('renderer_version','V3.3-PRODUCTION-DRAFT.1','jae_version','V1.0-DRAFT-ONLY','jae_execution_status','HOLD','source','EXISTING_PRODUCTION_FORM_SNAPSHOT','score_rule','PRESERVE_EXISTING_V1_SCORE_AND_PRIORITY','original_snapshot_md5',md5(p_snapshot::text),'review_status','PENDING_CS_REVIEW','q7_status','NOT_PRESENT_IN_SOURCE','conversation_history_status','NOT_CHECKED','live_delivery_permitted',false,'production_e2e_verified',false));
-END;
-$function$
- THEN call_candidate:=q2::int>=5;
+ ELSIF length(q2) BETWEEN 1 AND 3 AND translate(q2,'0123456789','')='' THEN
+  call_candidate:=q2::integer>=5;
  END IF;
 END IF;
 call_reason:=CASE WHEN NOT call_candidate THEN 'PRIORITY_OR_VALUE_REVIEW' ELSE 'CONTACT_CONSENT_HISTORY_OWNER_AND_APPROVAL_UNVERIFIED' END;
