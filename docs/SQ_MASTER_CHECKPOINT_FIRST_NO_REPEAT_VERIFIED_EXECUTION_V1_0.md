@@ -56,3 +56,13 @@ Gunakan **VERIFIED / PARTIAL VERIFIED / HOLD / UNVERIFIED** sesuai bukti. Jangan
 **Scope → Checkpoint reused → Bukti aktual → Tindakan yang dilakukan → Read-back → Tes dan batasnya → Status → Blocker → Satu next action.**
 
 Jika belum dapat mengakses sumber secara langsung: katakan **UNVERIFIED** dengan jelas, hindari tautan/hasil yang dikarang, dan minta hanya bukti/izin minimum yang belum ada.
+
+
+## Targeted intake diagnosis — 14 Desember 2026
+**Bukti langsung dari Library export, tidak boleh dianggap current live configuration:** `SQ_REAL_LEAD_FAMILY20JAN27_INBOUND_V2_CONTROLLED(1).json`, uploaded 11 Des 2026, workflow `WH4oZxnaqUKPELmM`, version `a7132de7-d81d-4047-ac92-ce3eedcd14d4`, 11 node, `active=false`. Google Sheets Trigger menggunakan `rowAdded` polling setiap menit di source sheet yang sama (ID tab `329488595`), lalu Normalize → **PROD LOCK - Owner Approval** → HTTP INSERT PROD → GET Inbox → GET Decision Report dan verifikasi. Cabang Manual Offline UAT terpisah dan tidak memakai network. Di node production lock tertulis `const PROD_APPROVED = false`, sehingga jalur production akan menolak dengan `SQ_PROD_LOCKED: no production write`, dan kunci tambahan hanya mengizinkan satu ID yang disetujui. Jangan mengubah lock tanpa individual lead approval dan release gate.
+
+**Interpretasi dibatasi:** ini **bukti konfigurasi pada export 11 Des**, bukan verifikasi bahwa workflow live 14 Des masih nonaktif/terkunci. Screenshot daftar Executions n8n 8–14 Des yang diberikan Owner menunjukkan `#1043` untuk cabang manual offline workflow ini, bukan eksekusi `Google Sheets Trigger → HTTP INSERT PROD` untuk lead aktual; snapshot daftar tersebut tidak menjamin seluruh histori. Tiga run `#1047–#1049` milik synthetic staging UAT berbeda, bukan bukti intake aktual.
+
+**Hipotesis prioritas:** belum adanya deployment/approval controlled production intake adalah penjelasan yang konsisten dengan 12 Source Row 215–226 yang tidak muncul di dua tabel Supabase yang diperiksa. **Root cause final = UNVERIFIED** sampai ada exact current read-only version/status workflow `WH4oZxnaqUKPELmM` dan daftar actual production execution untuk trigger, beserta per-node output bila ada. Jangan menganjurkan aktivasi hanya dari export historis.
+
+**Satu langkah berikutnya:** periksa **status workflow existing `WH4oZxnaqUKPELmM` pada UI n8n terkini** tanpa Execute/Publish/Retry dan tanpa mengubah PROD_APPROVED, fokus pada Published/Active dan execution real `Google Sheets Trigger`; ambil bukti minimum yang baru, bukan pengulangan #1049. Konektor n8n live untuk audit langsung belum tersedia pada sesi pemeriksaan. Status: **HISTORICAL EXPORT LOCK VERIFIED / CURRENT PRODUCTION CONFIG UNVERIFIED / END-TO-END HOLD**.
