@@ -89,3 +89,34 @@ Jika belum dapat mengakses sumber secara langsung: katakan **UNVERIFIED** dengan
 - **Satu next action:** lakukan **release preflight read-only** atas actual current workflow version/credential binding, kode PROD LOCK, dan jalur existing yang relevan; susun safety-gated approval proposal untuk Owner. Bila tidak ada konektor n8n live, jangan menyuruh Owner mengulangi layar yang sudah diperiksa; minta hanya satu bukti minimal baru yang belum ada jika betul-betul diperlukan. Status **UI UNPUBLISHED VERIFIED / DATA FLOW BLOCKED ON THIS WORKFLOW / PRODUCTION E2E HOLD**.
 
 **Catatan:** update dokumentasi ini bukan aktivasi workflow, bukan izin produksi, dan bukan PASS integrasi.
+
+
+## Release Preflight — Actual Pipeline and Qontak Pilot Contract (14 Desember 2026)
+
+**Ruang lingkup:** IROS-05/06/07/08, READ-ONLY inspection of existing exports in Library and production SQL catalogue. NO live n8n publish/execute, no lead insert/backfill, no task POST, no outbound.
+
+### 1. Source and exact existing components
+- Actual Meta RAW source: `SQ_META_LEADS_FAMILY20JAN27_NATIVE_RAW_V2`; source rows **215–226** previously identified; immutable Meta ID / anti-duplicate remain mandatory. Earlier read-only reconciliation found 0/12 matching these in existing production and staging Supabase intake as of the preceding checkpoint. Do not re-run this comparison absent materially new data.
+- Intake workflow export uploaded 11 Dec 2026: `SQ_REAL_LEAD_FAMILY20JAN27_INBOUND_V2_CONTROLLED(1).json`, ID `WH4oZxnaqUKPELmM`, export version `a7132de7-d81d-4047-ac92-ce3eedcd14d4`, **11 nodes**, `active=false`. Trigger `rowAdded`, poll 1 minute → normalize → **PROD LOCK - Owner Approval** → HTTP INSERT PROD ignore duplicates → inbox/decision-report read-back. Explicit export lock `PROD_APPROVED=false` and `PILOT_APPROVED_META_LEAD_ID=''`, production-only guard, one approved Meta ID. **No task-create/Qontak POST node in this 11-node workflow.** Live Owner UI screenshot 14 Dec 19.10 WIB showed Publish available and Unpublish disabled; #1043 only manual offline branch green.
+- Internal Qontak pilot export uploaded 11 Dec 2026: `SQ_IROS_V3_QONTAK_INTERNAL_OUTBOX_PILOT(1).json`, **ID `FimGQOFgNoS5ZStS`**, version `5510810a-68ab-495f-8eef-66b3d60ebe4d`, **17 nodes**, `active=false`. Starts with **MANUAL INTERNAL TASK PILOT**, then default lock, production outbox readiness check, one-event approval IF, claim, signed POST, GET by task ID, exact owner/name verification and ACK. Export has **`pilotApproved=false`** and blank `outboxId`; false branch routes to **REPORT READINESS - NO QONTAK CALL**. This is an **isolated manual, one-event internal task path**, not a live bridge from the 11-node intake.
+- Backend production via authorized read-only SQL: `sq_engine.enqueue_qontak_internal_task_v1(text,uuid,bigint,uuid)`, `claim_qontak_internal_task_v1(uuid,text)`, `record_qontak_internal_task_v1(uuid,text,bigint)`, `ack_qontak_internal_task_v1(uuid,text,bigint,text,bigint)` **all present**. Current query caller had EXECUTE privilege for claim/ack, but **this does not prove n8n's Postgres runtime credential binding/permissions**. Do not call these state-changing functions for verification.
+- Historical production outbox shows **one** `qontak_task_internal` event status `sent`, created 6 Dec 2026 12:23:24 UTC. Earlier confirmed one-shot Task #001 is consumed: **never replay it**. One historical sent task is not evidence of intake integration for the 12 current leads.
+
+### 2. Root cause and release gate separation
+- **Verified local intake blocker:** UI workflow not published at screenshot and historical export `PROD_APPROVED=false` with blank single-lead allowlist. This workflow must not be represented as currently auto-processing new RAW rows.
+- **Verified separate pilot blocker:** Qontak internal worker export has manual-only trigger, `pilotApproved=false`, and no approved outbox ID; therefore it is not authorized to deliver new customer-related tasks.
+- **Integration gap:** intake report read-back is a separate workflow from Qontak outbox task pilot; no demonstrated automatic routing/ACK for these 12 Meta IDs. **Do not imply publishing the intake workflow alone solves Qontak integration**.
+- **Historical backlog warning:** `rowAdded` is a *new row* event; the 12 already-existing RAW rows cannot be assumed to replay when a workflow is later published. A controlled, single-writer, ID-deduplicated and specifically approved backfill/reconciliation strategy is required if those old rows are to be processed. Never modify RAW rows to force a trigger, and never run all 12 manually as an unapproved shortcut.
+- **Not yet verified:** current live n8n version/credentials for both workflows; actual trigger execution for genuine leads; event-by-event intake to report and internal Qontak outbox lineage; consent/PIC/approval; runtime retry/idempotency; at least three genuine scheduled runs and production E2E.
+- **Current decision: NO-GO / PRODUCTION RELEASE HOLD.** Synthetic 19/19 and #1047–#1049 successes remain accepted within their exact offline/staging scope. Do not repeat those tests.
+
+### 3. Approval-ready preflight checklist (not approval)
+1. **Read-only live n8n access** to exact existing workflow IDs; compare version, published state, active trigger and bound credential *identity*, without exposing secrets.
+2. **Scoped one-lead Owner approval** (explicit exact Meta Lead ID, legitimate source, consent, existing PIC, allowed operations). Keep lock default HOLD for all others.
+3. **Reconcile existing 12 historical leads** with the master tracker, existing writer and Supabase before any safe backfill; no duplicate or overwrite; separate new event trigger from historical cohort.
+4. **Existing runtime wiring proof** intake→outbox→Qontak internal task; preflight permissions, provider GET receipt, immutable evidence and rollback; no WhatsApp/email/CAPI.
+5. **Staging regression and actual read-back**, then specifically approved production change and 3 genuine consistency runs, followed by E2E acceptance. Offline synthetic green does not satisfy these gates.
+
+**ONE NEXT STEP:** obtain authenticated **read-only inspection of live n8n workflows** (no publish, execute or credential disclosure) using an explicitly authorized browser/session or connector. Inspect exact current version and connection/credential *status* of the two IDs; do not ask Owner to revisit #1043/#1049 or resubmit earlier screenshots. Stop and request a narrow new access authorization when the tool cannot read the session.
+
+**Read-back status for this section:** documentation is the only intended mutation; production remains unchanged.
