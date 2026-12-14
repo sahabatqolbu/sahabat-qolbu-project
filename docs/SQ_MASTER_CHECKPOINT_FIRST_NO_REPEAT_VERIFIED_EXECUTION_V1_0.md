@@ -120,3 +120,13 @@ Jika belum dapat mengakses sumber secara langsung: katakan **UNVERIFIED** dengan
 **ONE NEXT STEP:** obtain authenticated **read-only inspection of live n8n workflows** (no publish, execute or credential disclosure) using an explicitly authorized browser/session or connector. Inspect exact current version and connection/credential *status* of the two IDs; do not ask Owner to revisit #1043/#1049 or resubmit earlier screenshots. Stop and request a narrow new access authorization when the tool cannot read the session.
 
 **Read-back status for this section:** documentation is the only intended mutation; production remains unchanged.
+
+
+## Qontak pilot READ-ONLY readiness contract — 14 Desember 2026
+**CHECKPOINT FIRST / NO-REPEAT:** Tanpa browser app tambahan, gunakan kembali export `SQ_IROS_V3_QONTAK_INTERNAL_OUTBOX_PILOT(1).json` di Library; workflow ID `FimGQOFgNoS5ZStS`, version `5510810a-68ab-495f-8eef-66b3d60ebe4d`. Baca langsung query node **VERIFY PROD OUTBOX ROUTE - READ ONLY** dan verifikasi kontrak yang **identik** terhadap project Supabase produksi `SQ_META_CAPI_PROD` melalui konektor terotorisasi. Hasil query: `enqueue_ready=true`, `worker_ready=true`, `task_outbox_count=1`.
+
+**Interpretasi yang aman:** Signature fungsi enqueue/claim/record/ack sesuai kontrak export dan seluruh pemeriksaan privilege yang dijalankan oleh **identitas konektor SQL saat ini** lulus. Ini **tidak** membuktikan identitas dan hak akses credential PostgreSQL di n8n live, kesehatan koneksi runtime atau aksi Qontak. Satu outbox historis tidak boleh diproses ulang; jangan claim/ack/write/POST.
+
+**Batasan saat ini:** akses n8n UI secara langsung dari tool sesi ini tetap tidak tersedia. User memilih tidak menghubungkan opsi browser eksternal; jangan menyarankan ulang alat tersebut. Tidak ada pemicuan task Qontak, aktivasi workflow, backfill, atau perubahan produksi. Tetap **NO-GO / PRODUCTION RELEASE HOLD** sampai current exact live n8n export/credential binding, satu-lead Owner approval, dan end-to-end permission/read-back tersedia. Perbaikan pertama yang diizinkan hanya di area dokumentasi dan pemeriksaan read-only.
+
+**Next action:** tahan runtime; pertahankan hasil ini sebagai baseline dan jangan meminta bukti yang sudah ada. Bila Owner menyediakan jalur akses n8n yang diotorisasi kemudian, inspeksi hanya parameter yang belum terbukti, bukan seluruh halaman ulang.
