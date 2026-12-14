@@ -1,0 +1,58 @@
+# SQ MASTER CHECKPOINT FIRST — NO REPEAT & VERIFIED EXECUTION V1.0
+
+**Technical ID:** `SQ_MASTER_CHECKPOINT_FIRST_NO_REPEAT_VERIFIED_EXECUTION_V1_0`  
+**Ruang lingkup:** seluruh pekerjaan operasional dan teknis SQ Travel, lintas chat, owner/PIC, tool, sumber data, dan proyek.  
+**Instruksi Owner:** 14 Desember 2026.  
+**Status:** standar operasional yang diminta Owner; penerapan tetap tunduk pada bukti terkini, izin alat, dan seluruh Safety/Approval Gate existing.
+
+> **CHECKPOINT FIRST — NO REPEAT harus dibuktikan melalui tindakan dan hasil, bukan sekadar terus dituliskan.**
+
+## Posisi dan prioritas
+Cantolan ini adalah **protokol cara kerja lintas-sistem**, bukan produk, tracker, workflow, scheduled writer, atau pipeline baru. Ia **melengkapi** dan tidak mengganti:
+- [Cantolan Anak — SQ_IROS_V3_CONTROLLED_READ_WRITE_VERIFICATION_V1](SQ_IROS_V3_CONTROLLED_READ_WRITE_VERIFICATION_V1.md).
+- [Cantolan Induk — SQ_INTELLIGENT_REVENUE_OS_V3](SQ_INTELLIGENT_REVENUE_OS_V3.md).
+- Safety Gate, Approval Gate, PIC existing, canonical identity, satu master tracker, controlled write gateway, dan satu scheduled writer yang sudah disahkan.
+
+Untuk pemicu persis **KONSEP SQ IROS V3.0**, baca Cantolan Anak dahulu, kemudian Cantolan Induk terkini, kemudian gunakan standar ini pada cara melaksanakan pekerjaan. Pada pekerjaan SQ lainnya, lakukan checkpoint dan pemeriksaan sumber relevan sebelum memberi instruksi. Nama Cantolan sendiri juga dapat dipakai sebagai pemicu eksplisit.
+
+## Aturan inti yang wajib dilakukan
+1. **CHECK PREVIOUS WORK FIRST.** Temukan artefak/checkpoint terbaru dan pekerjaan terverifikasi melalui sumber yang tersedia (GitHub, riwayat kerja, file, konektor terkait). Catat pekerjaan **SUDAH DIPERIKSA / BELUM DIPERIKSA / PERLU VERIFIKASI ULANG** beserta alasan dan bukti. Jangan mengandalkan tebakan dari ingatan.
+2. **NO REPEAT.** Jangan meminta Owner membuka ulang layar, mengulang UAT, mencari lead, atau mengunggah bukti yang sama apabila sudah ada bukti memadai. Ulang terbatas hanya jika versi berubah, data perlu verifikasi segar, atau ada acceptance gate baru; jelaskan alasan.
+3. **CALL TOOLS FIRST.** Gunakan akses/konektor yang memang tersedia dan diizinkan untuk pemeriksaan, tanpa mengklaim akses yang tidak ada. Bila alat tidak tersedia, catat keterbatasan spesifik. Jangan mengirim Owner ke proses manual yang sebenarnya dapat dikerjakan melalui alat.
+4. **VERIFIED LINK ONLY.** Sebelum memberikan URL instance/workflow/dokumen, cocokkan terhadap bukti sumber aktual. Bedakan **verified exact endpoint**, **official general portal**, dan **unverified**. Dilarang membuat URL instance dari dugaan nama perusahaan. Ketika link gagal, hentikan loop dan periksa ulang checkpoint.
+5. **EXECUTE FIRST, AUTHORIZATION FIRST.** Kerjakan perubahan yang aman dan telah diizinkan dalam batas scope dan alat yang tersedia; minta persetujuan khusus bila tindakan melibatkan produksi, pembayaran, PIC, customer messaging, atau release yang belum diotorisasi. Jangan membuat sistem paralel atau menggandakan tindakan.
+6. **ACTUAL READ-BACK.** Sesudah perubahan, baca sumber target aktual secara terpisah; cocokkan target, nilai sebelum/sesudah, identitas objek, timestamp, dan hasil. Test offline, screenshot UI, status workflow Success, API read success, runtime production, dan E2E adalah tingkat bukti berbeda.
+7. **ONE NEXT STEP.** Bila hambatan belum selesai, sampaikan hanya tindakan baru terkecil yang mengurangi ketidakpastian, lengkap dengan sebab dan expected evidence. Jangan mengulang navigasi yang sudah terbukti.
+8. **STOP ON ERROR, RECOVER FROM EVIDENCE.** Bila instruksi terbukti salah, akui kesalahan spesifik, periksa pekerjaan terdahulu dan versi sumber, tarik rekomendasi yang tidak sah, lalu pilih checkpoint berikutnya. Jangan sekadar mengganti tebakan dengan tebakan baru.
+
+## Siklus kendali wajib
+**01 INSPECT → 02 IDENTIFY → 03 EXECUTE (jika diizinkan) → 04 ACTUAL READ-BACK → 05 VERIFY → 06 COMPLETE → 07 CONSISTENCY TEST (jika dijadikan acceptance criterion) → 08 E2E ACCEPTANCE.**
+
+Gunakan **VERIFIED / PARTIAL VERIFIED / HOLD / UNVERIFIED** sesuai bukti. Jangan klaim PASS, LIVE, COMPLETE atau 100% bila hanya lulus sebagian. Pisahkan status koneksi, hasil test synthetic staging, penulisan sukses, penerimaan provider, dan dampak E2E.
+
+### Minimal checkpoint sebelum memberi tindakan
+- Target pekerjaan, environment, sumber otoritatif, objek/ID exact, izin saat ini.
+- Bukti terakhir: tautan yang telah diverifikasi, commit/PR/Execution ID/screenshot dengan tanggal, hasil read-back, batas cakupan.
+- Item selesai yang tidak boleh diulang.
+- Satu blocker aktual yang masih terbuka dan satu next best action yang paling kecil.
+- Apa yang **tidak** dilakukan: produksi, outbound, perubahan PIC, penulisan RAW, duplikasi, atau bypass gate.
+
+## Checkpoint pengingat SQ — 14 Desember 2026
+**Catatan historis; bukan status permanen tanpa baca ulang sumber.**
+- Instance n8n SQ yang dibuktikan dengan screenshot Owner: `https://n8n.platformtaarufsunnah.my.id`. Jangan gunakan nama instance Cloud hasil tebakan.
+- Workflow `SQ_LEAD_AUTO_DISPATCH_V21_FIRST_AUTOMATIC_UAT`, Execution **#1049** pada 14 Des 2026 pukul 08:00:34, tampil **Succeeded**. Node: Schedule UAT → RUN SYNTHETIC FIXTURE — SUPABASE STAGING → VERIFY AUTOMATIC END-TO-END UAT. Ini **bukti uji sintetis staging**, **bukan** bukti dispatch 12 lead Meta aktual ke Qontak.
+- Tiga scheduled run #1047, #1048, #1049 menunjukkan **Success** pada level workflow. Jangan menghitungnya sebagai Production E2E.
+- Meta RAW Source Row **215–226**: 12 record disaksikan pada sumber. Pemeriksaan sebelumnya tidak menemukan kecocokan 12 Meta Lead ID tersebut pada tabel intake Supabase produksi/staging yang ditinjau; selisih sumber ini perlu investigasi intake existing, bukan menulis lead baru berdasarkan asumsi.
+- Uji Qontak HMAC GET READ-ONLY menghasilkan HTTP 2xx dan 25 deal pada halaman pertama. Ini membuktikan koneksi baca untuk pengujian tersebut, bukan 12 lead tercipta dan bukan hak menulis.
+- Jalur lead aktual Google Sheets RAW → intake/dispatch existing → Qontak masih **PARTIAL/HOLD**, root cause dan E2E perlu bukti runtime khusus. Jangan mengulang synthetic UAT, pencarian nomor Inbox yang sama, atau pembukaan instance yang sudah sah.
+
+## Safety Gate tak boleh dilewati
+- RAW Meta read-only; PII/contact & consent harus benar; Meta Lead ID tidak boleh dibuat/diganti/duplikat.
+- Pertahankan owner/PIC existing, tracker tunggal dan single scheduled writer.
+- Tidak ada otomatis WhatsApp/email/CAPI, task Qontak, booking, Finance Verified, pembayaran, harga/seat confirmed, deployment/publish, production DDL atau promosi staging tanpa approval terkait.
+- Dokumentasi yang berhasil disimpan **bukan** bukti perubahan runtime. Cantolan ini tidak mengubah izin alat atau status produksi.
+
+## Format laporan minimal
+**Scope → Checkpoint reused → Bukti aktual → Tindakan yang dilakukan → Read-back → Tes dan batasnya → Status → Blocker → Satu next action.**
+
+Jika belum dapat mengakses sumber secara langsung: katakan **UNVERIFIED** dengan jelas, hindari tautan/hasil yang dikarang, dan minta hanya bukti/izin minimum yang belum ada.
