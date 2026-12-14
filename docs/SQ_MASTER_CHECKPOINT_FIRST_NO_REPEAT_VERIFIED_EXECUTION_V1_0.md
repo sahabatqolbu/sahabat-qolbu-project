@@ -66,3 +66,26 @@ Jika belum dapat mengakses sumber secara langsung: katakan **UNVERIFIED** dengan
 **Hipotesis prioritas:** belum adanya deployment/approval controlled production intake adalah penjelasan yang konsisten dengan 12 Source Row 215–226 yang tidak muncul di dua tabel Supabase yang diperiksa. **Root cause final = UNVERIFIED** sampai ada exact current read-only version/status workflow `WH4oZxnaqUKPELmM` dan daftar actual production execution untuk trigger, beserta per-node output bila ada. Jangan menganjurkan aktivasi hanya dari export historis.
 
 **Satu langkah berikutnya:** periksa **status workflow existing `WH4oZxnaqUKPELmM` pada UI n8n terkini** tanpa Execute/Publish/Retry dan tanpa mengubah PROD_APPROVED, fokus pada Published/Active dan execution real `Google Sheets Trigger`; ambil bukti minimum yang baru, bukan pengulangan #1049. Konektor n8n live untuk audit langsung belum tersedia pada sesi pemeriksaan. Status: **HISTORICAL EXPORT LOCK VERIFIED / CURRENT PRODUCTION CONFIG UNVERIFIED / END-TO-END HOLD**.
+
+
+## Actual n8n UI read-back — 14 Desember 2026 19:10 WIB
+**Sumber bukti baru:** Dua screenshot Owner 14 Des 2026 pukul 19.10.41 dan 19.10.50 WIB, lokasi n8n existing `https://n8n.platformtaarufsunnah.my.id/workflow/WH4oZxnaqUKPELmM` dan `/executions/1043`. Bukti ini dibaca langsung dari gambar Owner, bukan pemeriksaan API konektor n8n.
+
+### INSPECT / actual UI snapshot
+- Nama workflow: `SQ_REAL_LEAD_FAMILY20JAN27_INBOUND_V2_CONTROLLED`, ID `WH4oZxnaqUKPELmM`.
+- Editor memperlihatkan tombol **Publish** tersedia; menu **Unpublish** tampak nonaktif/abu-abu. Ini adalah bukti kuat workflow **belum published pada saat screenshot**; UI tidak memperlihatkan current version ID atau isi code lock.
+- Canvas existing menunjukkan jalur Google Sheets Trigger `rowAdded` → Normalize and Reject Test Lead → PROD LOCK - Owner Approval → HTTP INSERT PROD - ignore duplicates → Classify insert response → GET Inbox Read-back → Verify inbox exact ID → GET Decision Report → Verify decision report. Cabang **Manual Offline UAT → Offline Normalization UAT - NO NETWORK** terpisah.
+- Tab Executions untuk workflow ini hanya menampilkan satu item pada screenshot: **#1043, 11 Des 2026 19:09:50 WIB, Succeeded 3.466 s**. Jalur hijau **hanya Manual Offline UAT dan Offline Normalization UAT - NO NETWORK**; seluruh cabang Google Sheets → HTTP INSERT PROD abu-abu (tidak dieksekusi dalam #1043). Ini **bukan** bukti trigger, HTTP POST, Qontak atau production E2E.
+- Tidak ada active executions yang tampil pada screenshot. Jangan menyimpulkan bahwa seluruh histori eksekusi telah ditarik; pembatasan hanya daftar yang tampak.
+- Export 11 Des 2026 versi `a7132de7-d81d-4047-ac92-ce3eedcd14d4` telah menunjukkan `active=false` dan `const PROD_APPROVED = false;`. Screenshot 14 Des mendukung status **unpublished**, tetapi tidak mengungkap current lock code; jangan mengklaim code-nya diverifikasi live.
+
+### IDENTIFY / bounded conclusion
+**Current UI evidence:** workflow intake real lead existing belum published per screenshot. Karena itu, workflow ini **tidak dapat dianggap** sedang mengonsumsi rowAdded secara otomatis pada waktu pengamatan. Selisih 12 RAW ID Source Row 215–226 vs Supabase intake sebelumnya konsisten dengan jalur ini tidak berjalan. Ini belum mengesampingkan kemungkinan jalur lain, belum menguji aktivasi/credential dan **bukan** root-cause E2E final.
+
+### NO REPEAT / security decision
+- **SUDAH DIPERIKSA:** instance benar; editor workflow existing; status Published/Unpublish pada 14 Des; history visible #1043; cabang offline only; synthetic UAT #1047–1049 milik workflow lain; 12 RAW IDs vs Supabase prior read-only.
+- **JANGAN DIULANG:** membuka editor ini, meminta screenshot #1043, menjalankan ulang offline UAT, mencari instance, atau menjalankan synthetic #1049.
+- **HOLD:** Publish/Execute workflow real lead, membuka PROD_APPROVED, mengizinkan semua Meta Lead ID, replay/post ke Supabase/Qontak, mengubah credentials, PIC, CRM task, WA/email, atau menulis RAW/Tracker tanpa approval + gate.
+- **Satu next action:** lakukan **release preflight read-only** atas actual current workflow version/credential binding, kode PROD LOCK, dan jalur existing yang relevan; susun safety-gated approval proposal untuk Owner. Bila tidak ada konektor n8n live, jangan menyuruh Owner mengulangi layar yang sudah diperiksa; minta hanya satu bukti minimal baru yang belum ada jika betul-betul diperlukan. Status **UI UNPUBLISHED VERIFIED / DATA FLOW BLOCKED ON THIS WORKFLOW / PRODUCTION E2E HOLD**.
+
+**Catatan:** update dokumentasi ini bukan aktivasi workflow, bukan izin produksi, dan bukan PASS integrasi.
