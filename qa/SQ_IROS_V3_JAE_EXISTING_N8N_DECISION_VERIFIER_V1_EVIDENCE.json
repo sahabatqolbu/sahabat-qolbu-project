@@ -1,0 +1,213 @@
+{
+  "scope": "ISOLATED_JS_CONSUMER_TEST_ONLY",
+  "workflow_id": "WH4oZxnaqUKPELmM",
+  "export_version": "6f519a01-a913-456a-aa76-54368abdcaf9",
+  "node": "Verify decision report",
+  "candidate_blob": "576edfefb9bb10eb5e7d3d201ae786a8f362926d",
+  "fixtures": "Actual read-only synthetic production calculate + staging render_ap_draft_v33; old production wrapper read only; mocked GET envelopes with synthetic IDs and time",
+  "get_select": "id,generated_at,lead_id,meta_lead_id,score,priority,stage,engine_version,report_json,delivery_status",
+  "cases": [
+    {
+      "name": "NEW-GROUP",
+      "pass": true,
+      "actual": "DRAFT_ONLY_EXECUTION_HOLD",
+      "expected": "DRAFT_ONLY_EXECUTION_HOLD"
+    },
+    {
+      "name": "NEW-HOT",
+      "pass": true,
+      "actual": "DRAFT_ONLY_EXECUTION_HOLD",
+      "expected": "DRAFT_ONLY_EXECUTION_HOLD"
+    },
+    {
+      "name": "NEW-P3",
+      "pass": true,
+      "actual": "DRAFT_ONLY_EXECUTION_HOLD",
+      "expected": "DRAFT_ONLY_EXECUTION_HOLD"
+    },
+    {
+      "name": "REPLAY-NEW",
+      "pass": true,
+      "actual": "DRAFT_ONLY_EXECUTION_HOLD",
+      "expected": "DRAFT_ONLY_EXECUTION_HOLD"
+    },
+    {
+      "name": "HISTORICAL-DUPLICATE",
+      "pass": true,
+      "actual": "HISTORICAL_HOLD_NO_REWRITE",
+      "expected": "HISTORICAL_HOLD_NO_REWRITE"
+    },
+    {
+      "name": "HISTORICAL-AS-NEW",
+      "pass": true,
+      "actual": "SQ_NEW_REPORT_JAE_VERSION_REQUIRED",
+      "expected": "SQ_NEW_REPORT_JAE_VERSION_REQUIRED"
+    },
+    {
+      "name": "NO-INBOX",
+      "pass": true,
+      "actual": "SQ_INBOX_EVIDENCE_REQUIRED",
+      "expected": "SQ_INBOX_EVIDENCE_REQUIRED"
+    },
+    {
+      "name": "BAD-OPERATION",
+      "pass": true,
+      "actual": "SQ_INBOX_EVIDENCE_REQUIRED",
+      "expected": "SQ_INBOX_EVIDENCE_REQUIRED"
+    },
+    {
+      "name": "DOUBLE-READBACK",
+      "pass": true,
+      "actual": "SQ_DECISION_READBACK_FAILED",
+      "expected": "SQ_DECISION_READBACK_FAILED"
+    },
+    {
+      "name": "HTTP-FAIL",
+      "pass": true,
+      "actual": "SQ_DECISION_READBACK_FAILED",
+      "expected": "SQ_DECISION_READBACK_FAILED"
+    },
+    {
+      "name": "META-ID-MISMATCH",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "LEAD-ID-MISMATCH",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "MISSING-REPORT-ID",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "MISSING-GENERATED-AT",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "PRODUCT-MISMATCH",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "SCORE-MISMATCH",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "APPROVED-DELIVERY",
+      "pass": true,
+      "actual": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH",
+      "expected": "SQ_REPORT_IDENTITY_OR_STATE_MISMATCH"
+    },
+    {
+      "name": "EXTRA-SECTION",
+      "pass": true,
+      "actual": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED",
+      "expected": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED"
+    },
+    {
+      "name": "EMAIL-PERMISSION",
+      "pass": true,
+      "actual": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED",
+      "expected": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED"
+    },
+    {
+      "name": "P0-UNVERIFIED",
+      "pass": true,
+      "actual": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED",
+      "expected": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED"
+    },
+    {
+      "name": "DP-PERMISSION",
+      "pass": true,
+      "actual": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED",
+      "expected": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED"
+    },
+    {
+      "name": "LIVE-DELIVERY",
+      "pass": true,
+      "actual": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED",
+      "expected": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED"
+    },
+    {
+      "name": "LEGACY-CONTRACT",
+      "pass": true,
+      "actual": "SQ_LEGACY_DRAFT_CONTRACT_FAILED",
+      "expected": "SQ_LEGACY_DRAFT_CONTRACT_FAILED"
+    },
+    {
+      "name": "MISSING-VERSION",
+      "pass": true,
+      "actual": "SQ_JAE_VERSION_OR_GATE_INVALID",
+      "expected": "SQ_JAE_VERSION_OR_GATE_INVALID"
+    },
+    {
+      "name": "UNKNOWN-VERSION",
+      "pass": true,
+      "actual": "SQ_JAE_VERSION_OR_GATE_INVALID",
+      "expected": "SQ_JAE_VERSION_OR_GATE_INVALID"
+    },
+    {
+      "name": "MISSING-JC",
+      "pass": true,
+      "actual": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED",
+      "expected": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED"
+    },
+    {
+      "name": "CALL-PERMISSION",
+      "pass": true,
+      "actual": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED",
+      "expected": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED"
+    },
+    {
+      "name": "VN-PERMISSION",
+      "pass": true,
+      "actual": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED",
+      "expected": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED"
+    },
+    {
+      "name": "MISSING-JE-EVIDENCE",
+      "pass": true,
+      "actual": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED",
+      "expected": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED"
+    },
+    {
+      "name": "NO-HUMAN-REVIEW",
+      "pass": true,
+      "actual": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED",
+      "expected": "SQ_AP_OR_DRAFT_SAFETY_READBACK_FAILED"
+    },
+    {
+      "name": "OLD-CHECKLIST",
+      "pass": true,
+      "actual": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED",
+      "expected": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED"
+    },
+    {
+      "name": "FAKE-CONSULTATION",
+      "pass": true,
+      "actual": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED",
+      "expected": "SQ_JAE_DRAFT_OR_EVIDENCE_GATE_FAILED"
+    },
+    {
+      "name": "CROSS-PROGRAM-SCORE",
+      "pass": true,
+      "actual": "SQ_CROSS_PROGRAM_GATE_FAILED",
+      "expected": "SQ_CROSS_PROGRAM_GATE_FAILED"
+    }
+  ],
+  "production_written": false,
+  "live_n8n_run": false,
+  "qontak_called": false,
+  "release": "HOLD"
+}

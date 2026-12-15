@@ -1,0 +1,117 @@
+{
+  "workflow_id": "WH4oZxnaqUKPELmM",
+  "baseline_version": "e6784b24-0601-4467-a6b1-1a0e7171c9a1",
+  "release": "HOLD",
+  "change_nodes": [
+    "Normalize and Reject Test Lead",
+    "GET Decision Report",
+    "Verify decision report",
+    "Offline Normalization UAT - NO NETWORK"
+  ],
+  "select": "id,generated_at,lead_id,meta_lead_id,score,priority,stage,engine_version,delivery_status,report_json",
+  "existing_lock": "preserved; PROD_APPROVED=false and pilot ID blank",
+  "test_result": {
+    "result": "PASS_OFFLINE_JAE_REBASE",
+    "checks": 19,
+    "cases": [
+      {
+        "name": "normal accepted",
+        "pass": true
+      },
+      {
+        "name": "strict name gate retained",
+        "pass": true
+      },
+      {
+        "name": "conflicting product rejected",
+        "pass": true
+      },
+      {
+        "name": "unsafe number form rejected",
+        "pass": true
+      },
+      {
+        "name": "exact numeric form allowed",
+        "pass": true
+      },
+      {
+        "name": "duplicate dedup",
+        "pass": true
+      },
+      {
+        "name": "test rejected",
+        "pass": true
+      },
+      {
+        "name": "new full JAE structure only",
+        "pass": true
+      },
+      {
+        "name": "historical duplicate HOLD",
+        "pass": true
+      },
+      {
+        "name": "old new INSERT denied",
+        "pass": true
+      },
+      {
+        "name": "source evidence required",
+        "pass": true
+      },
+      {
+        "name": "blank heading denied",
+        "pass": true
+      },
+      {
+        "name": "Q7 invented denied",
+        "pass": true
+      },
+      {
+        "name": "Q7 metadata missing denied",
+        "pass": true
+      },
+      {
+        "name": "review status changed denied",
+        "pass": true
+      },
+      {
+        "name": "missing JC denied",
+        "pass": true
+      },
+      {
+        "name": "live call denied",
+        "pass": true
+      },
+      {
+        "name": "false P0 denied",
+        "pass": true
+      },
+      {
+        "name": "no fake consultation",
+        "pass": true
+      }
+    ],
+    "production_written": false,
+    "tracker_written": false,
+    "crm_task_created": false,
+    "whatsapp_sent": false,
+    "email_sent": false,
+    "production_e2e_verified": false,
+    "scope": "No network; synthetic snapshot and mock HTTP envelope only"
+  },
+  "lock_tests": [
+    {
+      "mode": "production",
+      "pass": true
+    },
+    {
+      "mode": "manual",
+      "pass": true
+    },
+    {
+      "mode": "test",
+      "pass": true
+    }
+  ],
+  "no_live_changes": true
+}
