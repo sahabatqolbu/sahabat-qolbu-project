@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import { packageDetailDrafts } from "../db/packageDetailDrafts.js";
 
 test("package detail drafts preserve source dates, facilities, and prices", () => {
-  assert.equal(packageDetailDrafts.length, 7);
+  assert.equal(packageDetailDrafts.length, 8);
   assert.deepEqual(
     packageDetailDrafts.map((draft) => draft.departureDate),
-    ["2027-02-22", "2027-02-07", "2026-11-14", "2026-10-30", "2026-11-04", "2026-11-06", "2026-11-27"],
+    ["2027-02-22", "2027-02-07", "2026-11-14", "2026-10-30", "2026-11-04", "2026-11-06", "2026-11-27", "2027-03-16"],
   );
 
   for (const draft of packageDetailDrafts) {
-    assert.ok([9, 12, 17].includes(draft.duration));
-    assert.ok(["EK", "SV", "QR"].includes(draft.airlineCode));
+    assert.ok([9, 11, 12, 17].includes(draft.duration));
+    assert.ok(["EK", "SV", "QR", "WY"].includes(draft.airlineCode));
     assert.ok(["JED", "MED"].includes(draft.arrivalAirportCode));
     assert.ok(["JED", "MED"].includes(draft.returnAirportCode));
     assert.ok(draft.facilities.length >= 7);
@@ -89,4 +89,23 @@ test("public draft notes never carry internal admin instructions", () => {
       assert.doesNotMatch(line, internal, `${draft.code}: "${line}"`);
     }
   }
+});
+
+test("Syawal 1448 H draft keeps the Oman Air route, hotels and room prices", () => {
+  const draft = packageDetailDrafts.find((item) => item.code === "SQ-SYAWAL-WY-20270316");
+  assert.ok(draft);
+  assert.equal(draft.departureDate, "2027-03-16");
+  assert.equal(draft.returnDate, "2027-03-26");
+  assert.equal(draft.duration, 11);
+  assert.equal(draft.airlineCode, "WY");
+  assert.equal(draft.arrivalAirportCode, "MED");
+  assert.equal(draft.hotelMakkahName, "Snood Ajyad");
+  assert.equal(draft.hotelMadinahName, "Durrat Al Eiman");
+  assert.deepEqual(draft.options[0], {
+    name: "Pilihan Utama - Snood Ajyad / Durrat Al Eiman",
+    priceQuad: 34.5,
+    priceTriple: 35.75,
+    priceDouble: 37.5,
+  });
+  assert.doesNotMatch(draft.notes.join(" "), /APEX/);
 });
