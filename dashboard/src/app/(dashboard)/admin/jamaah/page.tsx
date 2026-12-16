@@ -1,5 +1,6 @@
 // dashboard/src/app/(dashboard)/admin/jamaah/page.tsx
 "use client";
+import { DemoTour } from "@/components/dashboard/DemoTour";
 
 import { ComponentType, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -729,6 +730,7 @@ export default function JamaahPage() {
             Data Jamaah
           </h1>
           <p className="text-gray-600 mt-1">Kelola data jamaah & pembayaran</p>
+          <DemoTour page="jamaah" />
         </div>
         {!isReadOnlyRole && <div className="flex flex-wrap gap-2">
           <Button
@@ -742,6 +744,7 @@ export default function JamaahPage() {
           <Button
             className="bg-secondary hover:bg-secondary/90 text-primary font-medium"
             size="sm"
+            data-guide="jamaah-add"
             onClick={() => router.push(`${roleBasePath}/users/create`)}
           >
             <Plus className="h-4 w-4 mr-2" />
@@ -879,6 +882,7 @@ export default function JamaahPage() {
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
               <Input
+                data-guide="jamaah-search"
                 placeholder="Cari nama, email, HP, booking, NIK, mitra..."
                 className="pl-10"
                 value={search}
@@ -1404,6 +1408,7 @@ export default function JamaahPage() {
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                               <Button
+                                data-guide="jamaah-menu"
                                 variant="ghost"
                                 size="icon"
                                 className="h-8 w-8"

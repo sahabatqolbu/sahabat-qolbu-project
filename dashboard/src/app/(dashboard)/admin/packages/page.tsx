@@ -1,5 +1,6 @@
 // dashboard/src/app/(dashboard)/admin/packages/page.tsx
 "use client";
+import { DemoTour } from "@/components/dashboard/DemoTour";
 
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -284,6 +285,7 @@ export default function PackagesPage() {
             Kelola Paket Umrah
           </h1>
           <p className="text-gray-600 mt-1">Manajemen paket perjalanan umrah</p>
+          <DemoTour page="packages" />
         </div>
         {!isFinanceReadOnly && (
           <div className="flex gap-2">
@@ -317,7 +319,7 @@ export default function PackagesPage() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button className="bg-secondary hover:bg-secondary/90 text-primary font-medium">
+                <Button data-guide="package-add" className="bg-secondary hover:bg-secondary/90 text-primary font-medium">
                   <Plus className="h-4 w-4 mr-2" />Tambah Paket
                 </Button>
               </DropdownMenuTrigger>
@@ -403,6 +405,7 @@ export default function PackagesPage() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
               <Input
+                data-guide="package-search"
                 placeholder="Cari kode atau nama paket..."
                 value={search}
                 onChange={(e) => {

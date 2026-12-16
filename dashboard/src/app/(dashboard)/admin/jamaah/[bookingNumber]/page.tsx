@@ -1,6 +1,7 @@
 // dashboard/src/app/(dashboard)/admin/jamaah/[bookingNumber]/page.tsx
 
 "use client";
+import { DemoTour } from "@/components/dashboard/DemoTour";
 
 import { useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -1332,6 +1333,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2 mt-2">
+              <DemoTour page="detail" />
               <Badge
                 variant="outline"
                 className="font-mono text-primary font-semibold"
@@ -1569,7 +1571,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
       {/* ===== TABS ===== */}
       <Tabs defaultValue="biodata" className="space-y-4">
         <TabsList className="grid grid-cols-4 w-full md:w-auto md:inline-flex">
-          <TabsTrigger value="biodata" className="gap-2">
+          <TabsTrigger data-guide="biodata" value="biodata" className="gap-2">
             <User className="h-4 w-4" />
             <span className="hidden md:inline">Biodata</span>
             {profileCompleteness?.categories?.biodata &&
@@ -1577,14 +1579,14 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
                 <AlertCircle className="h-3 w-3 text-yellow-500" />
               )}
           </TabsTrigger>
-          <TabsTrigger value="paket" className="gap-2">
+          <TabsTrigger data-guide="paket" value="paket" className="gap-2">
             <Package className="h-4 w-4" />
             <span className="hidden md:inline">Paket</span>
             {!jamaah.packageId && (
               <AlertCircle className="h-3 w-3 text-yellow-500" />
             )}
           </TabsTrigger>
-          <TabsTrigger value="pembayaran" className="gap-2">
+          <TabsTrigger data-guide="pembayaran" value="pembayaran" className="gap-2">
             <CreditCard className="h-4 w-4" />
             <span className="hidden md:inline">Bayar</span>
             {payments.length > 0 && (
@@ -1593,7 +1595,7 @@ const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="dokumen" className="gap-2">
+          <TabsTrigger data-guide="dokumen" value="dokumen" className="gap-2">
             <FileText className="h-4 w-4" />
             <span className="hidden md:inline">Dokumen</span>
             {profileCompleteness?.categories?.dokumen &&

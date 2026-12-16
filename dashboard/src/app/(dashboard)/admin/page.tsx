@@ -1,5 +1,6 @@
 // dashboard/src/app/(dashboard)/admin/page.tsx
 "use client";
+import { DemoTour } from "@/components/dashboard/DemoTour";
 
 import { useAuthStore } from "@/stores/authStore";
 import { useQuery } from "@tanstack/react-query";
@@ -90,13 +91,14 @@ export default function AdminDashboardPage() {
       {/* Quick Actions */}
       {!isFinanceReadOnly && (
         <div className="flex flex-wrap gap-3">
-          <Link href="/admin/users/create">
+          <DemoTour page="home" ready={!isLoading} />
+          <Link data-guide="new-user" href="/admin/users/create">
             <Button className="bg-secondary hover:bg-secondary/90 text-primary font-medium">
               <UserPlus className="h-4 w-4 mr-2" />
               Tambah User
             </Button>
           </Link>
-          <Link href="/admin/packages/create">
+          <Link data-guide="new-trip" href="/admin/packages/create">
             <Button variant="outline">
               <PackagePlus className="h-4 w-4 mr-2" />
               Tambah Paket
@@ -117,7 +119,7 @@ export default function AdminDashboardPage() {
           {statCards.map((stat, index) => {
             const Icon = stat.icon;
             return (
-              <Link key={index} href={stat.href}>
+              <Link key={index} href={stat.href} data-guide={stat.href}>
                 <Card className="hover:border-primary-200 transition-colors cursor-pointer h-full">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">

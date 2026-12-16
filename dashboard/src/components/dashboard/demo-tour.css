@@ -1,0 +1,21 @@
+.driver-popover.demo-guide {
+  max-width: min(345px, calc(100vw - 32px));
+  padding: 20px;
+  border-radius: 12px;
+  border-top: 4px solid #eab642;
+  color: #102e50;
+}
+.demo-guide .driver-popover-title { font: 700 17px/1.35 system-ui; padding-right: 14px; }
+.demo-guide .driver-popover-description { font: 400 14px/1.55 system-ui; color: #40556c; }
+.demo-guide .driver-popover-footer button {
+  background: white;
+  font: 600 13px system-ui;
+  padding: 8px 11px;
+  border-radius: 6px;
+  text-shadow: none;
+}
+.demo-guide .driver-popover-footer .driver-popover-next-btn {
+  color: white;
+  background: #10355d;
+  border-color: #10355d;
+}
