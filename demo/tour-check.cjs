@@ -30,26 +30,58 @@ async function check() {
       await tour.waitFor({ state: "hidden" });
       console.log(page.url(), count, "OK");
     }
-    await walk(6);
+    await walk(13);
+    assert.equal(await open.evaluate(el => getComputedStyle(el).animationName), "none");
+    const box = await open.boundingBox();
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(480, 230, { steps: 8 });
+    await page.mouse.up();
+    const moved = await open.boundingBox();
+    assert(Math.abs(moved.x - 460) < 2 && Math.abs(moved.y - 210) < 2);
+    assert.equal(moved.width, box.width);
+    assert.equal(await tour.count(), 0);
     await page.reload();
     await open.waitFor();
     await page.waitForTimeout(1200);
+    assert.equal((await open.boundingBox()).x, moved.x);
     assert.equal(await tour.count(), 0);
     await open.click();
     await tour.waitFor();
+    await tour.getByRole("combobox").selectOption("4");
+    await tour.getByText("5 / 13", { exact: true }).waitFor();
     await page.keyboard.press("Escape");
     await tour.waitFor({ state: "hidden" });
     await page.goto(origin + "/admin/packages");
     await open.click();
-    await walk(3);
+    await walk(10);
     await page.goto(origin + "/admin/jamaah");
     await page.locator('[data-guide="jamaah-menu"]').first().waitFor();
     await open.click();
-    await walk(3);
+    await walk(9);
+    for (const [path, count] of [["admin/packages/create", 12], ["admin/users/create", 7],
+      ["admin/financial-documents", 10], ["admin/master/hotels", 3], ["assets", 3]]) {
+      await page.goto(origin + "/" + path);
+      await open.click();
+      await walk(count);
+    }
     await page.setViewportSize({ width: 375, height: 760 });
+    await page.waitForFunction(() => document.querySelector(".demo-launcher").getBoundingClientRect().right <= 375);
     await page.goto(origin + "/admin/jamaah/BOOK-DEMO-1");
+    await open.waitFor();
+    const touch = await page.context().newCDPSession(page);
+    const start = await open.boundingBox();
+    await touch.send("Input.dispatchTouchEvent", {
+      type: "touchStart", touchPoints: [{ x: start.x + 10, y: start.y + 10 }],
+    });
+    await touch.send("Input.dispatchTouchEvent", {
+      type: "touchMove", touchPoints: [{ x: 40, y: 600 }],
+    });
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForFunction(() => document.querySelector(".demo-launcher").getBoundingClientRect().left < 45);
+    assert.equal(await tour.count(), 0);
     await open.click();
-    await walk(4);
+    await walk(13);
   } finally {
     await browser.close();
   }

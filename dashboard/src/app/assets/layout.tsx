@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { AuthStoreHydrator } from "@/components/auth/AuthStoreHydrator";
 import AssetShell from "@/components/assets/AssetShell";
+import { PageTour } from "@/components/dashboard/DemoTour";
 import { DEFAULT_ROUTES } from "@/lib/routeAccess";
 import { sessionToAuthUser, validateSession } from "@/lib/validateSession";
 
@@ -21,6 +22,7 @@ export default async function AssetLayout({ children }: { children: React.ReactN
     <>
       <AuthStoreHydrator user={user} />
       <AssetShell user={user}>{children}</AssetShell>
+      {session.role === "ADMIN" && process.env.NEXT_PUBLIC_API_URL === "https://demotravelumroh.hammad.studio/api" && <PageTour />}
     </>
   );
 }

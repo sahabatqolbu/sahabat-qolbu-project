@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { Sidebar } from "@/components/dashboard/Sidebar";
+import { PageTour } from "@/components/dashboard/DemoTour";
 import { Header } from "@/components/dashboard/Header";
 import { BottomNav } from "@/components/dashboard/BottomNav";
 import { AuthStoreHydrator } from "@/components/auth/AuthStoreHydrator";
@@ -36,6 +37,7 @@ export default async function DashboardLayout({
           <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6">{children}</main>
         </div>
         <BottomNav />
+        {session.role === "ADMIN" && process.env.NEXT_PUBLIC_API_URL === "https://demotravelumroh.hammad.studio/api" && <PageTour />}
       </div>
     </>
   );
