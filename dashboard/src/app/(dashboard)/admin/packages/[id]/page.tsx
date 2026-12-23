@@ -38,6 +38,7 @@ import {
   ExternalLink,
   Pin,
   PinOff,
+  ScanLine,
 } from "lucide-react";
 import Link from "next/link";
 import { format } from "date-fns";
@@ -668,6 +669,17 @@ export default function PackageDetailPage({ params }: PageProps) {
                   <Button variant="outline" className="w-full justify-start">
                     <Edit className="h-4 w-4 mr-2" />
                     Edit Paket
+                  </Button>
+                </Link>
+              )}
+              {!isFinanceReadOnly && (
+                <Link
+                  href={`/admin/packages/${packageId}/lapangan`}
+                  className="block"
+                >
+                  <Button variant="outline" className="w-full justify-start">
+                    <ScanLine className="h-4 w-4 mr-2" />
+                    Koper & Perlengkapan
                   </Button>
                 </Link>
               )}

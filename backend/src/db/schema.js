@@ -2053,3 +2053,99 @@ export const jamaahDataLinks = mysqlTable(
     userIdx: index("jamaah_data_link_user_idx").on(table.userId),
   }),
 );
+
+// =====================================================
+// FIELD OPERATIONS: equipment handover + luggage checkpoints
+// =====================================================
+export const packageEquipmentItems = mysqlTable(
+  "package_equipment_items",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    packageId: int("package_id")
+      .notNull()
+      .references(() => packages.id, { onDelete: "cascade" }),
+    name: varchar("name", { length: 120 }).notNull(),
+    sortOrder: int("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => ({
+    packageIdx: index("equipment_item_package_idx").on(table.packageId),
+  }),
+);
+
+export const jamaahEquipmentHandovers = mysqlTable(
+  "jamaah_equipment_handovers",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    jamaahDataId: int("jamaah_data_id")
+      .notNull()
+      .references(() => jamaahData.id, { onDelete: "cascade" }),
+    itemId: int("item_id")
+      .notNull()
+      .references(() => packageEquipmentItems.id, { onDelete: "cascade" }),
+    handedBy: int("handed_by").references(() => users.id),
+    handedAt: timestamp("handed_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => ({
+    jamaahItemIdx: uniqueIndex("equipment_handover_jamaah_item_idx").on(
+      table.jamaahDataId,
+      table.itemId,
+    ),
+  }),
+);
+
+export const jamaahLuggage = mysqlTable(
+  "jamaah_luggage",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    jamaahDataId: int("jamaah_data_id")
+      .notNull()
+      .references(() => jamaahData.id, { onDelete: "cascade" }),
+    // Value printed in the QR label and read by the scanner.
+    code: varchar("code", { length: 32 }).notNull().unique(),
+    createdBy: int("created_by").references(() => users.id),
+    createdAt: timestamp("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => ({
+    jamaahIdx: index("luggage_jamaah_idx").on(table.jamaahDataId),
+  }),
+);
+
+export const luggageCheckpoints = mysqlTable(
+  "luggage_checkpoints",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    packageId: int("package_id")
+      .notNull()
+      .references(() => packages.id, { onDelete: "cascade" }),
+    location: varchar("location", { length: 160 }).notNull(),
+    checkpointAt: datetime("checkpoint_at").notNull(),
+    notes: text("notes"),
+    createdBy: int("created_by").references(() => users.id),
+    createdAt: timestamp("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => ({
+    packageIdx: index("luggage_checkpoint_package_idx").on(table.packageId),
+  }),
+);
+
+export const luggageScans = mysqlTable(
+  "luggage_scans",
+  {
+    id: int("id").primaryKey().autoincrement(),
+    checkpointId: int("checkpoint_id")
+      .notNull()
+      .references(() => luggageCheckpoints.id, { onDelete: "cascade" }),
+    luggageId: int("luggage_id")
+      .notNull()
+      .references(() => jamaahLuggage.id, { onDelete: "cascade" }),
+    scannedBy: int("scanned_by").references(() => users.id),
+    scannedAt: timestamp("scanned_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  },
+  (table) => ({
+    checkpointLuggageIdx: uniqueIndex("luggage_scan_checkpoint_luggage_idx").on(
+      table.checkpointId,
+      table.luggageId,
+    ),
+  }),
+);
