@@ -890,3 +890,24 @@ html{scroll-behavior:smooth}
 .sq .shint svg{width:16px;height:16px}
 @media (max-width:980px){.sq .srow-main{grid-template-columns:40px minmax(0,1fr) 170px}.sq .sacts{grid-column:2/-1;grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.sq .srow-main{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}.sq .sno{width:36px;height:36px;font-size:15px;align-self:start}.sq .sfrom{grid-column:2;text-align:left}.sq .sacts{grid-column:1/-1}}
+
+/* Kabar gembira: pendaftaran Uhud Tour lewat SQ */
+.sq .uhud{background:var(--sand)}
+.sq .uhud .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.sq .uhud-photo{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;background:#4A2E17}
+.sq .uhud-photo>img{width:100%;height:100%;object-fit:cover;object-position:42% 30%}
+.sq .uhud-photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 24px rgba(7,26,51,.18)}
+.sq .uhud-photo figcaption img{width:170px;height:auto}
+.sq .uhud-ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.sq .uhud-ways>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.sq .uhud-ways i{display:inline-flex;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;background:#FFF4D1;color:#8A6D12;margin-bottom:12px}
+.sq .uhud-ways h3{font-size:16px;color:var(--navy)}
+.sq .uhud-ways p{font-size:14px;color:var(--muted);margin-top:4px}
+.sq .uhud-pay{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff}
+.sq .uhud-pay b{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:15px}
+.sq .uhud-pay ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.sq .uhud-pay li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.sq .uhud-pay li svg{flex:none;margin-top:4px;color:var(--wa)}
+.sq .uhud-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media (max-width:980px){.sq .uhud .wrap{grid-template-columns:1fr;gap:32px}}
+@media (max-width:640px){.sq .uhud-ways{grid-template-columns:1fr}.sq .uhud-cta .btn{flex:1 1 100%}}
