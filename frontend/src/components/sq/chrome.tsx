@@ -135,6 +135,9 @@ export function SiteHeader() {
                 {page.label}
               </Link>
             ))}
+            <Link className="btn btn-uhud" href="/uhud-tour" aria-current={isCurrent(pathname, "/uhud-tour") ? "page" : undefined}>
+              Uhud Tour
+            </Link>
             <a className="btn btn-gold" href={account.href}>
               {account.label}
             </a>
@@ -162,6 +165,7 @@ export function SiteHeader() {
                 {page.label}
               </Link>
             ))}
+            <Link href="/uhud-tour" onClick={() => setOpen(false)}>Daftar Uhud Tour</Link>
             <a href={account.href}>{account.sheet}</a>
             <a className="btn btn-gold" href={waHref} target="_blank" rel="noopener noreferrer">
               Konsultasi via WhatsApp

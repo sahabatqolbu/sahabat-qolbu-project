@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import HeroSlider, { type HeroItem } from "@/components/sq/HeroSlider";
 import PackageExplorer from "@/components/sq/PackageExplorer";
 import { WaLink } from "@/components/sq/chrome";
-import { IconBook, IconCard, IconCheck, IconHeart, IconPin, IconPlane, IconReceipt, IconWa } from "@/components/sq/icons";
+import { IconBook, IconCheck, IconHeart, IconPlane, IconReceipt, IconWa } from "@/components/sq/icons";
 import { Closing, titleCase } from "@/components/sq/ui";
 import { getDashboardBaseUrl } from "@/lib/dashboard-url";
 import {
@@ -154,52 +154,6 @@ export default async function HomePage() {
               }
         />
       </Suspense>
-
-      <section className="sec uhud" id="uhud-tour" aria-labelledby="uhud-title">
-        <div className="wrap">
-          <figure className="uhud-photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/sq/uhud/ustadz.webp" alt="Ustadz Khalid Basalamah, Uhud Tour" width={960} height={540} loading="lazy" />
-            <figcaption>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/sq/uhud/logo-h.png" alt="Uhud Tour by PT Zahra Oto Mandiri" width={480} height={180} loading="lazy" />
-            </figcaption>
-          </figure>
-          <div>
-            <span className="eyebrow">Kabar gembira</span>
-            <h2 className="h2" id="uhud-title">Paket umroh Uhud Tour kini bisa didaftarkan lewat Sahabat Qolbu</h2>
-            <p className="lead">
-              Bagi yang ingin berangkat umroh bersama Uhud Tour, pendaftarannya sekarang bisa dilakukan melalui Sahabat Qolbu,
-              datang langsung ke kantor atau daftar online.
-            </p>
-            <div className="uhud-ways">
-              <div>
-                <i><IconPin width={22} height={22} /></i>
-                <h3>Daftar di kantor SQ</h3>
-                <p>Datang langsung, tim kami bantu pilih paket dan lengkapi berkas.</p>
-              </div>
-              <div>
-                <i><IconPlane width={22} height={22} /></i>
-                <h3>Daftar online</h3>
-                <p>Isi formulir pendaftaran Uhud Tour dari rumah, kapan saja.</p>
-              </div>
-            </div>
-            <div className="uhud-pay">
-              <b><IconCard width={18} height={18} />Pilihan pembayaran</b>
-              <ul>
-                <li><IconCheck />Transfer langsung ke rekening resmi Uhud Tour</li>
-                <li><IconCheck />Transfer ke rekening PT. Sahabat Qolbu Cahaya Baitullah</li>
-              </ul>
-            </div>
-            <div className="uhud-cta">
-              <a className="btn btn-gold" href="https://bch.uhudtour.com/" target="_blank" rel="noopener noreferrer">Daftar online</a>
-              <WaLink className="btn btn-line" message="Assalamualaikum, saya ingin daftar paket umroh Uhud Tour melalui Sahabat Qolbu">
-                <IconWa />Tanya paket Uhud Tour
-              </WaLink>
-            </div>
-          </div>
-        </div>
-      </section>
 
 
       <section className="sec why" id="keunggulan">

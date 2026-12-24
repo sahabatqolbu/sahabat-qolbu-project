@@ -891,23 +891,40 @@ html{scroll-behavior:smooth}
 @media (max-width:980px){.sq .srow-main{grid-template-columns:40px minmax(0,1fr) 170px}.sq .sacts{grid-column:2/-1;grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.sq .srow-main{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px}.sq .sno{width:36px;height:36px;font-size:15px;align-self:start}.sq .sfrom{grid-column:2;text-align:left}.sq .sacts{grid-column:1/-1}}
 
-/* Kabar gembira: pendaftaran Uhud Tour lewat SQ */
-.sq .uhud{background:var(--sand)}
-.sq .uhud .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
-.sq .uhud-photo{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3.4;background:#4A2E17}
-.sq .uhud-photo>img{width:100%;height:100%;object-fit:cover;object-position:42% 30%}
-.sq .uhud-photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 24px rgba(7,26,51,.18)}
-.sq .uhud-photo figcaption img{width:170px;height:auto}
-.sq .uhud-ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.sq .uhud-ways>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
-.sq .uhud-ways i{display:inline-flex;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;background:#FFF4D1;color:#8A6D12;margin-bottom:12px}
-.sq .uhud-ways h3{font-size:16px;color:var(--navy)}
-.sq .uhud-ways p{font-size:14px;color:var(--muted);margin-top:4px}
-.sq .uhud-pay{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:#fff}
-.sq .uhud-pay b{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:15px}
-.sq .uhud-pay ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.sq .uhud-pay li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.sq .uhud-pay li svg{flex:none;margin-top:4px;color:var(--wa)}
-.sq .uhud-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-@media (max-width:980px){.sq .uhud .wrap{grid-template-columns:1fr;gap:32px}}
-@media (max-width:640px){.sq .uhud-ways{grid-template-columns:1fr}.sq .uhud-cta .btn{flex:1 1 100%}}
+
+/* Halaman /uhud-tour */
+.sq .btn-uhud{color:var(--gold);border-color:var(--gold);background:transparent}
+.sq .links a{white-space:nowrap}
+@media (max-width:1200px){.sq .links{gap:18px;font-size:14px}.sq .links .btn{padding:0 16px}}
+.sq .btn-uhud:hover{background:var(--gold);color:var(--night)}
+.sq .uh-hero{position:relative;margin-top:-78px;color:#fff;overflow:hidden;background:radial-gradient(60% 70% at 85% 20%,rgba(255,193,7,.28),transparent 70%),linear-gradient(135deg,#3B2412 0%,#1E1A24 48%,var(--night) 100%)}
+.sq .uh-hero::before{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23FFC107' stroke-width='1.2'%3E%3Cpath d='M40 6l9 25 25 9-25 9-9 25-9-25-25-9 25-9z'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px}
+.sq .uh-hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:140px;padding-bottom:96px}
+.sq .uh-duo{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:999px;padding:8px 20px 8px 10px;color:var(--navy);font-weight:600}
+.sq .uh-duo img:last-child{width:120px;height:auto}
+.sq .uh-big{margin-top:26px;font-size:clamp(54px,9vw,124px);line-height:.95;font-weight:800;letter-spacing:-.035em;color:var(--gold);text-shadow:0 6px 40px rgba(255,193,7,.35)}
+.sq .uh-hero h1{margin-top:20px;font-size:clamp(22px,2.6vw,34px);line-height:1.25;font-weight:600;max-width:680px}
+.sq .uh-hero h1 b{color:var(--gold);font-weight:700}
+.sq .uh-lead{margin-top:16px;font-size:17px;color:rgba(255,255,255,.8);max-width:560px}
+.sq .uh-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sq .uh-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/4.6;border:4px solid rgba(255,193,7,.6);box-shadow:0 30px 80px rgba(0,0,0,.45);transform:rotate(1.5deg)}
+.sq .uh-photo>img{width:100%;height:100%;object-fit:cover;object-position:42% 30%}
+.sq .uh-photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;padding:10px 16px}
+.sq .uh-photo figcaption img{width:160px;height:auto}
+.sq .uh-sec .h2{margin-top:4px}
+.sq .uh-pay{background:var(--sand)}
+.sq .uh-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.sq .uh-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.sq .uh-card i{display:inline-flex;width:52px;height:52px;border-radius:16px;align-items:center;justify-content:center;background:#FFF4D1;color:#8A6D12}
+.sq .uh-card h3{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600;color:var(--navy)}
+.sq .uh-card p{color:var(--muted);flex:1}
+.sq .uh-num{position:absolute;right:26px;top:18px;font-size:64px;line-height:1;font-weight:800;color:rgba(10,44,69,.07)}
+.sq .uh-logo{width:180px;height:auto}
+.sq .uh-sq{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:15px;min-height:68px}
+.sq .uh-note{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px 20px;border-radius:16px;background:#FFF4D1;color:#5C4708;font-size:15px}
+.sq .uh-note svg{flex:none;margin-top:2px}
+.sq .uh-checks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:500;color:var(--navy)}
+.sq .uh-checks li{display:flex;gap:8px;align-items:center}
+.sq .uh-checks svg{color:var(--wa)}
+@media (max-width:980px){.sq .uh-hero .wrap{grid-template-columns:1fr;padding-top:120px;padding-bottom:72px}.sq .uh-photo{max-width:440px;transform:none}}
+@media (max-width:640px){.sq .uh-grid{grid-template-columns:1fr}.sq .uh-cta .btn{flex:1 1 100%}.sq .uh-card{padding:24px}}
