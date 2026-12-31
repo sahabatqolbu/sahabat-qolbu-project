@@ -25,6 +25,7 @@ const FINANCE_BLOCKED_PATTERNS = [
   /^\/finance\/packages\/create(?:\/|$)/,
   /^\/finance\/packages\/[^/]+\/edit(?:\/|$)/,
   /^\/finance\/packages\/[^/]+\/itinerary(?:\/|$)/,
+  /^\/finance\/packages\/(?:[^/]+\/)?lapangan(?:\/|$)/,
   /^\/finance\/jamaah\/create(?:\/|$)/,
   /^\/finance\/jamaah\/[^/]+\/edit(?:\/|$)/,
   /^\/finance\/agen\/[^/]+\/edit(?:\/|$)/,

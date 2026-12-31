@@ -26,6 +26,7 @@ import {
   Globe,
   Laptop,
   ClipboardCheck,
+  ScanLine,
 } from "lucide-react";
 
 export interface MenuItem {
@@ -57,6 +58,11 @@ export const MENU_CONFIG: Record<string, MenuItem[]> = {
       label: "Paket Umrah",
       href: "/admin/packages",
       icon: Package,
+    },
+    {
+      label: "Operasional Lapangan",
+      href: "/admin/packages/lapangan",
+      icon: ScanLine,
     },
     {
       label: "Kelola Jamaah",
@@ -344,6 +350,11 @@ export const MENU_CONFIG: Record<string, MenuItem[]> = {
       label: "Paket Umrah",
       href: "/staff/packages",
       icon: Package,
+    },
+    {
+      label: "Operasional Lapangan",
+      href: "/staff/packages/lapangan",
+      icon: ScanLine,
     },
     {
       label: "Kelola Jamaah",
