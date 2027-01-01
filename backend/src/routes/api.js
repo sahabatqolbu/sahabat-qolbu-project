@@ -9,6 +9,7 @@ import agenRoutes, { adminAgenAliasRouter } from "./agen.js";
 import notificationRoutes from "./notifications.js";
 import calendarRoutes from "./calendar.js";
 import publicRoutes from "./public.js";
+import { monitorStatus } from "./monitorStatus.js";
 import prospectRoutes from "./prospect.js";
 import assetRoutes from "./assets.js";
 import fieldOpsRoutes from "./fieldOps.js";
@@ -28,6 +29,8 @@ router.use("/admin/agen", adminAgenAliasRouter);
 router.use("/agen", agenRoutes);
 router.use("/notifications", notificationRoutes);
 router.use("/calendar", calendarRoutes);
+// Server-only status lookup. POST keeps the opaque alias out of URLs. No mutation.
+router.post("/sq-monitor/prospect-status", monitorStatus());
 router.use("/prospects", prospectRoutes);
 router.use("/assets", assetRoutes);
 router.use("/field", fieldOpsRoutes);
